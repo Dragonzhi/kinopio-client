@@ -3,6 +3,7 @@ import router from './router'
 import { ViteSSG } from 'vite-ssg'
 
 import { createPinia } from 'pinia'
+import i18n from './i18n'
 import webSocketPlugin from './stores/plugins/webSocketPlugin'
 import { useUserStore } from './stores/useUserStore'
 
@@ -19,6 +20,7 @@ export const createApp = ViteSSG(
     const pinia = createPinia()
     pinia.use(webSocketPlugin())
 
+    app.use(i18n)
     app.use(pinia)
 
     if (isClient) {

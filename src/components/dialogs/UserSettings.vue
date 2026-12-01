@@ -4,6 +4,8 @@ import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
+import { useLocaleStore } from '@/stores/useLocaleStore'
+import { useI18n } from 'vue-i18n'
 
 import UserSettingsGeneral from '@/components/subsections/UserSettingsGeneral.vue'
 import UserSettingsControls from '@/components/subsections/UserSettingsControls.vue'
@@ -14,6 +16,8 @@ import utils from '@/utils.js'
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const localeStore = useLocaleStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 
@@ -90,20 +94,25 @@ dialog.user-settings.narrow.is-pinnable(v-if="visible" :open="visible" ref="dial
     .row.title-row
       p
         //- img.icon.settings(src="@/assets/settings.svg")
-        span Settings
-      button.pin-button.small-button(:class="{active: userSettingsIsPinned}" @click.left="toggleUserSettingsIsPinned" title="Pin dialog")
+        span {{ t('settings.title') }}
+      button.pin-button.small-button(:class="{active: userSettingsIsPinned}" @click.left="toggleUserSettingsIsPinned" :title="t('settings.pinDialog')")
         img.icon.pin(src="@/assets/pin.svg")
 
     .segmented-buttons.settings-type-buttons
       button(@click="updateCurrentSettings('general')" :class="{ active: currentSettingsIsGeneral }")
-        span General
+        span {{ t('settings.general') }}
       button(@click="updateCurrentSettings('controls')" :class="{ active: currentSettingsIsControls }")
-        span Controls
+        span {{ t('settings.controls') }}
       button(@click="updateCurrentSettings('cards')" :class="{ active: currentSettingsIsCards }")
-        span Cards
+        span {{ t('settings.cards') }}
     .segmented-buttons.settings-type-buttons
       button(@click="updateCurrentSettings('connections')" :class="{ active: currentSettingsIsConnections }")
-        span Connections
+        span {{ t('settings.connections') }}
+    .row
+      label(for="locale-select") {{ t('settings.language') }}
+      select#locale-select(v-model="localeStore.currentLocale" @change="localeStore.updateLocale(localeStore.currentLocale)")
+        option(value="en") {{ t('language.en') }}
+        option(value="zh-CN") {{ t('language.zhCN') }}
   .child-dialogs#settings-child-dialogs
 
   UserSettingsGeneral(:visible="currentSettingsIsGeneral")

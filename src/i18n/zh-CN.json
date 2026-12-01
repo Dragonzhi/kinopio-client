@@ -1,0 +1,33 @@
+{
+  "common": {
+    "cancel": "取消",
+    "close": "关闭",
+    "delete": "删除",
+    "save": "保存",
+    "confirm": "确认",
+    "name": "名称",
+    "color": "颜色",
+    "options": "选项",
+    "back": "返回",
+    "done": "完成",
+    "itemCount": "{count} 个项目"
+  },
+  "language": {
+    "label": "语言",
+    "en": "English",
+    "zhCN": "简体中文"
+  },
+  "settings": {
+    "title": "设置",
+    "pinDialog": "固定对话框",
+    "general": "常规",
+    "controls": "操作",
+    "cards": "卡片",
+    "connections": "连接",
+    "language": "语言"
+  },
+  "errors": {
+    "server": "服务器错误",
+    "offline": "当前离线"
+  }
+}

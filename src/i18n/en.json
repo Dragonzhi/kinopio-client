@@ -1,0 +1,33 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "save": "Save",
+    "confirm": "Confirm",
+    "name": "Name",
+    "color": "Color",
+    "options": "Options",
+    "back": "Back",
+    "done": "Done",
+    "itemCount": "{count} item | {count} items"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "zhCN": "简体中文"
+  },
+  "settings": {
+    "title": "Settings",
+    "pinDialog": "Pin dialog",
+    "general": "General",
+    "controls": "Controls",
+    "cards": "Cards",
+    "connections": "Connections",
+    "language": "Language"
+  },
+  "errors": {
+    "server": "Server error",
+    "offline": "You are offline"
+  }
+}
