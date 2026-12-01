@@ -18,12 +18,14 @@ import consts from '@/consts.js'
 import sortBy from 'lodash-es/sortBy'
 import dayjs from 'dayjs'
 import { nanoid } from 'nanoid'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 let prevPosition
 
@@ -124,7 +126,7 @@ const updateCardIsLoading = (newCard) => {
 const selectCard = async (card) => {
   if (card.isLoading) { return }
   if (!canEditSpace.value) {
-    globalStore.addNotificationWithPosition({ message: 'Space is Read Only', position: prevPosition, type: 'info', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.spaceReadOnly', position: prevPosition, type: 'info', layer: 'app', icon: 'cancel' })
     return
   }
   updateCardIsLoading(card)
@@ -152,7 +154,7 @@ section.inbox(v-if="visible" :style="styles")
   section
     .row.title-row
       div
-        span Move from Inbox
+        span {{ t('sidebar.moveFromInbox') }}
         Loader(:visible="state.isLoading" :isSmall="true")
         OfflineBadge
       a(:href="inboxUrl")
@@ -164,7 +166,7 @@ section.inbox(v-if="visible" :style="styles")
     ul.results-list(v-if="state.cards.length")
       CardList(:cards="state.cards" @selectCard="selectCard" :cardsShowRemoveButton="true" @removeCard="removeCard")
     section.subsection(v-else)
-      p Cards added to your inbox can be moved into this space
+      p {{ t('sidebar.inboxEmptyState') }}
 </template>
 
 <style lang="stylus">

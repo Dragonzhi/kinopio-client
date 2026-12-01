@@ -19,6 +19,7 @@ import { nanoid } from 'nanoid'
 import uniqBy from 'lodash-es/uniqBy'
 import uniq from 'lodash-es/uniq'
 import last from 'lodash-es/last'
+import isEqual from 'lodash-es/isEqual'
 import dayjs from 'dayjs'
 import { colord } from 'colord'
 
@@ -1731,7 +1732,7 @@ export const useGlobalStore = defineStore('global', {
     // Notifications
 
     addNotification (notification) {
-      this.notifications = this.notifications.filter(item => item.message !== notification.message)
+      this.notifications = this.notifications.filter(item => item.message !== notification.message || !isEqual(item.params, notification.params))
       notification.id = nanoid()
       this.notifications.push(notification)
     },
@@ -1933,7 +1934,7 @@ export const useGlobalStore = defineStore('global', {
       const reconnected = isOnline && !prevIsOnline
       const disconnected = !isOnline && prevIsOnline
       if (reconnected) {
-        this.addNotification({ icon: 'offline', message: 'Reconnected to server', type: 'success' })
+        this.addNotification({ icon: 'offline', message: 'notifications.reconnected', type: 'success' })
         this.notifyServerCouldNotSave = false
         this.isLoadingSpace = false
         this.triggerCheckIfShouldNotifySpaceOutOfSync()

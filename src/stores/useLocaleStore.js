@@ -9,9 +9,6 @@ export const useLocaleStore = defineStore('locale', {
     availableLocales: () => ['en', 'zh-CN']
   },
   actions: {
-    initializeLocale () {
-      this.currentLocale = normalizeLocale(i18n.global.locale.value)
-    },
     updateLocale (locale) {
       const nextLocale = normalizeLocale(locale)
       setLocale(nextLocale)

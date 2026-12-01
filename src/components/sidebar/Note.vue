@@ -7,10 +7,12 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 const textareaElement = ref(null)
 
@@ -90,10 +92,10 @@ const copyText = async (event) => {
   position.x = position.x - 30
   try {
     await navigator.clipboard.writeText(spaceNote.value)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 
@@ -165,21 +167,21 @@ const updateDialogHeight = () => {
 section.note(v-if="visible" :style="styles")
   .row.title-row
     div
-      span Private Note
+      span {{ t('sidebar.privateNote') }}
     span.badge.danger(v-if="isMaxLength")
       img.icon.cancel(src="@/assets/add.svg")
-      span Max Length
-    button.small-button(v-if="canEdit" title="Copy to Clipboard" @click="copyText")
+      span {{ t('card.maxLength') }}
+    button.small-button(v-if="canEdit" :title="t('selection.copyToClipboard')" @click="copyText")
       img.icon.copy(src="@/assets/copy.svg")
-      span Copy
+      span {{ t('common.copy') }}
 
   section.subsection(v-if="!isSignedIn")
     p
-      span.badge.info Sign Up or In
-      span to write private notes for this space
-    button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+      span.badge.info {{ t('auth.signUpOrIn') }}
+      span {{ t('sidebar.privateNoteDescription') }}
+    button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
   section.subsection(v-else-if="!isSpaceMember")
-    p Only members of this space can write private notes
+    p {{ t('sidebar.privateNoteMembersOnly') }}
 
   .textarea-wrap
     textarea.name(
@@ -188,7 +190,7 @@ section.note(v-if="visible" :style="styles")
       autocomplete="off"
       ref="textareaElement"
       rows="2"
-      placeholder="Type a note for this space here. Only you can see this."
+      :placeholder="t('sidebar.privateNotePlaceholder')"
       :maxlength="maxNoteCharacterLimit"
       v-model="spaceNote"
       @mouseenter="mouseenter"

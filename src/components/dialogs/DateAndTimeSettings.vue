@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 // import { useCardStore } from '@/stores/useCardStore'
@@ -15,6 +16,8 @@ import dayjs from 'dayjs'
 import timezone from 'dayjs/plugin/timezone'
 dayjs.extend(timezone)
 const createFuzzySearch = microfuzz.default || microfuzz
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 // const cardStore = useCardStore()
@@ -81,7 +84,7 @@ const updateDefaultTimezone = (event) => {
   userStore.updateUser({ timezone })
   const position = utils.cursorPositionInPage(event)
   position.x += -40
-  globalStore.addNotificationWithPosition({ message: 'Updated', position, type: 'success', layer: 'app', icon: 'checkmark' })
+  globalStore.addNotificationWithPosition({ message: 'notifications.updated', position, type: 'success', layer: 'app', icon: 'checkmark' })
 }
 const timezoneIsSelected = (timezone) => {
   return timezone.name === userTimezone.value
@@ -182,19 +185,19 @@ const endMapPointer = () => {
 <template lang="pug">
 dialog.date-and-time-settings(v-if="props.visible" :open="props.visible" @click.left.stop ref="dialogElement" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
-    p Date and Time Settings
+    p {{ t('sidebar.dateTimeSettings') }}
   section
-    p Date Format
+    p {{ t('date.format') }}
     .segmented-buttons
       button(@click="updateAtMentionDateIsRelative(false)" :class="{active: !userAtMentionDateIsRelative}")
         span {{absoluteTimeLabel}}
       button(@click="updateAtMentionDateIsRelative(true)" :class="{active: userAtMentionDateIsRelative}")
-        span 2 days left
+        span {{ t('date.daysLeft', { count: 2 }) }}
   section
     .row.title-row
-      span Timezone
+      span {{ t('date.timezone') }}
       button.small-button(@click="updateDefaultTimezone")
-        span Auto Detect
+        span {{ t('date.autoDetect') }}
     .row
       .earth-map(ref="mapElement" @pointerdown.left="startMapPointer")
         .timezone-highlight(:style="timezoneHighlightStyles")
@@ -207,7 +210,7 @@ dialog.date-and-time-settings(v-if="props.visible" :open="props.visible" @click.
       :searchByAliases="true"
       @updateFilter="updateFilter"
       @updateFilteredItems="updateFilteredTimezones"
-      placeholder="Search by City"
+      :placeholder="t('date.searchByCity')"
     )
     ul.results-list.timezone-list
       template(v-for="timezone in timezonesFiltered" :key="timezone.name")

@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
@@ -15,6 +16,7 @@ const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 
@@ -90,47 +92,47 @@ const updateUnsubscribed = async () => {
 const resubscribeToSpace = (space) => {
   state.unsubscribedSpaces = state.unsubscribedSpaces.filter(item => item.id !== space.id)
   apiStore.spaceNotificationResubscribe(space)
-  globalStore.addNotification({ message: `Resubscribed to notifications from ${space.name}`, type: 'success' })
+  globalStore.addNotification({ message: 'notificationSettings.resubscribedToSpace', params: { name: space.name }, type: 'success' })
 }
 const resubscribeToGroup = (event, group) => {
   state.unsubscribedGroups = state.unsubscribedGroups.filter(item => item.id !== group.id)
   apiStore.groupNotificationResubscribe(group)
-  globalStore.addNotification({ message: `Resubscribed to notifications from ${group.name}`, type: 'success' })
+  globalStore.addNotification({ message: 'notificationSettings.resubscribedToGroup', params: { name: group.name }, type: 'success' })
 }
 </script>
 
 <template lang="pug">
 dialog.narrow.notification-settings(v-if="props.visible" :open="props.visible" @click.left.stop ref="dialogElement" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
-    p Notifications
+    p {{ t('notificationSettings.title') }}
   template(v-if="!currentUserIsSignedIn")
     section
-      p After you sign up you'll be able to manage your notification settings here
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+      p {{ t('notificationSettings.signedOutDescription') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
   template(v-else)
     section
-      .row A quarterly-ish newsletter about new features and growing Kinopio
+      .row {{ t('notificationSettings.bulletinDescription') }}
       .row
         label(:class="{active: shouldEmailBulletin}" @click.left.prevent="toggleShouldEmailBulletin" @keydown.stop.enter="toggleShouldEmailBulletin")
           input(type="checkbox" v-model="shouldEmailBulletin")
-          span Email Bulletins
+          span {{ t('notificationSettings.emailBulletins') }}
     section
-      .row Review cards you've created and updated this week
+      .row {{ t('notificationSettings.weeklyReviewDescription') }}
       .row
         label(:class="{active: shouldEmailWeeklyReview}" @click.left.prevent="toggleShouldEmailWeeklyReview" @keydown.stop.enter="toggleShouldEmailWeeklyReview")
           input(type="checkbox" v-model="shouldEmailWeeklyReview")
-          span Email Weekly Review
+          span {{ t('notificationSettings.emailWeeklyReview') }}
 
     section
-      .row Updates when collaborators add cards to your spaces, or invite you to their spaces
+      .row {{ t('notificationSettings.notificationsDescription') }}
       .row
         label(:class="{active: shouldEmailNotifications}" @click.left.prevent="toggleShouldEmailNotifications" @keydown.stop.enter="toggleShouldEmailNotifications")
           input(type="checkbox" v-model="shouldEmailNotifications")
-          span Email Notifications
+          span {{ t('notificationSettings.emailNotifications') }}
       Loader(:visible="state.isLoading")
 
       template(v-if="state.unsubscribedSpaces.length || state.unsubscribedGroups.length")
-        .row Resubscribe to:
+        .row {{ t('notificationSettings.resubscribeTo') }}
         SpaceList(
           :spaces="state.unsubscribedSpaces"
           :showUser="true"

@@ -13,7 +13,7 @@ const storageKey = 'kinopio-locale'
 
 export const normalizeLocale = (locale) => {
   const language = String(locale || '').toLowerCase()
-  if (language === 'zh' || language.startsWith('zh-')) { return 'zh-CN' }
+  if (language === 'zh' || language === 'zh-cn' || language.startsWith('zh-hans')) { return 'zh-CN' }
   return fallbackLocale
 }
 

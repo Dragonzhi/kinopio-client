@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 
@@ -11,6 +12,7 @@ import apiKeyScopes from '@/data/apiKeyScopes.js'
 
 import { nanoid } from 'nanoid'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 
 let unsubscribes
@@ -157,17 +159,17 @@ dialog.narrow.add-app-api-key(
   :style="{'max-height': state.dialogHeight + 'px'}"
 )
   section.title-section
-    p New App API Key
+    p {{ t('apiInfo.newAppApiKey') }}
   section
     .row
       .button-wrap
         .segmented-buttons
-          button.change-color(@click.left.stop="toggleColorPicker" :class="{active: state.colorPickerIsVisible}" title="Change Color")
+          button.change-color(@click.left.stop="toggleColorPicker" :class="{active: state.colorPickerIsVisible}" :title="t('apiInfo.changeColor')")
             .current-color(:style="{ background: color }")
         ColorPicker(:currentColor="color" :visible="state.colorPickerIsVisible" @selectedColor="updateColor" :luminosityIsDark="true")
       //- name
       input.name(
-        placeholder="App Name"
+        :placeholder="t('apiInfo.appName')"
         v-model="name"
         name="apiKeyName"
         maxlength=100
@@ -182,17 +184,17 @@ dialog.narrow.add-app-api-key(
     .row
       .button-wrap
         button(@click.stop="toggleApiKeyScopePickerIsVisible" :class="{active: state.apiKeyScopePickerIsVisible}")
-          span Scope
-          span.badge.secondary.scope-badge {{currentScope.friendlyName}}
+          span {{ t('apiInfo.scope') }}
+          span.badge.secondary.scope-badge {{ t(`apiInfo.scopes.${currentScope.name}`) }}
         ApiKeyScopePicker(:visible="state.apiKeyScopePickerIsVisible" :currentScopeName="state.scope" @updateCurrentScope="updateCurrentScope")
     //- create
     .row
       button(@click.stop="createAppApiKey")
         img.icon.add-icon(src="@/assets/add.svg")
-        span Create API Key
+        span {{ t('apiInfo.createApiKey') }}
     //- error
     .row(v-if="state.errorNameIsRequired")
-      .badge.danger App Name is required
+      .badge.danger {{ t('apiInfo.appNameRequired') }}
 </template>
 
 <style lang="stylus">

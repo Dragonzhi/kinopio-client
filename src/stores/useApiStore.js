@@ -393,7 +393,7 @@ export const useApiStore = defineStore('api', {
           throw response.statusText
         }
         if (globalStore.notifyServerCouldNotSave) {
-          globalStore.addNotification({ message: 'Reconnected to server', type: 'success' })
+          globalStore.addNotification({ message: 'notifications.reconnected', type: 'success' })
           globalStore.notifyServerCouldNotSave = false
         }
       } catch (error) {

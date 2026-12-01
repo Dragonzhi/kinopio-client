@@ -14,6 +14,7 @@ import UserList from '@/components/UserList.vue'
 import utils from '@/utils.js'
 
 import dayjs from 'dayjs'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -22,6 +23,7 @@ const boxStore = useBoxStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -78,9 +80,9 @@ const date = (date) => {
   } else {
     date = utils.shortRelativeTime(date)
     if (date === 'now') {
-      return date
+      return t('sidebar.now')
     } else {
-      return date + ' ago'
+      return t('sidebar.timeAgo', { time: date })
     }
   }
 }
@@ -149,23 +151,23 @@ section.stats(v-if="visible" :style="styles")
   section
     .row.title-row
       div
-        span Space Stats
+        span {{ t('sidebar.spaceStats') }}
         Loader(:visible="isLoadingSpace" :isSmall="true")
 
     template(v-if="!isLoadingSpace")
       table
         tbody
           tr.table-header
-            td Visits
+            td {{ t('sidebar.visits') }}
           tr
             td {{visits}}
       table
         tbody
           tr.table-header
-            td Cards
-            td Lines
-            td Boxes
-            td Tags
+            td {{ t('sidebar.cards') }}
+            td {{ t('sidebar.lines') }}
+            td {{ t('sidebar.boxes') }}
+            td {{ t('sidebar.tags') }}
           tr
             td {{cards.length}}
             td {{connections.length}}
@@ -174,9 +176,9 @@ section.stats(v-if="visible" :style="styles")
       table
         tbody
           tr.table-header
-            td Created
+            td {{ t('sidebar.created') }}
             td(v-if="currentSpace.editedAt")
-              span Last Edited
+              span {{ t('sidebar.lastEdited') }}
           tr
             td
               .badge.button-badge.secondary(@click.stop="toggleFilterShowAbsoluteDates")
@@ -187,14 +189,14 @@ section.stats(v-if="visible" :style="styles")
       table
         tbody
           tr.table-header
-            td Word Count
+            td {{ t('sidebar.wordCount') }}
           tr
             td {{wordCount}}
 
   section(v-if="visible")
     p
       img.icon(src="@/assets/heart.svg")
-      span Favorited by
+      span {{ t('sidebar.favoritedBy') }}
       Loader(:visible="state.isLoadingFavorites" :isSmall="true")
 
   section.results-section(v-if="!state.isLoadingFavorites && visible")
@@ -202,7 +204,7 @@ section.stats(v-if="visible" :style="styles")
       UserList(:users="state.favoriteUsers" :selectedUsers="[userDetailsSelectedUser]" @selectUser="toggleUserDetails")
     template(v-else)
       .badge.secondary
-        span Try sharing the public url, or adding this space to explore.
+        span {{ t('sidebar.statsEmptyState') }}
 </template>
 
 <style lang="stylus">

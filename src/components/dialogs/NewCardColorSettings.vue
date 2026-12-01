@@ -9,10 +9,12 @@ import ColorPicker from '@/components/dialogs/ColorPicker.vue'
 import utils from '@/utils.js'
 
 import { colord } from 'colord'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -120,7 +122,7 @@ const clearUserNewCardColor = () => {
 <template lang="pug">
 dialog.narrow.new-card-color-settings(v-if="props.visible" :open="props.visible" @click.left.stop="closeDialogs" ref="dialogElement" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
-    p New Card Color
+    p {{ t('settings.newCardColor') }}
   section
     //- space
     .row
@@ -128,7 +130,7 @@ dialog.narrow.new-card-color-settings(v-if="props.visible" :open="props.visible"
         .segmented-buttons
           button(@click.stop="toggleSpaceNewCardColorPickerIsVisible" :class="{ active: state.spaceNewCardColorPickerIsVisible }")
             .badge.new-user-color-badge(:style="{ backgroundColor: spaceNewCardColor }")
-            span Current Space
+            span {{ t('sidebar.currentSpace') }}
           button(@click="clearSpaceNewCardColor")
             img.icon.cancel(src="@/assets/add.svg")
         ColorPicker(
@@ -145,7 +147,7 @@ dialog.narrow.new-card-color-settings(v-if="props.visible" :open="props.visible"
         .segmented-buttons
           button(@click.stop="toggleUserNewCardColorPickerIsVisible" :class="{ active: state.userNewCardColorPickerIsVisible }")
             .badge.new-user-color-badge(:style="{ backgroundColor: userNewCardColor }")
-            span All Spaces
+            span {{ t('sidebar.allSpaces') }}
           button(@click="clearUserNewCardColor")
             img.icon.cancel(src="@/assets/add.svg")
         ColorPicker(

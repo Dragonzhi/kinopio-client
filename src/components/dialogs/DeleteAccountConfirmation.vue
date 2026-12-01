@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useApiStore } from '@/stores/useApiStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -11,6 +12,7 @@ import utils from '@/utils.js'
 const globalStore = useGlobalStore()
 const apiStore = useApiStore()
 const userStore = useUserStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 
@@ -80,28 +82,28 @@ const cancel = () => {
 <template lang="pug">
 dialog.delete-all-confirmation.narrow(v-if="props.visible" :open="props.visible" @click.left.stop ref="dialogElement" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
-    p Permanently Delete Account
+    p {{ t('deleteAccount.title') }}
   section
     section.subsection(v-if="isUpgraded")
-      span Or cancel paid subscription
+      span {{ t('deleteAccount.cancelPaidSubscription') }}
       .row.billing-cancel
         button(@click.left.stop="toggleUserBillingSettingsIsVisible")
-          span Billing
+          span {{ t('deleteAccount.billing') }}
     section.subsection.danger
-      p(v-if="isSignedIn") Permanently Delete your account and all your spaces from this computer and Kinopio's servers?
-      p(v-else) Permanently Delete your account and all your spaces and user data from this computer?
+      p(v-if="isSignedIn") {{ t('deleteAccount.signedInConfirmation') }}
+      p(v-else) {{ t('deleteAccount.signedOutConfirmation') }}
     section.subsection.danger
-      p Type "Permanently Delete Account" in the input below to confirm. There is no going back. Please be certain.
+      p {{ t('deleteAccount.confirmationInstruction') }}
       p
-        input(type="text" v-model="state.deleteUserConfirmation" placeholder="Confirmation Input")
+        input(type="text" v-model="state.deleteUserConfirmation" :placeholder="t('deleteAccount.confirmationPlaceholder')")
     .row
       .segmented-buttons
         button(@click.left="cancel")
           img.icon.cancel(src="@/assets/add.svg")
-          span Cancel
+          span {{ t('common.cancel') }}
         button.danger(@click.left="deleteUserPermanent" :disabled="!deleteUserPermanentIsConfirmed" class="{disabled: !deleteUserPermanentIsConfirmed}")
           img.icon(src="@/assets/remove.svg")
-          span Delete All
+          span {{ t('deleteAccount.deleteAll') }}
           Loader(:visible="state.loading.deleteUserPermanent")
 </template>
 

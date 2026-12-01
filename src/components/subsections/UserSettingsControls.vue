@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -12,6 +13,7 @@ import BackgroundPreview from '@/components/BackgroundPreview.vue'
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 const props = defineProps({
   visible: Boolean
@@ -96,49 +98,49 @@ const clearTips = () => {
 .controls-settings(v-if="visible")
   section
     .row
-      span Accessibility
+      span {{ t('settingsControls.accessibility') }}
     .row(v-if="deviceSupportsHapticFeedback")
       label(:class="{active: shouldDisableHapticFeedback}" @click.left.prevent="toggleShouldDisableHapticFeedback" @keydown.stop.enter="toggleShouldDisableHapticFeedback")
         input(type="checkbox" v-model="shouldDisableHapticFeedback")
         img.icon.vibrate(src="@/assets/vibrate.svg")
-        span Disable Haptic Feedback
+        span {{ t('settingsControls.disableHapticFeedback') }}
     .row
       label(:class="{ active: shouldDisableStickyCards }" @click.left.prevent="toggleShouldUseStickyCards" @keydown.stop.enter="toggleShouldUseStickyCards")
         input(type="checkbox" v-model="shouldDisableStickyCards")
-        span Disable Sticky Cards
+        span {{ t('settingsControls.disableStickyCards') }}
     .row
       label(:class="{active: shouldIncreaseUIContrast}" @click.left.prevent="toggleShouldIncreaseUIContrast" @keydown.stop.enter="toggleShouldIncreaseUIContrast")
         input(type="checkbox" v-model="shouldIncreaseUIContrast")
-        span Increase UI Contrast
+        span {{ t('settingsControls.increaseUIContrast') }}
     .row
       label(:class="{ active: shouldPauseConnectionDirections }" @click.left.prevent="toggleShouldPauseConnectionDirections" @keydown.stop.enter="toggleShouldPauseConnectionDirections")
         input(type="checkbox" v-model="shouldPauseConnectionDirections")
-        span Pause Connection Directions
+        span {{ t('settingsControls.pauseConnectionDirections') }}
 
   section
     .row.title-row
-      span Outside Space Color
+      span {{ t('settingsControls.outsideSpaceColor') }}
       .button-wrap
         button.small-button(@click="toggleOutsideSpaceColorTipsIsVisible" :class="{ active: state.outsideSpaceColorTipsIsVisible }")
           span ?
     section.subsection(v-if="state.outsideSpaceColorTipsIsVisible")
-      p The area outside your space, visible when zoomed out
+      p {{ t('settingsControls.outsideSpaceColorDescription') }}
     .row
       .outside-space(:style="outsideSpaceStyles")
         BackgroundPreview(:space="currentSpace")
       .segmented-buttons
         button(:class="{ active: !outsideSpaceBackgroundIsStatic }" @click="updateOutsideSpaceBackgroundIsStatic(false)")
-          span Colorful
+          span {{ t('settingsControls.colorful') }}
         button(:class="{ active: outsideSpaceBackgroundIsStatic }" @click="updateOutsideSpaceBackgroundIsStatic(true)")
-          span Grey
+          span {{ t('settingsControls.grey') }}
 
   section
     .row.title-row
-      span Zoom
+      span {{ t('settingsControls.zoom') }}
     .row
       label(:class="{ active: shouldInvertZoom }" @click.left.prevent="toggleShouldInvertZoom" @keydown.stop.enter="toggleShouldInvertZoom")
         input(type="checkbox" v-model="shouldInvertZoom")
-        span Invert Zoom Direction
+        span {{ t('settingsControls.invertZoomDirection') }}
 
 </template>
 

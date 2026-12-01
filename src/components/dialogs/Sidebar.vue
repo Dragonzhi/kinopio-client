@@ -20,10 +20,12 @@ import Note from '@/components/sidebar/Note.vue'
 import AtUserMentions from '@/components/sidebar/AtUserMentions.vue'
 import AtDateMentions from '@/components/sidebar/AtDateMentions.vue'
 import SidebarResize from '@/components/SidebarResize.vue'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 const maxIterations = 30
 let currentIteration, updatePositionTimer
@@ -205,44 +207,44 @@ dialog#sidebar.sidebar.is-pinnable(
         //- first row
         .segmented-buttons
           //- Inbox
-          button(@click.left="toggleSection('inbox')" :class="{ active: state.inboxIsVisible}" title="Move from Inbox")
+          button(@click.left="toggleSection('inbox')" :class="{ active: state.inboxIsVisible}" :title="t('sidebar.moveFromInbox')")
             img.icon(src="@/assets/inbox.svg")
           //- Favorites
-          button(@click.left="toggleSection('favorites')" :class="{ active: state.favoritesIsVisible}" title="Favorites")
+          button(@click.left="toggleSection('favorites')" :class="{ active: state.favoritesIsVisible}" :title="t('sidebar.favorites')")
             img.icon(src="@/assets/heart-empty.svg")
           //- Stats
-          button(@click.left="toggleSection('stats')" :class="{active: state.statsIsVisible}" title="Stats")
+          button(@click.left="toggleSection('stats')" :class="{active: state.statsIsVisible}" :title="t('sidebar.stats')")
             img.icon.stats(src="@/assets/stats.svg")
           //- Tags
-          button(@click.left="toggleSection('tags')" :class="{ active: state.tagsIsVisible}" title="Space Tags")
-            span Tags
+          button(@click.left="toggleSection('tags')" :class="{ active: state.tagsIsVisible}" :title="t('sidebar.spaceTags')")
+            span {{ t('tag.label') }}
           //- Links
-          button(@click.left="toggleSection('links')" :class="{ active: state.linksIsVisible}" title="Backlinks")
-            span Links
+          button(@click.left="toggleSection('links')" :class="{ active: state.linksIsVisible}" :title="t('sidebar.backlinks')")
+            span {{ t('sidebar.links') }}
         //- second row
         .segmented-buttons
           //- Todos
-          button(@click.left="toggleSection('todos')" :class="{ active: state.todosIsVisible}" title="Todos")
-            span Todos
+          button(@click.left="toggleSection('todos')" :class="{ active: state.todosIsVisible}" :title="t('sidebar.todos')")
+            span {{ t('sidebar.todos') }}
           //- @
-          button(@click.left="toggleSection('atUserMentions')" :class="{ active: state.atUserMentionsIsVisible}" title="@User Mentions")
+          button(@click.left="toggleSection('atUserMentions')" :class="{ active: state.atUserMentionsIsVisible}" :title="t('sidebar.userMentions')")
             img.icon.at(src="@/assets/at.svg")
           //- Dates
-          button(@click.left="toggleSection('atDateMentions')" :class="{ active: state.atDateMentionsIsVisible}" title="Due Dates")
+          button(@click.left="toggleSection('atDateMentions')" :class="{ active: state.atDateMentionsIsVisible}" :title="t('sidebar.dueDates')")
             img.icon.cal(src="@/assets/cal.svg")
           //- Note
-          button(@click.left="toggleSection('note')" :class="{ active: state.noteIsVisible}" title="Note")
+          button(@click.left="toggleSection('note')" :class="{ active: state.noteIsVisible}" :title="t('sidebar.note')")
             img.icon.note(src="@/assets/note.svg")
           //- Favorites
-          button(@click.left="toggleSection('history')" :class="{ active: state.historyIsVisible}" title="Space History")
+          button(@click.left="toggleSection('history')" :class="{ active: state.historyIsVisible}" :title="t('sidebar.spaceHistory')")
             img.icon.time(src="@/assets/time.svg")
           //- Removed
-          button(@click.left="toggleSection('removed')" :class="{ active: state.removedIsVisible}" title="Removed Cards and Spaces")
+          button(@click.left="toggleSection('removed')" :class="{ active: state.removedIsVisible}" :title="t('sidebar.removedItems')")
             img.icon(src="@/assets/remove.svg")
             img.icon.remove-undo(src="@/assets/undo.svg")
 
       //- Pin
-      .button-wrap.pin-button-wrap(@click.left="toggleDialogIsPinned" title="Pin dialog")
+      .button-wrap.pin-button-wrap(@click.left="toggleDialogIsPinned" :title="t('settings.pinDialog')")
         button.small-button(:class="{active: dialogIsPinned}")
           img.icon.pin.right-pin(src="@/assets/pin.svg")
 

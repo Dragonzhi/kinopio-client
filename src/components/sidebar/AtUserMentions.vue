@@ -12,12 +12,14 @@ import ItemList from '@/components/ItemList.vue'
 import utils from '@/utils.js'
 import Loader from '@/components/Loader.vue'
 import UserLabelInline from '@/components/UserLabelInline.vue'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
 const userStore = useUserStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -164,30 +166,28 @@ const selectCard = (card) => {
       div
         .title-label-wrap
           UserLabelInline(:user="currentUser" :shouldHideName="true" :isAtMention="true")
-          span.title-label Mentions
+          span.title-label {{ t('sidebar.mentions') }}
         Loader(:visible="state.isLoading" :isSmall="true")
         OfflineBadge
 
     .row
       .segmented-buttons
         button(:class="{ active: scopeIsCurrentSpace }" @click="updateScopeIsCurrentSpace(true)")
-          span Current Space
+          span {{ t('sidebar.currentSpace') }}
         button(:class="{ active: !scopeIsCurrentSpace }" @click="updateScopeIsCurrentSpace(false)")
-          span All Spaces
+          span {{ t('sidebar.allSpaces') }}
 
     section.subsection(v-if="!currentUserIsSignedIn && !scopeIsCurrentSpace")
       .row.badge.info
-        span Sign Up or In to access your @mentions
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+        span {{ t('sidebar.signInToAccessMentions') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('common.signUpOrIn') }}
 
     //- error
     .badge.error-badge.danger(v-if="state.isError")
-      span (シ_ _)シ Something went wrong, Please try again or contact support
+      span {{ t('errors.somethingWentWrong') }}
     //- empty
     section.subsection.tips(v-if="!isItems && !state.isLoading")
-      span Use{{' '}}
-        span.badge.info @
-        span to assign users to cards
+      span {{ t('sidebar.userMentionsEmptyState', { syntax: '@' }) }}
 
   //- items
   template(v-if="isItems")

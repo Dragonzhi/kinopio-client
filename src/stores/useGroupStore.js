@@ -262,7 +262,7 @@ export const useGroupStore = defineStore('groups', {
           userId
         })
         globalStore.addNotification({
-          message: 'Joined Group',
+          message: 'notifications.joinedGroup',
           type: 'success',
           isPersistentItem: true,
           group: response.group
@@ -274,7 +274,7 @@ export const useGroupStore = defineStore('groups', {
       } catch (error) {
         console.error('🚒 joinGroup', error)
         globalStore.addNotification({
-          message: 'Failed to Join Group',
+          message: 'notifications.failedToJoinGroup',
           type: 'danger',
           icon: 'group',
           isPersistentItem: true

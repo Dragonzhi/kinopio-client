@@ -13,12 +13,14 @@ import User from '@/components/User.vue'
 import utils from '@/utils.js'
 
 import debounce from 'lodash-es/debounce'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -119,14 +121,14 @@ const toggleShowIncoming = (value) => {
   section
     .row.title-row
       div
-        span Backlinks
+        span {{ t('sidebar.backlinks') }}
         Loader(:visible="state.loading" :isSmall="true")
     .row
       .segmented-buttons
         button(:class="{ active: state.showIncoming }" @click="toggleShowIncoming(true)")
-          span Incoming
+          span {{ t('sidebar.linksIncoming') }}
         button(:class="{ active: !state.showIncoming }" @click="toggleShowIncoming(false)")
-          span Outgoing
+          span {{ t('sidebar.linksOutgoing') }}
   section.results-section(v-if="shouldShowSpaces" ref="resultsElement")
     SpaceList(
       :spaces="spaces"
@@ -138,11 +140,8 @@ const toggleShowIncoming = (value) => {
     )
   section.tips-section(v-else)
     .badge.secondary
-      span Other spaces with cards that link to this space can be found here.
-      p Type
-        span {{' '}}
-        span.badge.info /
-        span when editing a card to create links.
+      span {{ t('sidebar.linksEmptyState') }}
+      p {{ t('sidebar.linksSyntaxHint', { syntax: '/' }) }}
 </template>
 
 <style lang="stylus">

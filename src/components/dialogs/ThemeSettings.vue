@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
@@ -11,6 +12,7 @@ import utils from '@/utils.js'
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const themeStore = useThemeStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 
@@ -75,23 +77,23 @@ const removeBackground = () => {
 <template lang="pug">
 dialog.narrow.theme-and-colors-settings(v-if="visible" :open="visible" ref="dialogElement" @click.stop)
   section.title-section
-    p Theme Settings
+    p {{ t('theme.settingsTitle') }}
   section
     .button-wrap
       label(:class="{active: themeIsSystem}" @click.left.prevent="toggleThemeIsSystem" @keydown.stop.enter="toggleThemeIsSystem")
         input(type="checkbox" v-model="themeIsSystem")
-        span Use System Theme
+        span {{ t('theme.useSystemTheme') }}
   //- space background
   section
     .row
-      p Set current background as the default for new spaces
+      p {{ t('theme.setCurrentBackgroundAsDefault') }}
     .row
       .button-wrap
         .segmented-buttons
           button(:class="{active: userHasDefaultBackground}" @click.left.stop="updateBackground")
             template(v-if="userHasDefaultBackground")
               BackgroundPreview(:space="spaceDefaults")
-            span Set Background
+            span {{ t('theme.setBackground') }}
           button(@click.left.stop="removeBackground")
             img.icon.cancel(src="@/assets/add.svg")
 </template>

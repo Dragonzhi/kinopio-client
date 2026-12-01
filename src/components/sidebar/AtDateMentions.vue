@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -21,6 +22,7 @@ const cardStore = useCardStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
 const userStore = useUserStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -172,34 +174,32 @@ const selectCard = (card) => {
   section
     .row.title-row
         div
-          span Due Dates
+          span {{ t('sidebar.dueDates') }}
           Loader(:visible="state.isLoading" :isSmall="true")
           OfflineBadge
         div
           //- settings
-          button.small-button.settings-button(@click.stop="triggerDateAndTimeSettingsIsVisible" title="Date and Time Settings")
+          button.small-button.settings-button(@click.stop="triggerDateAndTimeSettingsIsVisible" :title="t('common.dateAndTimeSettings')")
             img.icon.settings(src="@/assets/settings.svg")
 
     .row
       .segmented-buttons
         button(:class="{ active: scopeIsCurrentSpace }" @click="updateScopeIsCurrentSpace(true)")
-          span Current Space
+          span {{ t('date.currentSpace') }}
         button(:class="{ active: !scopeIsCurrentSpace }" @click="updateScopeIsCurrentSpace(false)")
-          span All Spaces
+          span {{ t('date.allSpaces') }}
 
     section.subsection(v-if="!currentUserIsSignedIn && !scopeIsCurrentSpace")
       .row.badge.info
-        span Sign Up or In to access your @mentions
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+        span {{ t('date.signUpOrInForMentions') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
 
     //- error
     .badge.error-badge.danger(v-if="state.isError")
-      span (シ_ _)シ Something went wrong, Please try again or contact support
+      span {{ t('errors.somethingWentWrong') }}
     //- empty
     section.subsection.tips(v-if="!isItems && !state.isLoading")
-      span Use{{' '}}
-        span.badge.info @
-        span to dates to cards
+      span {{ t('date.useAtMentionTip', { syntax: '@' }) }}
 
   //- //- items
   template(v-if="isItems")

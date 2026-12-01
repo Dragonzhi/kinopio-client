@@ -1,9 +1,11 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import utils from '@/utils.js'
 import apiKeyScopes from '@/data/apiKeyScopes.js'
 
+const { t } = useI18n()
 const dialogElement = ref(null)
 
 onMounted(() => {
@@ -51,8 +53,8 @@ dialog.narrow.api-key-scope-picker(v-if="props.visible" :open="props.visible" @c
     ul.results-list
       template(v-for="(scope in apiKeyScopes")
         li(:class="{ active: scopeIsActive(scope) }" @click.left="select(scope)")
-          span.badge.secondary {{ scope.friendlyName }}
-          p.description {{ scope.description }}
+          span.badge.secondary {{ t(`apiInfo.scopes.${scope.name}`) }}
+          p.description {{ t(`apiInfo.scopeDescriptions.${scope.name}`) }}
 </template>
 
 <style lang="stylus">

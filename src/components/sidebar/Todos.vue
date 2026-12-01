@@ -14,6 +14,7 @@ import ItemList from '@/components/ItemList.vue'
 import ProgressCircle from '@/components/ProgressCircle.vue'
 import utils from '@/utils.js'
 import Loader from '@/components/Loader.vue'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const boxStore = useBoxStore()
@@ -21,6 +22,7 @@ const cardStore = useCardStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
 const userStore = useUserStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -236,7 +238,7 @@ const selectBox = (box) => {
 const progressCircleTitle = computed(() => {
   let value = itemsRemainingCount.value / filteredTodoItems.value.length
   value = Math.round(value * 100)
-  return `${itemsRemainingCount.value}/${filteredTodoItems.value.length}, ${value}% Completed`
+  return t('sidebar.todosProgress', { remaining: itemsRemainingCount.value, total: filteredTodoItems.value.length, value })
 })
 const itemsRemainingCount = computed(() => {
   const value = filteredTodoItems.value.filter(card => !utils.nameIsChecked(card.name))
@@ -251,7 +253,7 @@ const itemsRemainingCount = computed(() => {
     .row.title-row
       div
         ProgressCircle(v-if="isTodoItems" :value="filteredCompleteTodoItems.length" :max="filteredTodoItems.length" :title="progressCircleTitle" :count="itemsRemainingCount")
-        span Todos
+        span {{ t('sidebar.todos') }}
         Loader(:visible="state.isLoading" :isSmall="true")
         OfflineBadge
 
@@ -276,23 +278,21 @@ const itemsRemainingCount = computed(() => {
     .row
       .segmented-buttons
         button(:class="{ active: scopeIsCurrentSpace }" @click="updateScopeIsCurrentSpace(true)")
-          span Current Space
+          span {{ t('sidebar.currentSpace') }}
         button(:class="{ active: !scopeIsCurrentSpace }" @click="updateScopeIsCurrentSpace(false)")
-          span All Spaces
+          span {{ t('sidebar.allSpaces') }}
 
     section.subsection(v-if="!currentUserIsSignedIn && !scopeIsCurrentSpace")
       .row.badge.info
-        span Sign Up or In to search your spaces
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+        span {{ t('sidebar.todosSignInPrompt') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('common.signUpOrIn') }}
 
     //- error
     .badge.error-badge.danger(v-if="state.isError")
-      span (シ_ _)シ Something went wrong, Please try again or contact support
+      span {{ t('errors.somethingWentWrong') }}
     //- empty
     section.subsection.tips(v-if="!isTodoItems && !state.isLoading")
-      span Prepend cards or boxes with
-        span.badge.info [ ]
-        span to create todos that you can track here.
+      span {{ t('sidebar.todosEmptyState', { syntax: '[ ]' }) }}
 
   //- items
   template(v-if="isTodoItems")

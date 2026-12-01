@@ -71,7 +71,8 @@ export const useUploadStore = defineStore('upload', {
       if (isFileTooBig) {
         throw {
           type: 'sizeLimit',
-          message: `To upload files over ${consts.freeUploadSizeLimit}mb, upgrade for unlimited size uploads`
+          message: 'notifications.uploadSizeLimit',
+          params: { size: consts.freeUploadSizeLimit }
         }
       }
     },
@@ -81,7 +82,7 @@ export const useUploadStore = defineStore('upload', {
       if (isBlocked) {
         throw {
           type: 'blockedFileType',
-          message: 'for security reasons, executable files cannot be uploaded'
+          message: 'notifications.executableBlocked'
         }
       }
     },
@@ -174,35 +175,35 @@ export const useUploadStore = defineStore('upload', {
       userStore.notifyReadOnly(position)
       const canEditSpace = userStore.getUserCanEditSpace
       if (!canEditSpace) {
-        globalStore.addNotification({ message: 'You can only upload files on spaces you can edit', type: 'info' })
+        globalStore.addNotification({ message: 'notifications.uploadNotEditable', type: 'info' })
         return
       }
       const cardIds = []
       if (!userStore.getUserIsSignedIn) {
-        globalStore.addNotificationWithPosition({ message: 'Sign Up or In', position, type: 'info', layer: 'space', icon: 'cancel' })
-        globalStore.addNotification({ message: 'To upload files, you need to Sign Up or In', type: 'info' })
+        globalStore.addNotificationWithPosition({ message: 'notifications.signUpOrIn', position, type: 'info', layer: 'space', icon: 'cancel' })
+        globalStore.addNotification({ message: 'notifications.signUpOrInToUpload', type: 'info' })
         return
       }
       // check if outside space
       const isOutsideSpace = utils.isPositionOutsideOfSpace(position)
       if (isOutsideSpace) {
         position = utils.cursorPositionInPage(event)
-        globalStore.addNotificationWithPosition({ message: 'Outside Space', position, type: 'info', icon: 'cancel', layer: 'app' })
+        globalStore.addNotificationWithPosition({ message: 'notifications.outsideSpace', position, type: 'info', icon: 'cancel', layer: 'app' })
         return
       }
       // check free cards created limit, each file creates a card
       const cardsCreatedWillBeOverLimit = userStore.cardsCreatedCount + files.length > consts.freeCardsCreatedLimit
       const shouldPreventAddFreeCards = !userStore.isUpgraded && !spaceStore.getSpaceCreatorIsUpgraded && cardsCreatedWillBeOverLimit
       if (shouldPreventAddFreeCards) {
-        globalStore.addNotificationWithPosition({ message: 'Over Card Limit', position, type: 'danger', layer: 'space', icon: 'cancel' })
+        globalStore.addNotificationWithPosition({ message: 'notifications.overCardLimit', position, type: 'danger', layer: 'space', icon: 'cancel' })
         globalStore.updateNotifyCardsCreatedIsOverLimit(true)
         return
       }
       // check blocked file types
       const hasBlockedFile = files.find(file => blockedExtensions.some(ext => file.name.toLowerCase().endsWith(ext)))
       if (hasBlockedFile) {
-        globalStore.addNotificationWithPosition({ message: 'File Type Blocked', position, type: 'danger', layer: 'space', icon: 'cancel' })
-        globalStore.addNotification({ message: 'Executable files cannot be uploaded', type: 'danger' })
+        globalStore.addNotificationWithPosition({ message: 'notifications.fileTypeBlocked', position, type: 'danger', layer: 'space', icon: 'cancel' })
+        globalStore.addNotification({ message: 'notifications.executableBlocked', type: 'danger' })
         return
       }
       // check sizeLimit
@@ -211,8 +212,8 @@ export const useUploadStore = defineStore('upload', {
         return utils.isFileTooBig({ file, userIsUpgraded })
       })
       if (filesTooBig) {
-        globalStore.addNotificationWithPosition({ message: 'Too Big', position, type: 'danger', layer: 'space', icon: 'cancel' })
-        globalStore.addNotification({ message: `To upload files over ${consts.freeUploadSizeLimit}mb, upgrade for unlimited size uploads`, type: 'danger' })
+        globalStore.addNotificationWithPosition({ message: 'notifications.tooBig', position, type: 'danger', layer: 'space', icon: 'cancel' })
+        globalStore.addNotification({ message: 'notifications.uploadSizeLimit', params: { size: consts.freeUploadSizeLimit }, type: 'danger' })
         return
       }
       // add cards
@@ -255,8 +256,8 @@ export const useUploadStore = defineStore('upload', {
           await this.uploadFile({ file, cardId })
         } catch (error) {
           console.error('🚒', error)
-          globalStore.addNotificationWithPosition({ message: error.message, position, type: 'danger', layer: 'space', icon: 'cancel' })
-          globalStore.addNotification({ message: error.message, type: 'danger' })
+          globalStore.addNotificationWithPosition({ message: error.message, params: error.params, position, type: 'danger', layer: 'space', icon: 'cancel' })
+          globalStore.addNotification({ message: error.message, params: error.params, type: 'danger' })
         }
       }))
     }

@@ -132,6 +132,9 @@ dialog.user-settings
     right 8px
   .pin-button
     margin 0
+  #locale-select
+    min-width 110px
+    padding-right 24px
   .cards-settings,
   .connections-settings
     section:not(.subsection)

@@ -227,7 +227,7 @@ dialog.user-notifications(v-if="props.visible" :open="props.visible" ref="dialog
   section.title-section(ref="titleElement")
     .row.title-row
       div
-        span Notifications
+        span {{ t('settingsGeneral.notifications') }}
         Loader(:visible="props.loading")
       .button-wrwap
         button.small-button.remove-button.danger(@click.left.stop="deleteUserNotifications")
@@ -236,7 +236,7 @@ dialog.user-notifications(v-if="props.visible" :open="props.visible" ref="dialog
     OfflineBadge
 
   section(v-if="!props.loading && !state.filteredNotifications.length")
-    p Cards added to your spaces by collaborators can be found here
+    p {{ t('notificationSettings.emptyState') }}
 
   section.results-section(v-if="state.filteredNotifications.length" :style="{'max-height': state.resultsHeight + 'px'}")
     ul.results-list(v-if="state.filteredNotifications.length")

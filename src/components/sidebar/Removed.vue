@@ -13,12 +13,14 @@ import cache from '@/cache.js'
 import Loader from '@/components/Loader.vue'
 import PrivacyIcon from '@/components/PrivacyIcon.vue'
 import utils from '@/utils.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 const resultsElement = ref(null)
 
@@ -56,9 +58,9 @@ const isLoading = computed(() => {
 })
 const cardsOrSpacesLabel = computed(() => {
   if (state.cardsVisible) {
-    return 'cards'
+    return t('sidebar.cardsLowercase')
   } else {
-    return 'spaces'
+    return t('sidebar.spacesLowercase')
   }
 })
 const currentSpace = computed(() => spaceStore.getSpaceAllState)
@@ -255,48 +257,48 @@ const items = computed(() => {
 .removed(v-if="visible" :style="styles")
   section
     .row
-      span Restore Removed Items
+      span {{ t('sidebar.restoreRemovedItems') }}
       Loader(:visible="isLoading" :isSmall="true")
 
     .segmented-buttons
       button(@click.left="showCards" :class="{active: state.cardsVisible}")
         img.icon(src="@/assets/remove.svg")
-        span Cards in Space
+        span {{ t('sidebar.cardsInSpace') }}
       button(@click.left="showSpaces" :class="{active: !state.cardsVisible}")
         img.icon(src="@/assets/remove.svg")
-        span Spaces
+        span {{ t('sidebar.spaces') }}
 
       //- delete all
     .row.delete-all-button-row
       button.small-button(@click="toggleDeleteAllConfirmationIsVisible" :class="{ active: state.deleteAllConfirmationIsVisible }")
         img.icon(src="@/assets/remove.svg")
-        span Delete All
+        span {{ t('sidebar.deleteAll') }}
     //- delete all confirmation
     section.subsection(v-if="state.deleteAllConfirmationIsVisible")
       p
-        span Permanently delete all removed {{cardsOrSpacesLabel}} and uploads?
+        span {{ t('sidebar.deleteAllConfirmation', { items: cardsOrSpacesLabel }) }}
       .segmented-buttons
         button.danger(@click.left.stop="deleteAll")
           img.icon(src="@/assets/remove.svg")
-          span Delete All
+          span {{ t('sidebar.deleteAll') }}
         button(@click.left.stop="toggleDeleteAllConfirmationIsVisible")
           img.icon.cancel(src="@/assets/add.svg")
-          span Cancel
+          span {{ t('common.cancel') }}
     .row(v-if="state.isSuccess")
       span.badge.success
-        span Deleted All
+        span {{ t('sidebar.deletedAll') }}
 
   section.tips-section(v-if="!items.length")
     template(v-if="state.cardsVisible")
       section.subsection
-        p Removed cards from this space can be restored here
+        p {{ t('sidebar.removedCardsEmptyState') }}
         p(v-if="!currentUserCanEditSpace")
           span.badge.info
             PrivacyIcon(:privacy="currentSpace.privacy" :closedIsNotVisible="true")
-            span You need to be a collaborator
+            span {{ t('sidebar.collaboratorRequired') }}
     template(v-if="!state.cardsVisible")
       section.subsection
-        p Removed spaces can be restored here
+        p {{ t('sidebar.removedSpacesEmptyState') }}
 
   section.results-section(v-if="items.length" ref="resultsElement" :style="{'max-height': state.resultsSectionHeight + 'px'}")
 
@@ -314,7 +316,7 @@ const items = computed(() => {
             .segmented-buttons
               button.small-button.danger(@click.left.stop="deleteItem(item)")
                 img.icon(src="@/assets/remove.svg")
-                span Delete
+                span {{ t('common.delete') }}
               button.small-button(@click.left.stop="hideRemoveConfirmation")
                 img.icon.cancel(src="@/assets/add.svg")
 

@@ -1,5 +1,8 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const emit = defineEmits(['clearDrawing', 'closeDialogs'])
 
@@ -20,7 +23,7 @@ dialog.narrow.clear-drawing-confirmation(v-if="props.visible" :open="props.visib
   section
     button.danger.small-button(@click="clearDrawing")
       img.icon.remove(src="@/assets/remove.svg")
-      span Clear Drawing
+      span {{ t('clearDrawing.clearDrawing') }}
     button.small-button(@click="closeDialogs")
       img.icon.cancel(src="@/assets/add.svg")
 </template>

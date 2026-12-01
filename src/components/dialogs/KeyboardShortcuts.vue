@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -13,6 +14,7 @@ import utils from '@/utils.js'
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 
@@ -47,9 +49,9 @@ const isMobile = computed(() => utils.isMobile())
 const shouldUseLastConnectionColor = computed(() => userStore.shouldUseLastConnectionColor)
 const lastOrNewConnectionColorControlSetting = computed(() => {
   if (shouldUseLastConnectionColor.value) {
-    return 'New'
+    return t('shortcuts.new')
   } else {
-    return 'Last'
+    return t('shortcuts.last')
   }
 })
 
@@ -104,163 +106,163 @@ const toggleChecked = (name) => {
 dialog.keyboard-shortcuts.wide(v-if="visible" :open="visible" @click.left.stop ref="dialogElement" @click="closeDialogs" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
     .row
-      p Keyboard Shortcuts
+      p {{ t('shortcuts.title') }}
       .badge.keyboard-shortcut ?
     .categories
       template(v-for="category in categories" :key="category.name")
-        .badge.secondary.button-badge(:class="{ active: categoryButtonIsVisible(category.name) }" :style="{ 'background-color': category.color }" @click="updateSelectedCategory(category.name)") {{category.name}}
+        .badge.secondary.button-badge(:class="{ active: categoryButtonIsVisible(category.name) }" :style="{ 'background-color': category.color }" @click="updateSelectedCategory(category.name)") {{ t(`shortcuts.categories.${category.name.toLowerCase()}`) }}
   section
     //- General
     template(v-if="categoryIsVisible('General')")
       .section-title
-        .badge.info(:style="{ 'background-color': categoryColor('General') }") General
+        .badge.info(:style="{ 'background-color': categoryColor('General') }") {{ t('shortcuts.categories.general') }}
       article
         .row
           .badge.title
             //- [.]
-            .checkbox-wrap(title="Uncheck to disable N shortcut")
+            .checkbox-wrap(:title="t('shortcuts.uncheckToDisableNewSpaceShortcut')")
               label(:class="{active: checkboxStateNewSpace }")
                 input(name="checkbox" type="checkbox" v-model="checkboxStateNewSpace")
             img.icon(src="@/assets/add.svg" :class="{'is-disabled': !isChecked('newSpace')}")
-            span(:class="{'is-disabled': !isChecked('newSpace')}") New Space
+            span(:class="{'is-disabled': !isChecked('newSpace')}") {{ t('shortcuts.newSpace') }}
           .badge.keyboard-shortcut(:class="{'is-disabled': !isChecked('newSpace')}") N
       article
         .row
           .badge.title
             img.icon.dark(src="@/assets/dark.svg")
-            span Toggle Dark Theme
+            span {{ t('shortcuts.toggleDarkTheme') }}
           .badge.keyboard-shortcut T
       article
         .row
           .badge.title
             img.icon.cancel(src="@/assets/add.svg")
-            span Close Dialogs
+            span {{ t('shortcuts.closeDialogs') }}
           .badge.keyboard-shortcut Escape
 
     //- General
     template(v-if="categoryIsVisible('Toolbar')")
       .section-title
-        .badge.info(:style="{ 'background-color': categoryColor('Toolbar') }") Toolbar
+        .badge.info(:style="{ 'background-color': categoryColor('Toolbar') }") {{ t('shortcuts.categories.toolbar') }}
       article
         .row
           .badge.title
             img.icon.box-icon(src="@/assets/line.svg")
-            span Insert Line Divider
+            span {{ t('shortcuts.insertLineDivider') }}
           .badge.keyboard-shortcut –
       article
         .row
           .badge.title
             img.icon.box-icon(src="@/assets/box.svg")
-            span Draw Box
+            span {{ t('shortcuts.drawBox') }}
           .badge.keyboard-shortcut B
       article
         .row
           .badge.title
             img.icon.list-icon(src="@/assets/list.svg")
-            span Draw List
+            span {{ t('shortcuts.drawList') }}
           .badge.keyboard-shortcut L
       article
         .row
           .badge.title
             img.icon.pencil(src="@/assets/pencil.svg")
-            span Drawing Mode
+            span {{ t('shortcuts.drawingMode') }}
           .badge.keyboard-shortcut D
 
     //- Drawing
     template(v-if="categoryIsVisible('Drawing')")
       .section-title
-        .badge.info(:style="{ 'background-color': categoryColor('Drawing') }") Drawing
+        .badge.info(:style="{ 'background-color': categoryColor('Drawing') }") {{ t('shortcuts.categories.drawing') }}
       article
         .row
           .badge.title
             img.icon.brush-size(src="@/assets/brush-size-l.svg")
-            span Cycle Brush Size
+            span {{ t('shortcuts.cycleBrushSize') }}
           .badge.keyboard-shortcut S
       article
         .row
           .badge.title
             img.icon.eraser(src="@/assets/eraser.svg")
-            span Toggle Eraser
+            span {{ t('shortcuts.toggleEraser') }}
           .badge.keyboard-shortcut E
       article
         .row
           .badge.title
             img.icon(src="@/assets/constrain-axis.svg")
-            span Straight Lines
+            span {{ t('shortcuts.straightLines') }}
           .badge.keyboard-shortcut Shift-Drag
 
     //- Navigate
     template(v-if="categoryIsVisible('Navigate')")
       .section-title
-        .badge.info(:style="{ 'background-color': categoryColor('Navigate') }") Navigate
+        .badge.info(:style="{ 'background-color': categoryColor('Navigate') }") {{ t('shortcuts.categories.navigate') }}
       article
         .row
           .badge.title
             img.icon.toc(src="@/assets/toc.svg")
-            span Toggle TOC
+            span {{ t('shortcuts.toggleToc') }}
           .badge.keyboard-shortcut C
       article
         .row
           .badge.title
             img.icon.toc(src="@/assets/minimap.svg")
-            span Toggle Minimap
+            span {{ t('shortcuts.toggleMinimap') }}
           .badge.keyboard-shortcut M
       article
         .row
           .badge.title
             img.icon.presentation(src="@/assets/presentation.svg")
-            span Presentation Mode
+            span {{ t('shortcuts.presentationMode') }}
           .badge.keyboard-shortcut P
       article
         .row
           .badge.title
             img.icon.hand(src="@/assets/hand.svg")
-            span Drag to Pan
-          .badge.keyboard-shortcut Space/Right-Click Drag
+            span {{ t('shortcuts.dragToPan') }}
+          .badge.keyboard-shortcut {{ t('shortcuts.spaceOrRightClickDrag') }}
       article
         .row
           .badge.title
             img.icon.magnifying-glass(src="@/assets/magnifying-glass.svg")
-            span Zoom In or Out
-          .badge.keyboard-shortcut {{meta}}-+/-, {{meta}}-Scroll
+            span {{ t('shortcuts.zoomInOrOut') }}
+          .badge.keyboard-shortcut {{ t('shortcuts.metaZoom', { meta }) }}
       article
         .row
           .badge.title
             img.icon.magnifying-glass(src="@/assets/magnifying-glass-negative.svg")
-            span Toggle Max Zoom Out
+            span {{ t('shortcuts.toggleMaxZoomOut') }}
           .badge.keyboard-shortcut Z
 
     //- Edit
     template(v-if="categoryIsVisible('Edit')")
       .section-title
-        .badge.info(:style="{ 'background-color': categoryColor('Edit') }") Edit
+        .badge.info(:style="{ 'background-color': categoryColor('Edit') }") {{ t('shortcuts.categories.edit') }}
       article
         .row.multiple-items
           .badge.title
             img.icon(src="@/assets/add.svg")
-            span Add Card
+            span {{ t('shortcuts.addCard') }}
           .badge.keyboard-shortcut Enter
       article
         .row
           .badge.title
             img.icon(src="@/assets/add.svg")
-            span Add Child Card
+            span {{ t('shortcuts.addChildCard') }}
           .badge.keyboard-shortcut Shift-Enter
-        p Subsequent&nbsp;
-          span.badge.keyboard-shortcut Enter
-          span adds siblings
+        i18n-t(keypath="shortcuts.subsequentEnterAddsSiblings" tag="p")
+          template(#enter)
+            span.badge.keyboard-shortcut Enter
       article
         .row
           .badge.title
             img.icon(src="@/assets/line-break.svg")
-            span Line break in card
+            span {{ t('shortcuts.lineBreakInCard') }}
           .badge.keyboard-shortcut Ctrl-Enter
       article
         .row
           .badge.title
             img.icon(src="@/assets/constrain-axis.svg")
-            span Snap Align to Nearby Items
-          .badge.keyboard-shortcut Shift-Drag Item
+            span {{ t('shortcuts.snapAlignToNearbyItems') }}
+          .badge.keyboard-shortcut {{ t('shortcuts.shiftDragItem') }}
 
       //- article
       //-   .row
@@ -270,148 +272,150 @@ dialog.keyboard-shortcuts.wide(v-if="visible" :open="visible" @click.left.stop r
         .row
           .badge.title
             img.icon(src="@/assets/lock.svg")
-            span Toggle Lock Cards
+            span {{ t('shortcuts.toggleLockCards') }}
           .badge.keyboard-shortcut {{meta}}-Shift-L
       article
         .row
           .badge.title
             img.icon(src="@/assets/box.svg")
-            span Surround Selected Cards with Box
+            span {{ t('shortcuts.surroundSelectedCardsWithBox') }}
           .badge.keyboard-shortcut B
       article
         .row
           .badge.title
             img.icon.box-icon(src="@/assets/autoplay.svg")
-            span Duplicate Selected Boxes and Cards
-          .badge.keyboard-shortcut {{option}}-Drag
+            span {{ t('shortcuts.duplicateSelectedBoxesAndCards') }}
+          .badge.keyboard-shortcut {{ t('shortcuts.optionDrag', { option }) }}
       article
         .row
           .badge.title
             img.icon(src="@/assets/undo.svg")
-            span Undo/Redo
+            span {{ t('shortcuts.undoRedo') }}
           .badge.keyboard-shortcut {{meta}}-Z/{{meta}}-Shift-Z
 
     //- Select
     template(v-if="categoryIsVisible('Select')")
       .section-title
-        .badge.info(:style="{ 'background-color': categoryColor('Select') }") Select
+        .badge.info(:style="{ 'background-color': categoryColor('Select') }") {{ t('shortcuts.categories.select') }}
       article
         .row
           .badge.title
             img.icon(src="@/assets/box-select.svg")
-            span Box Select
+            span {{ t('shortcuts.boxSelect') }}
           .badge.keyboard-shortcut Shift-Drag
       article
         .row
           .badge.title
             img.icon(src="@/assets/brush.svg")
-            span Select All Cards
+            span {{ t('shortcuts.selectAllCards') }}
           .badge.keyboard-shortcut {{meta}}-A
       article
         .row
           .badge.title
             img.icon(src="@/assets/brush-y.svg")
-            span Select All Cards Below Cursor
+            span {{ t('shortcuts.selectAllCardsBelowCursor') }}
           .badge.keyboard-shortcut {{meta}}-Shift-A
       article
         .row
           .badge.title
             img.icon(src="@/assets/brush.svg")
-            span Select All Connected Cards
-          .badge.keyboard-shortcut {{meta}}-Click Card
+            span {{ t('shortcuts.selectAllConnectedCards') }}
+          .badge.keyboard-shortcut {{ t('shortcuts.metaClickCard', { meta }) }}
       article
         .row
           .badge.title
             img.icon(src="@/assets/brush.svg")
-            span Select All Cards Inside Box
-          .badge.keyboard-shortcut {{meta}}-Click Box
+            span {{ t('shortcuts.selectAllCardsInsideBox') }}
+          .badge.keyboard-shortcut {{ t('shortcuts.metaClickBox', { meta }) }}
       article
         .row
           .badge.title
             img.icon.box-icon(src="@/assets/box.svg")
-            span Move Box Without Moving Cards
-          .badge.keyboard-shortcut {{meta}}-Drag on Box
+            span {{ t('shortcuts.moveBoxWithoutMovingCards') }}
+          .badge.keyboard-shortcut {{ t('shortcuts.metaDragOnBox', { meta }) }}
       article
         .row
           .badge.title
             img.icon.cut(src="@/assets/cut.svg")
-            span Copy/Cut/Paste Selected Cards
+            span {{ t('shortcuts.copyCutPasteSelectedCards') }}
           .badge.keyboard-shortcut {{meta}}-C/{{meta}}-X/{{meta}}-V
-        p You can copy and paste cards between spaces
+        p {{ t('shortcuts.copyPasteBetweenSpaces') }}
       article
         .row
           .badge.title
             img.icon(src="@/assets/remove.svg")
-            span Remove Selected
+            span {{ t('shortcuts.removeSelected') }}
           .badge.keyboard-shortcut Delete
 
     //- Filter
     template(v-if="categoryIsVisible('Filter')")
       .section-title
-        .badge.info(:style="{ 'background-color': categoryColor('Filter') }") Filter
+        .badge.info(:style="{ 'background-color': categoryColor('Filter') }") {{ t('shortcuts.categories.filter') }}
       article
         .row
           .badge.title
             UserLabelInline(:user="currentUser" :shouldHideName="true")
-            span Toggle Card User Filter
+            span {{ t('shortcuts.toggleCardUserFilter') }}
           .badge.keyboard-shortcut 1
       article
         .row
           .badge.title
             img.icon.time(src="@/assets/time.svg")
-            span Toggle Card Date Filter
+            span {{ t('shortcuts.toggleCardDateFilter') }}
           .badge.keyboard-shortcut 2
       article
         .row
           .badge.title
             img.icon.time(src="@/assets/unchecked.svg")
-            span Toggle Cards Unchecked Filter
+            span {{ t('shortcuts.toggleCardsUncheckedFilter') }}
           .badge.keyboard-shortcut 3
       article
         .row
           .badge.title
             img.icon.time(src="@/assets/comment.svg")
-            span Toggle Hide Comment Cards
+            span {{ t('shortcuts.toggleHideCommentCards') }}
           .badge.keyboard-shortcut 4
 
     //- Connect
     template(v-if="categoryIsVisible('Connect')")
       .section-title
-        .badge.info(:style="{ 'background-color': categoryColor('Connect') }") Connect
+        .badge.info(:style="{ 'background-color': categoryColor('Connect') }") {{ t('shortcuts.categories.connect') }}
       article
         .row
           .badge.title
             img.icon.connector-icon(src="@/assets/connector-open.svg")
-            span Use {{lastOrNewConnectionColorControlSetting}} Connection Color
-          .badge.keyboard-shortcut Shift-Click on
+            span {{ t('shortcuts.useConnectionColor', { color: lastOrNewConnectionColorControlSetting }) }}
+          .badge.keyboard-shortcut {{ t('shortcuts.shiftClickOn') }}
             img.icon.connector-icon(src="@/assets/connector-open.svg")
-        p
-          span.badge.keyboard-shortcut Shift-Drag
-          span card connector or
-          span.badge.keyboard-shortcut Shift-Click
-          span 'Connect' button to use {{lastOrNewConnectionColorControlSetting}} connection color
+        i18n-t(keypath="shortcuts.connectWithColorDescription" tag="p")
+          template(#shiftDrag)
+            span.badge.keyboard-shortcut Shift-Drag
+          template(#shiftClick)
+            span.badge.keyboard-shortcut Shift-Click
+          template(#color)
+            | {{ lastOrNewConnectionColorControlSetting }}
 
     //- Search
     template(v-if="categoryIsVisible('Search')")
       .section-title
-        .badge.info(:style="{ 'background-color': categoryColor('Search') }") Search
+        .badge.info(:style="{ 'background-color': categoryColor('Search') }") {{ t('shortcuts.categories.search') }}
       article
         .row
           .badge.title
             img.icon(src="@/assets/search.svg")
-            span Search Spaces
+            span {{ t('shortcuts.searchSpaces') }}
           .badge.keyboard-shortcut {{meta}}–K
       article
         .row
           .badge.title
             img.icon(src="@/assets/search.svg")
-            span Search Cards in Current Space
+            span {{ t('shortcuts.searchCardsInCurrentSpace') }}
           .badge.keyboard-shortcut {{meta}}–F
       article
         .row
           .badge.title
             img.icon(src="@/assets/search.svg")
-            span Search Cards in All Spaces
+            span {{ t('shortcuts.searchCardsInAllSpaces') }}
           .badge.keyboard-shortcut {{meta}}–Shift–F
 
 </template>

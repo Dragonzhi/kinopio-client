@@ -8,11 +8,13 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import utils from '@/utils.js'
 import apiKeyScopes from '@/data/apiKeyScopes.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -50,11 +52,11 @@ const copy = async (event, text) => {
   position.x += -40
   try {
     await navigator.clipboard.writeText(text)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
     console.info('🍇 copied', text)
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 const truncatedApiKey = (string, size) => {
@@ -66,8 +68,8 @@ const scope = (appApiKey) => {
   return apiKeyScopes.find(scope => scope.name === appApiKey.scope)
 }
 const scopeDescription = (appApiKey) => {
-  const description = scope(appApiKey).description
-  return `Scope: ${description}`
+  const description = t(`apiInfo.scopeDescriptions.${appApiKey.scope}`)
+  return t('apiInfo.scopeDescription', { description })
 }
 const truncate = (string) => {
   return utils.truncated(string, 18)
@@ -105,17 +107,17 @@ const deleteApiKey = () => {
       span(:title="appApiKey.name") {{ truncate(appApiKey.name) }}
     div
       span.badge.secondary.scope-badge(:title="scopeDescription(appApiKey)")
-        span {{ scope(appApiKey).friendlyName }}
+        span {{ t(`apiInfo.scopes.${appApiKey.scope}`) }}
   .row
     span.badge.secondary.api-key-string(:data-apikey="appApiKey.apiKey")
       img.icon.key(src="@/assets/key.svg")
       code {{ truncatedApiKey(appApiKey.apiKey, 6) }}
     .button-wrap
-      button.small-button(@click.left="copy($event, appApiKey.apiKey)" title="Copy App API Key")
+      button.small-button(@click.left="copy($event, appApiKey.apiKey)" :title="t('apiInfo.copyAppApiKey')")
         img.icon.copy(src="@/assets/copy.svg")
-      button.small-button.danger(title="Rotate Key" @click.stop="toggleConfirmRotateKeyIsVisible" :class="{ active: state.confirmRotateKeyIsVisible }")
+      button.small-button.danger(:title="t('apiInfo.rotateKey')" @click.stop="toggleConfirmRotateKeyIsVisible" :class="{ active: state.confirmRotateKeyIsVisible }")
         img.refresh.icon(src="@/assets/refresh.svg")
-      button.small-button.danger(title="Delete Key" @click.stop="toggleConfirmDeleteKeyIsVisible" :class="{ active: state.confirmDeleteKeyIsVisible }")
+      button.small-button.danger(:title="t('apiInfo.deleteKey')" @click.stop="toggleConfirmDeleteKeyIsVisible" :class="{ active: state.confirmDeleteKeyIsVisible }")
         img.icon.remove(src="@/assets/remove.svg")
   //- rotate
   section.subsection(v-if="state.confirmRotateKeyIsVisible" @click.stop)
@@ -124,7 +126,7 @@ const deleteApiKey = () => {
         img.icon.cancel(src="@/assets/add.svg")
       button.small-button.danger(@click="rotateApiKey")
         img.refresh.icon(src="@/assets/refresh.svg")
-        span Rotate API Key
+        span {{ t('apiInfo.rotateApiKey') }}
   //- delete
   section.subsection(v-if="state.confirmDeleteKeyIsVisible" @click.stop)
     .row
@@ -132,7 +134,7 @@ const deleteApiKey = () => {
         img.icon.cancel(src="@/assets/add.svg")
       button.small-button.danger(@click="deleteApiKey" )
         img.icon.remove(src="@/assets/remove.svg")
-        span Delete API Key
+        span {{ t('apiInfo.deleteApiKey') }}
 </template>
 
 <style lang="stylus">

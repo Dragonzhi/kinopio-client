@@ -741,7 +741,7 @@ export const useSpaceStore = defineStore('space', {
       globalStore.resetPageSizes()
       this.restoreSpace(uniqueNewSpace)
       await this.saveSpace()
-      globalStore.addNotification({ message: 'Duplicated Space', type: 'success' })
+      globalStore.addNotification({ message: 'notifications.duplicatedSpace', type: 'success' })
     },
     async createNewSpace (name) {
       const globalStore = useGlobalStore()
@@ -1107,7 +1107,7 @@ export const useSpaceStore = defineStore('space', {
       const space = { id: spaceIdToRemove }
       this.loadLastSpace()
       await cache.removeSpace(space)
-      globalStore.addNotification({ message: `You were removed as a collaborator from ${name}`, type: 'info' })
+      globalStore.addNotification({ message: 'notifications.removedAsCollaborator', params: { name }, type: 'info' })
     },
     removeEmptyCards () {
       const cardStore = useCardStore()
@@ -1195,10 +1195,10 @@ export const useSpaceStore = defineStore('space', {
         this.loadLastSpace()
         cache.removeInvitedSpace(space)
         cache.deleteSpace(space)
-        globalStore.addNotification({ message: `You left ${space.name}`, type: 'success' })
+        globalStore.addNotification({ message: 'notifications.leftSpace', params: { name: space.name }, type: 'success' })
       } else {
         const userName = user.name || 'User'
-        globalStore.addNotification({ message: `${userName} removed from space`, type: 'success' })
+        globalStore.addNotification({ message: 'notifications.removedUserFromSpace', params: { name: userName }, type: 'success' })
       }
     },
     async removeUserFromSpace (removeUser) {
@@ -1217,7 +1217,7 @@ export const useSpaceStore = defineStore('space', {
       const userStore = useUserStore()
       const isSpaceMember = userStore.getUserIsSpaceMember
       if (!isSpaceMember && this.getSpaceIsOpen) {
-        globalStore.addNotification({ message: 'This space is open to comments', icon: 'comment', type: 'success' })
+        globalStore.addNotification({ message: 'notifications.spaceOpenToComments', icon: 'comment', type: 'success' })
       }
     },
 

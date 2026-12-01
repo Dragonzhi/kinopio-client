@@ -11,11 +11,13 @@ import utils from '@/utils.js'
 import consts from '@/consts.js'
 
 import dayjs from 'dayjs'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 const dialog = ref(null)
 
@@ -97,49 +99,49 @@ const toggleBillingFAQIsVisible = () => {
 dialog.narrow.user-billing(v-if="visible" :open="visible" @click.left.stop ref="dialog" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
     .row.title-row
-      span Billing
+      span {{ t('settingsGeneral.billing') }}
   //- free
   section(v-if="subscriptionIsFree")
-    p Your subscription has been set to free
+    p {{ t('billing.subscriptionSetFree') }}
 
   //- stripe
   section(v-else-if="subscriptionIsStripe")
-    p You can access receipts, update your payment method, or cancel through Stripe
+    p {{ t('billing.stripeDescription') }}
     button(@click="customerPortal" :class="{ active: state.loading }")
-      span Customer Portal
+      span {{ t('billing.customerPortal') }}
       Loader(:visible="state.loading")
     p.badge.danger(v-if="state.error.unknownServerError")
-      span (シ_ _)シ Something went wrong. Please try again or contact support.
+      span {{ t('errors.somethingWentWrong') }}
     //- faq
     button(@click="toggleBillingFAQIsVisible" :class="{ active: state.billingFAQIsVisible }")
-        span FAQ
+        span {{ t('billing.faq') }}
     section.subsection.section-faq(v-if="state.billingFAQIsVisible")
       details
-        summary(@click="closeOtherDetails") Can I change from a subscription to a one-time purchase?
+        summary(@click="closeOtherDetails") {{ t('billing.changeToLifetimeQuestion') }}
         section.subsection
-          p Stripe doesn't provide a built-in way to do this, so you'll need to first cancel your subscription from the Customer Portal, and wait for your plan to cancel. Then you can then re-upgrade using the lifetime purchase option.
+          p {{ t('billing.changeToLifetimeDescription') }}
 
   //- stripe lifetime
   section(v-else-if="stripePlanIsPurchased")
-    p You've purchased a lifetime plan. If you need a new receipt please contact support.
+    p {{ t('billing.lifetimePurchased') }}
     p
       a(href="mailto:support@kinopio.club") support@kinopio.club
 
   //- apple
   section(v-else-if="subscriptionIsApple")
     div
-      .badge.success Thanks for supporting Kinopio
+      .badge.success {{ t('billing.thanksForSupporting') }}
     div
       img.icon(src="@/assets/apple.svg")
-      span Because you upgraded on iOS, you can update or cancel your subscription through Apple
+      span {{ t('billing.appleSubscriptionDescription') }}
     div
       a(href="https://support.apple.com/billing")
-        span Apple Billing and Subscriptions Info
+        span {{ t('billing.appleInfo') }}
 
   //- not signed in
   section(v-else)
-    p After you upgrade your account you'll be able to manage your payment details here
-    button(@click.left="triggerUpgradeUserIsVisible") Upgrade
+    p {{ t('billing.signedOutDescription') }}
+    button(@click.left="triggerUpgradeUserIsVisible") {{ t('common.upgrade') }}
 </template>
 
 <style lang="stylus">

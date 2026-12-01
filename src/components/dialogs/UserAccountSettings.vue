@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -15,6 +16,7 @@ const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 
@@ -102,24 +104,24 @@ const clearStatus = () => {
 <template lang="pug">
 dialog.narrow.update-email(v-if="props.visible" :open="props.visible" @click.left.stop ref="dialogElement" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
-    p Account
+    p {{ t('account.title') }}
   template(v-if="!currentUserIsSignedIn")
     section
-      p After you sign up you'll be able to update your email address here
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+      p {{ t('account.signedOutDescription') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
   template(v-else)
     section
       form(@submit.prevent="updateEmail")
-        input(type="text" placeholder="Email" required autocomplete="email" v-model="state.email")
+        input(type="text" :placeholder="t('auth.email')" required autocomplete="email" v-model="state.email")
         button(type="submit" :class="{active : state.loading}")
-          span Update Email
+          span {{ t('account.updateEmail') }}
           Loader(:visible="state.loading")
       p.badge.success(v-if="state.success")
-        span Email Updated. A confirmation email has been sent to both your new and previous addresses
+        span {{ t('account.emailUpdated') }}
       p.badge.danger(v-if="state.error.unknownServerError.email")
-        span (シ_ _)シ Something went wrong, Please try again or contact support
+        span {{ t('errors.tryAgainOrSupport') }}
       p.badge.danger(v-else-if="state.error.accountAlreadyExists")
-        span An account with this email already exists
+        span {{ t('errors.accountAlreadyExists') }}
     UpdatePassword
 </template>
 

@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -20,6 +21,7 @@ import consts from '@/consts.js'
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -133,7 +135,7 @@ const toggleIsDebugMode = () => {
       .button-wrap
         button(@click.left.stop="toggleNotificationSettingsIsVisible" :class="{active: state.notificationSettingsIsVisible}")
           img.icon.mail(src="@/assets/mail.svg")
-          span Notifications
+          span {{ t('settingsGeneral.notifications') }}
           teleport(to="#settings-child-dialogs" defer)
             NotificationSettings(:visible="state.notificationSettingsIsVisible")
 
@@ -143,7 +145,7 @@ const toggleIsDebugMode = () => {
         .segmented-buttons
           ThemeToggle
           button(@click.left.stop="toggleThemeSettingsIsVisible" :class="{active: state.themeSettingsIsVisible}")
-            span Theme Settings
+            span {{ t('settingsGeneral.themeSettings') }}
           teleport(to="#settings-child-dialogs" defer)
             ThemeSettings(:visible="state.themeSettingsIsVisible")
 
@@ -154,15 +156,15 @@ const toggleIsDebugMode = () => {
       .button-wrap
         button(@click.left.stop="toggleUserAccountSettingsIsVisible" :class="{active: state.userAccountSettingsIsVisible}")
           User(:user="currentUser" :isClickable="false" :hideYouLabel="true" :key="currentUser.id" :isSmall="true")
-          span Account
+          span {{ t('settingsGeneral.account') }}
           teleport(to="#settings-child-dialogs" defer)
             UserAccountSettings(:visible="state.userAccountSettingsIsVisible")
 
       //- Billing
       .button-wrap
         button(@click.left.stop="toggleUserBillingSettingsIsVisible" :class="{active: state.userBillingSettingsIsVisible}")
-          span(v-if="isSecureAppContextIOS") Billing
-          span(v-else) Billing
+          span(v-if="isSecureAppContextIOS") {{ t('settingsGeneral.billing') }}
+          span(v-else) {{ t('settingsGeneral.billing') }}
           teleport(to="#settings-child-dialogs" defer)
             UserBillingSettings(:visible="state.userBillingSettingsIsVisible")
     .row
@@ -170,7 +172,7 @@ const toggleIsDebugMode = () => {
       .button-wrap
         button(@click.left.stop="toggleUserDateAndTimeSettingsIsVisible" :class="{active: state.userDateAndTimeSettingsIsVisible}")
           img.icon.cal(src="@/assets/cal.svg")
-          span Date and Time
+          span {{ t('settingsGeneral.dateAndTime') }}
           teleport(to="#settings-child-dialogs" defer)
             DateAndTimeSettings(:visible="state.userDateAndTimeSettingsIsVisible")
 
@@ -189,13 +191,13 @@ const toggleIsDebugMode = () => {
       .button-wrap
         label(:class="{active: isDebugMode}" @click.left.prevent="toggleIsDebugMode" @keydown.stop.enter="toggleIsDebugMode")
           input(type="checkbox" v-model="isDebugMode")
-          span Debug Mode
+          span {{ t('settingsGeneral.debugMode') }}
 
     //- Moderator Actions
     .row(v-if="isModerator")
       .button-wrap
         button(@click.left.stop="toggleModeratorActionsSettingsIsVisible" :class="{active: state.moderatorActionsSettingsIsVisible}")
-          span Moderator
+          span {{ t('settingsGeneral.moderator') }}
           teleport(to="#settings-child-dialogs" defer)
             ModeratorActions(:visible="state.moderatorActionsSettingsIsVisible")
 
@@ -205,7 +207,7 @@ const toggleIsDebugMode = () => {
       .button-wrap
         button.danger(@click.left.stop="toggleDeleteAccountConfirmationVisible" :class="{ active: state.deleteAccountConfirmationVisible }")
           img.icon(src="@/assets/remove.svg")
-          span Delete Account
+          span {{ t('settingsGeneral.deleteAccount') }}
           teleport(to="#settings-child-dialogs" defer)
             DeleteAccountConfirmation(:visible="state.deleteAccountConfirmationVisible" @toggleUserBillingSettingsIsVisible="toggleUserBillingSettingsIsVisible")
 </template>

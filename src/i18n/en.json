@@ -11,10 +11,23 @@
     "options": "Options",
     "back": "Back",
     "done": "Done",
+    "copy": "Copy",
+    "all": "All",
+    "cardNotFoundOrPrivate": "Card not found or is private",
+    "dateAndTimeSettings": "Date and Time Settings",
+    "dateSyntaxTip": "Type dates with '5d', '3w', '2m', '1y', 'today', 'tomorrow', 'monday', or 'nov20' syntax.",
+    "jumpToCard": "Jump to Card",
+    "mentionTip": "To @mention other people, invite them to this space, or a group.",
+    "noMatchesFound": "No matches found",
+    "removed": "Removed",
+    "signUpOrInForMentionsAndDueDates": "Sign Up or In for @mentions and due dates",
+    "typeUsersOrDate": "Type users or date",
     "share": "Share",
     "moreOptions": "More Options",
     "readOnly": "Read Only",
     "clear": "Clear",
+    "space": "Space",
+    "box": "Box",
     "lockToBackground": "Lock to Background",
     "spaceName": "Space {id}",
     "searchAndFilterWithShortcut": "Search and Filter ({shortcut})",
@@ -33,7 +46,8 @@
     "sidebar": "Sidebar",
     "header1": "Header 1",
     "header2": "Header 2",
-    "itemCount": "{count} item | {count} items"
+    "itemCount": "{count} item | {count} items",
+    "moreInfo": "More Info"
   },
   "language": {
     "label": "Language",
@@ -47,10 +61,15 @@
     "controls": "Controls",
     "cards": "Cards",
     "connections": "Connections",
-    "language": "Language"
+    "language": "Language",
+    "spaceSettings": "Space Settings",
+    "newCardColor": "New Card Color",
+    "toggleCardSnap": "Toggle Card Snap",
+    "snap": "Snap"
   },
   "errors": {
     "server": "Server error",
+    "error": "Error",
     "offline": "You are offline",
     "tryAgainOrSupport": "(シ_ _)シ Something went wrong, Please try again or contact support",
     "incorrectEmailOrPassword": "Incorrect email or password",
@@ -136,6 +155,119 @@
     "showHiddenSpaces": "Show hidden spaces",
     "showHidden": "Show Hidden"
   },
+  "settingsGeneral": {
+    "notifications": "Notifications",
+    "themeSettings": "Theme Settings",
+    "account": "Account",
+    "billing": "Billing",
+    "dateAndTime": "Date and Time",
+    "debugMode": "Debug Mode",
+    "moderator": "Moderator",
+    "deleteAccount": "Delete Account"
+  },
+  "settingsControls": {
+    "accessibility": "Accessibility",
+    "disableHapticFeedback": "Disable Haptic Feedback",
+    "disableStickyCards": "Disable Sticky Cards",
+    "increaseUIContrast": "Increase UI Contrast",
+    "pauseConnectionDirections": "Pause Connection Directions",
+    "outsideSpaceColor": "Outside Space Color",
+    "outsideSpaceColorDescription": "The area outside your space, visible when zoomed out",
+    "colorful": "Colorful",
+    "grey": "Grey",
+    "zoom": "Zoom",
+    "invertZoomDirection": "Invert Zoom Direction"
+  },
+  "settingsCards": {
+    "childCard": "Child Card",
+    "lineBreak": "Line Break",
+    "cardAndListWrapWidth": "Card and List Wrap Width",
+    "normal": "Normal",
+    "wide": "Wide",
+    "newSpaceCards": "New Space Cards"
+  },
+  "settingsConnections": {
+    "newConnectionColors": "New Connection Colors",
+    "useLastColor": "Use Last Color",
+    "newConnectionColorDescription": "New connection color will be from connection last created, edited, or clicked on.",
+    "randomConnectionColorDescription": "New connection color will be random.",
+    "shiftDragToUseColor": "Shift-Drag to use {color}",
+    "randomColor": "random color",
+    "lastColor": "last color"
+  },
+  "settingsNewSpaceCards": {
+    "hideDateCard": "Hide Date Card",
+    "hideTutorialCards": "Hide Tutorial Cards"
+  },
+  "shortcuts": {
+    "title": "Keyboard Shortcuts",
+    "categories": {
+      "all": "All",
+      "general": "General",
+      "toolbar": "Toolbar",
+      "drawing": "Drawing",
+      "navigate": "Navigate",
+      "edit": "Edit",
+      "select": "Select",
+      "filter": "Filter",
+      "connect": "Connect",
+      "search": "Search"
+    },
+    "uncheckToDisableNewSpaceShortcut": "Uncheck to disable N shortcut",
+    "newSpace": "New Space",
+    "toggleDarkTheme": "Toggle Dark Theme",
+    "closeDialogs": "Close Dialogs",
+    "insertLineDivider": "Insert Line Divider",
+    "drawBox": "Draw Box",
+    "drawList": "Draw List",
+    "drawingMode": "Drawing Mode",
+    "cycleBrushSize": "Cycle Brush Size",
+    "toggleEraser": "Toggle Eraser",
+    "straightLines": "Straight Lines",
+    "toggleToc": "Toggle TOC",
+    "toggleMinimap": "Toggle Minimap",
+    "presentationMode": "Presentation Mode",
+    "dragToPan": "Drag to Pan",
+    "spaceOrRightClickDrag": "Space/Right-Click Drag",
+    "zoomInOrOut": "Zoom In or Out",
+    "metaZoom": "{meta}-+/-, {meta}-Scroll",
+    "toggleMaxZoomOut": "Toggle Max Zoom Out",
+    "addCard": "Add Card",
+    "addChildCard": "Add Child Card",
+    "subsequentEnterAddsSiblings": "Subsequent {enter} adds siblings",
+    "lineBreakInCard": "Line break in card",
+    "snapAlignToNearbyItems": "Snap Align to Nearby Items",
+    "shiftDragItem": "Shift-Drag Item",
+    "toggleLockCards": "Toggle Lock Cards",
+    "surroundSelectedCardsWithBox": "Surround Selected Cards with Box",
+    "duplicateSelectedBoxesAndCards": "Duplicate Selected Boxes and Cards",
+    "optionDrag": "{option}-Drag",
+    "undoRedo": "Undo/Redo",
+    "boxSelect": "Box Select",
+    "selectAllCards": "Select All Cards",
+    "selectAllCardsBelowCursor": "Select All Cards Below Cursor",
+    "selectAllConnectedCards": "Select All Connected Cards",
+    "metaClickCard": "{meta}-Click Card",
+    "selectAllCardsInsideBox": "Select All Cards Inside Box",
+    "metaClickBox": "{meta}-Click Box",
+    "moveBoxWithoutMovingCards": "Move Box Without Moving Cards",
+    "metaDragOnBox": "{meta}-Drag on Box",
+    "copyCutPasteSelectedCards": "Copy/Cut/Paste Selected Cards",
+    "copyPasteBetweenSpaces": "You can copy and paste cards between spaces",
+    "removeSelected": "Remove Selected",
+    "toggleCardUserFilter": "Toggle Card User Filter",
+    "toggleCardDateFilter": "Toggle Card Date Filter",
+    "toggleCardsUncheckedFilter": "Toggle Cards Unchecked Filter",
+    "toggleHideCommentCards": "Toggle Hide Comment Cards",
+    "new": "New",
+    "last": "Last",
+    "useConnectionColor": "Use {color} Connection Color",
+    "shiftClickOn": "Shift-Click on",
+    "connectWithColorDescription": "{shiftDrag} card connector or {shiftClick} 'Connect' button to use {color} connection color",
+    "searchSpaces": "Search Spaces",
+    "searchCardsInCurrentSpace": "Search Cards in Current Space",
+    "searchCardsInAllSpaces": "Search Cards in All Spaces"
+  },
   "toolbar": {
     "drawBoxWithShortcut": "Draw Box ({shortcut})",
     "drawListWithShortcut": "Draw List ({shortcut})",
@@ -163,6 +295,7 @@
     "counter": "Counter",
     "vote": "Vote",
     "editCard": "Edit Card",
+    "justNow": "Just now",
     "typeOrPasteUrl": "Type here, or paste a URL",
     "removeCard": "Remove Card",
     "addOrUploadImage": "Add or Upload Image",
@@ -185,7 +318,8 @@
   },
   "list": {
     "name": "List Name",
-    "removeList": "Remove List"
+    "removeList": "Remove List",
+    "toggleLineOptions": "Toggle List Line Options"
   },
   "box": {
     "label": "BOX",
@@ -204,12 +338,15 @@
     "direction": "Direction",
     "reverse": "Reverse",
     "curve": "Curve",
-    "straight": "Straight"
+    "straight": "Straight",
+    "toggleLineOptions": "Toggle Connection Line Options"
   },
   "tag": {
     "label": "Tag",
     "tagMoreCardsPrompt": "Tag more cards with [[{name}]] to see them here",
-    "remove": "Remove Tag"
+    "remove": "Remove Tag",
+    "new": "New Tag",
+    "typeToAddOrSearch": "Type to add or search tags"
   },
   "align": {
     "leftAndDistribute": "Align Left and Distribute",
@@ -235,7 +372,7 @@
     "move": "Move",
     "copy": "Copy",
     "to": "to",
-    "moveItemsToSpace": "Move {count} items to Space | Move {count} items to Space",
+    "moveItemsToSpace": "Move {count} item to Space | Move {count} items to Space",
     "copyItemsToSpace": "Copy {count} item to Space | Copy {count} items to Space",
     "copyToSidebarNote": "Copy to Sidebar Note",
     "copyToClipboard": "Copy to Clipboard",
@@ -244,10 +381,572 @@
     "openSidebarNote": "Open Sidebar Note",
     "open": "Open",
     "outOfCards": "Out of Cards",
-    "itemsMovedToSpace": "{count} items moved to {name} | {count} items moved to {name}",
-    "itemsCopiedToSpace": "{count} items copied to {name} | {count} items copied to {name}",
-    "spaceAddedWithMovedItems": "{name} added with {count} moved items | {name} added with {count} moved items",
-    "spaceAddedWithCopiedItems": "{name} added with {count} copied items | {name} added with {count} copied items"
+    "itemsMovedToSpace": "{count} item moved to {name} | {count} items moved to {name}",
+    "itemsCopiedToSpace": "{count} item copied to {name} | {count} items copied to {name}",
+    "spaceAddedWithMovedItems": "{name} added with {count} moved item | {name} added with {count} moved items",
+    "spaceAddedWithCopiedItems": "{name} added with {count} copied item | {name} added with {count} copied items"
+  },
+  "sidebar": {
+    "moveFromInbox": "Move from Inbox",
+    "favorites": "Favorites",
+    "stats": "Stats",
+    "spaceTags": "Space Tags",
+    "backlinks": "Backlinks",
+    "links": "Links",
+    "todos": "Todos",
+    "userMentions": "@User Mentions",
+    "dueDates": "Due Dates",
+    "note": "Note",
+    "spaceHistory": "Space History",
+    "data": "Data",
+    "historyBetaNotice": "While History is in Beta, it is mainly for debug purposes",
+    "historySignIn": "Sign in to access space history",
+    "removedItems": "Removed Cards and Spaces",
+    "inboxEmptyState": "Cards added to your inbox can be moved into this space",
+    "todosProgress": "{remaining}/{total}, {value}% Completed",
+    "currentSpace": "Current Space",
+    "allSpaces": "All Spaces",
+    "todosSignInPrompt": "Sign Up or In to search your spaces",
+    "todosEmptyState": "Prepend cards or boxes with {syntax} to create todos that you can track here.",
+    "tags": "Tags",
+    "tagsCurrentSpaceOnly": "In Current Space Only",
+    "tagsEmptyState": "Use tags to help cards stand out, and to connect ideas across spaces.",
+    "tagsSyntaxHint": "Type {syntax} when editing a card to create tags.",
+    "linksIncoming": "Incoming",
+    "linksOutgoing": "Outgoing",
+    "linksEmptyState": "Other spaces with cards that link to this space can be found here.",
+    "linksSyntaxHint": "Type {syntax} when editing a card to create links.",
+    "spaces": "Spaces",
+    "people": "People",
+    "favoritesSpacesEmptyState": "Spaces to know when they've been updated",
+    "favoritesPeopleEmptyState": "Follow people to see them here",
+    "mentions": "Mentions",
+    "signInToAccessMentions": "Sign Up or In to access your @mentions",
+    "userMentionsEmptyState": "Use {syntax} to assign users to cards",
+    "dateTimeSettings": "Date and Time Settings",
+    "dateMentionsEmptyState": "Use {syntax} to dates to cards",
+    "spaceStats": "Space Stats",
+    "visits": "Visits",
+    "cards": "Cards",
+    "lines": "Lines",
+    "boxes": "Boxes",
+    "created": "Created",
+    "lastEdited": "Last Edited",
+    "wordCount": "Word Count",
+    "favoritedBy": "Favorited by",
+    "statsEmptyState": "Try sharing the public url, or adding this space to explore.",
+    "now": "now",
+    "timeAgo": "{time} ago",
+    "restoreRemovedItems": "Restore Removed Items",
+    "cardsInSpace": "Cards in Space",
+    "deleteAll": "Delete All",
+    "deleteAllConfirmation": "Permanently delete all removed {items} and uploads?",
+    "cardsLowercase": "cards",
+    "spacesLowercase": "spaces",
+    "deletedAll": "Deleted All",
+    "removedCardsEmptyState": "Removed cards from this space can be restored here",
+    "collaboratorRequired": "You need to be a collaborator",
+    "removedSpacesEmptyState": "Removed spaces can be restored here",
+    "privateNote": "Private Note",
+    "privateNoteDescription": "to write private notes for this space",
+    "privateNoteMembersOnly": "Only members of this space can write private notes",
+    "privateNotePlaceholder": "Type a note for this space here. Only you can see this.",
+    "refreshHistory": "Refresh latest history",
+    "copyAllJson": "Copy All JSON"
+  },
+  "theme": {
+    "settingsTitle": "Theme Settings",
+    "useSystemTheme": "Use System Theme",
+    "setCurrentBackgroundAsDefault": "Set current background as the default for new spaces",
+    "setBackground": "Set Background",
+    "lightModeShortcut": "Light Mode (T)",
+    "darkModeShortcut": "Dark Mode (T)"
+  },
+  "explore": {
+    "spaces": "Explore Spaces",
+    "liveSpaces": "Live Spaces"
+  },
+  "search": {
+    "userFilterShortcut": "Toggle Card User Filter (1)",
+    "dateFilterShortcut": "Toggle Card Date Filter (2)",
+    "checkboxFilterShortcut": "Toggle Checkbox Card Filter (3)",
+    "hideCommentsShortcut": "Toggle Hide Comment Cards (4)",
+    "todo": "Todo",
+    "hide": "Hide",
+    "search": "Search",
+    "searchOrCreate": "Search or Create",
+    "clearAllFilters": "Clear All Filters",
+    "connectionColor": "Connection Color",
+    "cards": "Search Cards",
+    "cardsWithShortcut": "Search Cards ({shortcut})",
+    "noMatches": "No matches found"
+  },
+  "itemTips": {
+    "title": "Tips",
+    "characterLimit": "Character limit is {count}",
+    "addCard": "Add Card",
+    "addChildCard": "Add Child Card",
+    "lineBreak": "Line Break",
+    "backlinkedTag": "Backlinked Tag",
+    "linkToOtherSpaces": "Link to Other Spaces",
+    "assignUserOrDueDate": "Assign User or Due Date",
+    "boldSelected": "Bold selected",
+    "italicizeSelected": "Italicize selected",
+    "linkSelected": "Link selected"
+  },
+  "notificationSettings": {
+    "title": "Notifications",
+    "signedOutDescription": "After you sign up you'll be able to manage your notification settings here",
+    "bulletinDescription": "A quarterly-ish newsletter about new features and growing Kinopio",
+    "emailBulletins": "Email Bulletins",
+    "weeklyReviewDescription": "Review cards you've created and updated this week",
+    "emailWeeklyReview": "Email Weekly Review",
+    "notificationsDescription": "Updates when collaborators add cards to your spaces, or invite you to their spaces",
+    "emailNotifications": "Email Notifications",
+    "resubscribeTo": "Resubscribe to:",
+    "resubscribedToSpace": "Resubscribed to notifications from {name}",
+    "resubscribedToGroup": "Resubscribed to notifications from {name}",
+    "emptyState": "Cards added to your spaces by collaborators can be found here"
+  },
+  "account": {
+    "title": "Account",
+    "signedOutDescription": "After you sign up you'll be able to update your email address here",
+    "updateEmail": "Update Email",
+    "emailUpdated": "Email Updated. A confirmation email has been sent to both your new and previous addresses"
+  },
+  "deleteAccount": {
+    "title": "Permanently Delete Account",
+    "cancelPaidSubscription": "Or cancel paid subscription",
+    "billing": "Billing",
+    "signedInConfirmation": "Permanently Delete your account and all your spaces from this computer and Kinopio's servers?",
+    "signedOutConfirmation": "Permanently Delete your account and all your spaces and user data from this computer?",
+    "confirmationInstruction": "Type \"Permanently Delete Account\" in the input below to confirm. There is no going back. Please be certain.",
+    "confirmationPlaceholder": "Confirmation Input",
+    "deleteAll": "Delete All"
+  },
+  "emailInvites": {
+    "title": "Email Invites to Edit",
+    "upgradeRequired": "To send invite emails, you'll need to upgrade",
+    "from": "From:",
+    "addYourName": "Add Your Name",
+    "to": "To:",
+    "send": "Send {count} Invite | Send {count} Invites",
+    "missingRecipients": "To field is missing valid email addresses",
+    "maxRecipients": "For spam prevention reasons, you cannot invite more than {count} people at once"
+  },
+  "background": {
+    "title": "Background",
+    "urlPlaceholder": "Paste an image URL or upload",
+    "readOnly": "{type} is Read Only",
+    "notImageUrl": "Is not an image URL",
+    "maxSize": "Background images should be smaller than 1mb",
+    "tint": "Tint",
+    "upload": "Upload",
+    "stretchBackground": "Stretch Background",
+    "stretch": "Stretch",
+    "communityBackgrounds": "Community Backgrounds",
+    "noPexelsResults": "Nothing found on Pexels for {search}"
+  },
+  "askToAddToExplore": {
+    "action": "Ask to Add to Explore",
+    "prompt": "to propose spaces to be added to explore",
+    "success": "Space Creator Notified – Thank you for sharing the love"
+  },
+  "upgradeUserRequired": {
+    "upgradeForGroups": "Upgrade for Groups"
+  },
+  "upgradeUserApple": {
+    "upgradeFor": "Upgrade for ${amount}/{period}",
+    "transactionError": "(シ_ _)シ Something went wrong, Please try again or contact support. Your transaction was not processed.",
+    "subscriptionError": "(シ_ _)シ Your subscription was not processed, Please try again or contact support."
+  },
+  "upgradeUserStripe": {
+    "taxIncluded": "Tax included.",
+    "lifetimeDescription": "This is a one-time perpetual license purchase.",
+    "cancelAnytime": "You can cancel anytime.",
+    "upgradeFor": "Upgrade for ${amount}/{period}",
+    "affiliateDiscount": "An additional 10% discount off your first year will be applied during checkout (first-time customers only)"
+  },
+  "upgradeUser": {
+    "description": "Upgrade your account for unlimited cards and uploads",
+    "discountWebOnly": "Your account qualifies for a student or promo discount but you have to upgrade via the web to use it",
+    "studentDiscount": "Your account qualifies for a student discount",
+    "monthlyPrice": "${amount}/month",
+    "yearlyPrice": "${amount}/year",
+    "lifetimePrice": "${amount}/life",
+    "signUpRequired": "To upgrade your account, you'll need to sign up first",
+    "paymentProcessor": "Payments securely processed by {processor}"
+  },
+  "apiInfo": {
+    "title": "API Keys",
+    "userApiKey": "User API Key",
+    "copyUserApiKey": "Copy User API Key",
+    "rootPermissions": "Your user API key has full root permissions to your account, so keep it private.",
+    "scopeDescription": "Scope: {description}",
+    "copyAppApiKey": "Copy App API Key",
+    "rotateKey": "Rotate Key",
+    "deleteKey": "Delete Key",
+    "rotateApiKey": "Rotate API Key",
+    "deleteApiKey": "Delete API Key",
+    "newAppApiKey": "New App API Key",
+    "changeColor": "Change Color",
+    "appName": "App Name",
+    "appNameRequired": "App Name is required",
+    "scope": "Scope",
+    "createApiKey": "Create API Key",
+    "scopes": {
+      "user": "User",
+      "read": "Read",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "scopeDescriptions": {
+      "user": "Can only read your user profile.",
+      "read": "Can read all your content (user, spaces, cards, etc).",
+      "edit": "Can read and edit your content.",
+      "delete": "Can fully read, edit, and delete your content."
+    }
+  },
+  "billing": {
+    "subscriptionSetFree": "Your subscription has been set to free",
+    "stripeDescription": "You can access receipts, update your payment method, or cancel through Stripe",
+    "customerPortal": "Customer Portal",
+    "faq": "FAQ",
+    "changeToLifetimeQuestion": "Can I change from a subscription to a one-time purchase?",
+    "changeToLifetimeDescription": "Stripe doesn't provide a built-in way to do this, so you'll need to first cancel your subscription from the Customer Portal, and wait for your plan to cancel. Then you can then re-upgrade using the lifetime purchase option.",
+    "lifetimePurchased": "You've purchased a lifetime plan. If you need a new receipt please contact support.",
+    "thanksForSupporting": "Thanks for supporting Kinopio",
+    "appleSubscriptionDescription": "Because you upgraded on iOS, you can update or cancel your subscription through Apple",
+    "appleInfo": "Apple Billing and Subscriptions Info",
+    "signedOutDescription": "After you upgrade your account you'll be able to manage your payment details here"
+  },
+  "clearDrawing": {
+    "clearDrawing": "Clear Drawing"
+  },
+  "rssFeeds": {
+    "description": "Subscribe to cards recently created or updated in this space",
+    "publicOnly": "Space RSS Feeds are only available on public spaces",
+    "copyFeed": "Copy Feed URL",
+    "communityDescription": "Subscribe to new community spaces",
+    "copyExplore": "Copy Explore Feed URL",
+    "copyEveryone": "Copy Everyone Feed URL"
+  },
+  "embed": {
+    "copyCode": "Copy Embed Code",
+    "copyUrl": "Copy Embed URL"
+  },
+  "importArena": {
+    "title": "Import Are.na Channel",
+    "connectDescription": "To import channels you need to connect your Are.na account to Kinopio",
+    "authorize": "Authorize Kinopio",
+    "description": "Make a moodboard from the newest 100 blocks in a channel",
+    "urlPlaceholder": "Are.na channel url",
+    "invalidUrl": "Url should look like",
+    "channelNotFound": "Could not find {name} on Are.na",
+    "authenticationError": "Are.na authentication failed, Please try again or contact support",
+    "import": "Import",
+    "forgetMe": "Forget Me"
+  },
+  "groupInvitePreview": {
+    "label": "Group Invite"
+  },
+  "groupRoles": {
+    "adminRequired": "Group must have at least one admin",
+    "descriptions": {
+      "member": "Can create and edit group spaces and invite members",
+      "admin": "Can edit group info, remove members, and assign admins"
+    }
+  },
+  "aboutGroups": {
+    "description": "Group spaces together to organize them, and share them with your team, friends, or organization."
+  },
+  "share": {
+    "copyGroupInviteLink": "Copy Group Invite Link",
+    "copyInviteLink": "Copy Invite Link",
+    "copyPublicUrl": "Copy Public URL",
+    "scanQrCode": "Scan QR Code",
+    "presentationMode": "Share in Presentation Mode",
+    "email": "Email",
+    "title": "Share",
+    "users": "Users",
+    "rssFeeds": "RSS Feeds",
+    "embed": "Embed",
+    "spreadWord": "Spread the Word",
+    "helpDescription": "I don't have the resources of a VC backed company, so when you tell a friend about Kinopio, or share spaces at work, it really helps.",
+    "signUpPrefix": "To share or invite collaborators,",
+    "signUpRequired": "you need to Sign Up or In",
+    "signUpSuffix": "for your spaces to be synced and accessible anywhere.",
+    "signUpOrIn": "Sign Up or In",
+    "signUpRequiredToEmbed": "Sign Up or In to embed this space anywhere",
+    "embedPrivacyPrefix": "To embed this space, set the privacy to",
+    "or": "or"
+  },
+  "shareOptions": {
+    "groupDescription": "members can edit all group spaces.",
+    "editDescription": "Anyone with the link can edit this space and become a collaborator.",
+    "privateReadDescription": "Anyone with the link can view this space. No account is needed.",
+    "publicReadDescription": "Anyone with the URL can view this space because it is public.",
+    "upgradedCollaboratorsTip": "If your account is upgraded, collaborators can create cards in this space without increasing their free card count."
+  },
+  "cardCollaboration": {
+    "cardHistory": "Card History",
+    "cardSettingsWithShortcut": "Card Settings ({shortcut})",
+    "childCardShortcut": "Shift-Enter: Child Card",
+    "editBelowCard": "Edit Below Card",
+    "lineBreakShortcut": "Shift-Enter: Line Break"
+  },
+  "cardsCreated": {
+    "freeLimitFAQ": "Free Limit FAQ",
+    "progress": "{count}/{limit} free cards created"
+  },
+  "checkbox": {
+    "add": "Add Checkboxes",
+    "toggle": "Toggle Checkboxes"
+  },
+  "code": {
+    "copy": "Copy Code",
+    "language": "Code Language"
+  },
+  "codeLanguage": {
+    "search": "Search Languages"
+  },
+  "colorPicker": {
+    "darkColors": "dark colors",
+    "lightColors": "light colors",
+    "remove": "remove",
+    "shuffleColors": "shuffle colors"
+  },
+  "date": {
+    "allSpaces": "All Spaces",
+    "currentSpace": "Current Space",
+    "fridayShort": "Fr",
+    "mondayShort": "Mo",
+    "nextMonth": "Next Month",
+    "past": "Past",
+    "previousMonth": "Previous Month",
+    "saturdayShort": "Sa",
+    "signUpOrInForMentions": "Sign Up or In to access your @mentions",
+    "sundayShort": "Su",
+    "thursdayShort": "Th",
+    "tuesdayShort": "Tu",
+    "useAtMentionTip": "Use {syntax} to dates to cards",
+    "wednesdayShort": "We",
+    "days": "{count}d",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "customDate": "Custom Date",
+    "format": "Date Format",
+    "daysLeft": "{count} days left",
+    "timezone": "Timezone",
+    "autoDetect": "Auto Detect",
+    "searchByCity": "Search by City"
+  },
+  "favorite": {
+    "space": "Favorite Space"
+  },
+  "file": {
+    "download": "Download"
+  },
+  "group": {
+    "search": "Search Groups",
+    "namePlaceholder": "Group Name",
+    "upgradeRequired": "to create and manage Groups",
+    "newGroup": "New Group",
+    "createGroup": "Create Group",
+    "nameMissing": "Group name missing",
+    "deleteConfirmation": "Permanently delete group?",
+    "deleteDescription": "All spaces in this group will revert back to their original owners.",
+    "deleteGroup": "Delete Group"
+  },
+  "item": {
+    "empty": "No items in this space yet",
+    "markAllComplete": "Mark All Complete"
+  },
+  "privacy": {
+    "closed": "Public Read Only",
+    "open": "Open to Comments",
+    "private": "Private Space",
+    "public": "Public",
+    "spaceOptions": "Space Privacy Options",
+    "openDescription": "Anyone with the URL can view and add comments. Only collaborators can edit.",
+    "closedDescription": "Anyone with the URL can view. Only collaborators can edit.",
+    "privateDescription": "Only collaborators can view and edit.",
+    "openGroupDescription": "Anyone can view and add comments. Only group members and collaborators can edit.",
+    "closedGroupDescription": "Anyone can view. Only group members and collaborators can edit.",
+    "privateGroupDescription": "Only group members and collaborators can view and edit.",
+    "signUpPrompt": "Sign Up or In to make your spaces public"
+  },
+  "resize": {
+    "dragToTruncate": "Drag to Truncate"
+  },
+  "spaceOptions": {
+    "duplicate": "Duplicate",
+    "duplicateThisSpace": "Duplicate this Space"
+  },
+  "spaceStatus": {
+    "canEditNow": "You can edit right now",
+    "cannotCollaborateYet": "but cannot collaborate yet, your changes will sync once connected",
+    "changesSyncWhenConnected": "and your changes will sync once connected",
+    "changesToSync": "{count} change to sync | {count} changes to sync",
+    "connected": "Connected",
+    "connectingToBroadcast": "Connecting to Broadcast",
+    "downloading": "Downloading",
+    "refreshBrowser": "Refresh browser",
+    "savingChanges": "Your changes are saving to the server",
+    "syncing": "Syncing",
+    "updatesSynced": "Updates synced"
+  },
+  "toc": {
+    "title": "TOC",
+    "toggleWithShortcut": "Toggle TOC ({shortcut})"
+  },
+  "today": {
+    "createdToday": "Created Today",
+    "createdYesterday": "Created Yesterday"
+  },
+  "todoFilters": {
+    "clearAll": "Clear all todo filters",
+    "only": "Only",
+    "showCompleted": "Show Completed",
+    "title": "Todo Filters"
+  },
+  "updatePassword": {
+    "confirmNewPassword": "Confirm New Password",
+    "newPassword": "New Password",
+    "signOutNotice": "Changing your password will sign you out on all devices.",
+    "submit": "Update Password"
+  },
+  "user": {
+    "online": "Online"
+  },
+  "visibility": {
+    "toggle": "Toggle Visibility"
+  },
+  "addToInbox": {
+    "maxLength": "Max Length {count}"
+  },
+  "addToExplore": {
+    "addToExplore": "Add to Explore",
+    "inExplore": "In Explore",
+    "signUpPrompt": "Sign Up or In for your spaces to be accessible to others",
+    "editAndRename": "Edit and rename this space to add to Explore",
+    "spaceCardsMinimum": "Space needs more than {count} cards to add to Explore"
+  },
+  "comments": {
+    "emptyState": "No comment cards in this space yet",
+    "card": "Card"
+  },
+  "spaceInfo": {
+    "openToComments": "Open to Comments",
+    "inExplore": "In Explore"
+  },
+  "tagList": {
+    "type": "Type",
+    "syntaxHint": "when editing a card to create tags"
+  },
+  "urlPreview": {
+    "showUrl": "Show URL",
+    "all": "All",
+    "image": "Image",
+    "text": "Text",
+    "none": "None"
+  },
+  "otherSpacePreview": {
+    "invite": "Invite"
+  },
+  "userBadges": {
+    "spectator": "Spectator",
+    "upgraded": "Upgraded",
+    "donor": "Donor",
+    "moderator": "Moderator",
+    "ambassador": "Ambassador",
+    "cardsCreated": "{count} Card Created | {count} Cards Created",
+    "spectatorDescription": "Spectators can view public spaces, and add cards to open spaces",
+    "upgradedDescription": "Upgraded users can create unlimited cards",
+    "donorDescription": "Donors have supported the sustainable development of Kinopio through a generous donation",
+    "moderatorDescription": "Moderators maintain the community <a href='https://club.kinopio.club'>forum</a> and <a href='https://discord.gg/h2sR45Nby8'>discord</a>",
+    "ambassadorDescription": "<a href='https://kinopio.club/friends-of-kinopio-ambassadors-YNmS6C3fofN3R9mYgO1Bu'>Friends of Kinopio</a> that share how they use Kinopio with the world"
+  },
+  "userActions": {
+    "myGroups": "My Groups",
+    "donate": "Donate",
+    "leaveSpace": "Leave Space",
+    "signOut": "Sign Out",
+    "follow": "Follow",
+    "following": "Following"
+  },
+  "userList": {
+    "spaceCreator": "Space Creator",
+    "removeGroupUserError": "(シ_ _)シ Could not remove group user, Please try again or contact support",
+    "roles": {
+      "member": "Member",
+      "admin": "Admin"
+    }
+  },
+  "imagePicker": {
+    "services": {
+      "pexels": "Pexels",
+      "stickers": "Stickers",
+      "gifs": "GIFs"
+    },
+    "pexelsProvider": "images on Pexels",
+    "giphyProvider": "Giphy",
+    "searchPlaceholder": "Search {provider}",
+    "upload": "Upload",
+    "noResults": "Nothing found on {service} for {search}",
+    "offlineSearchError": "Can't search {service} while offline, Please try again later"
+  },
+  "import": {
+    "fromFile": "From File",
+    "spaceJson": "Space JSON",
+    "otherFormats": "Other Formats",
+    "parsingError": "(シ_ _)シ Something went wrong parsing your file",
+    "validationErrors": "File Validation Errors:",
+    "missingField": "Missing '{field}' field",
+    "arenaChannel": "Are.na Channel"
+  },
+  "export": {
+    "duplicateThisSpace": "Duplicate this Space",
+    "copyAllCardNames": "Copy All Card Names",
+    "spaceCopied": "Space copied",
+    "downloadFile": "Download File",
+    "spaceJson": "Space JSON",
+    "pdfSent": "PDF Sent to your Email",
+    "otherFormats": "Other Formats",
+    "signUpPrompt": "Sign Up or In for more export options",
+    "downloadAllSpaces": "Download All Spaces Backup (JSON and TXT)",
+    "loadingInfo": "This will take a minute or so…"
+  },
+  "importExport": {
+    "import": "Import",
+    "export": "Export"
+  },
+  "shareItem": {
+    "shareType": "Share {type}",
+    "copyTypeLink": "Copy {type} Link",
+    "shareCardDescription": "Share this card publically, or paste in another space",
+    "shareTypeDescription": "Share this {type} publically",
+    "privateSpaceWarning": "{type} links from private spaces can only be viewed by collaborators",
+    "signUpPrompt": "For your items and spaces to have URLs, you'll need to sign up or in"
+  },
+  "spaceUsers": {
+    "title": "Space Users",
+    "openPrivacyMessage": "Space privacy is Open, so anyone can leave comments",
+    "outsideContributors": "Outside contributors"
+  },
+  "offline": {
+    "title": "Offline",
+    "worksOffline": "Kinopio works offline",
+    "changesSyncDescription": "Your changes are saved locally, and will sync up when you're back online",
+    "changesToSync": "{count} change to sync | {count} changes to sync",
+    "changesSavedLocally": "Your changes are saved locally"
+  },
+  "cardHistory": {
+    "title": "Card History",
+    "dateUpdatedAt": "Date Updated At",
+    "createdViaPublicApi": "Created via public API",
+    "createdBy": "Created by",
+    "updatedBy": "Updated by"
   },
   "notifications": {
     "dragToResize": "Drag to Resize",
@@ -267,7 +966,7 @@
     "cardsRemainingBeforeUpgrade": "You can add {count} more cards before you'll need to upgrade",
     "upgradeForUnlimited": "Upgrade for Unlimited",
     "upgradeToAddCards": "To add more cards, you'll need to upgrade",
-    "signInToEdit": "Sign Up or In to Edit",
+    "signUpOrInToEdit": "Sign Up or In to Edit",
     "spaceNotFound": "The space you tried to visit could not be found, or is private",
     "spaces": "Spaces",
     "spaceIsRemoved": "This space is removed",
@@ -294,6 +993,50 @@
     "duplicatingSpace": "Duplicating Space…",
     "joiningGroup": "Joining Group…",
     "invitedToGroup": "You've been invited to a group",
-    "signInToJoinGroup": "Sign Up or In to Join Group"
+    "signInToJoinGroup": "Sign Up or In to Join Group",
+    "signInToEdit": "Sign in to Edit",
+    "spaceReadOnly": "Space is Read Only",
+    "upgradeToAdd": "Upgrade to Add",
+    "uploadNotEditable": "You can only upload files on spaces you can edit",
+    "signUpOrIn": "Sign Up or In",
+    "signUpOrInToUpload": "To upload files, you need to Sign Up or In",
+    "outsideSpace": "Outside Space",
+    "overCardLimit": "Over Card Limit",
+    "fileTypeBlocked": "File Type Blocked",
+    "executableBlocked": "Executable files cannot be uploaded",
+    "tooBig": "Too Big",
+    "uploadSizeLimit": "To upload files over {size}mb, upgrade for unlimited size uploads",
+    "duplicatedSpace": "Duplicated Space",
+    "removedAsCollaborator": "You were removed as a collaborator from {name}",
+    "leftSpace": "You left {name}",
+    "removedUserFromSpace": "{name} removed from space",
+    "spaceOpenToComments": "This space is open to comments",
+    "reconnected": "Reconnected to server",
+    "copiedCode": "Copied Code",
+    "pressAndHoldToDrag": "Press and hold to drag",
+    "cardReadOnly": "Card is Read Only",
+    "boxReadOnly": "Box is Read Only",
+    "addedToExplore": "Added to Explore",
+    "removedFromExplore": "Removed from Explore",
+    "newSpaceCreated": "New space created (N)",
+    "themeToggled": "Theme toggled (T)",
+    "cut": "Cut",
+    "couldNotCopy": "Could not copy",
+    "couldNotCut": "Could not cut",
+    "pasted": "Pasted",
+    "couldNotPaste": "Could not paste",
+    "undo": "Undo",
+    "redo": "Redo",
+    "cannotRemove": "Cannot Remove",
+    "removedArenaToken": "Removed your Are.na access token from Kinopio",
+    "arenaChannelImported": "Are.na channel imported",
+    "updated": "Updated",
+    "changelogSpaceOpened": "Changelog space opened",
+    "joinedGroup": "Joined Group",
+    "failedToJoinGroup": "Failed to Join Group",
+    "accountUpgradedThanks": "Your account has been upgraded. Thank you for supporting independent, ad-free, sustainable software",
+    "offline": "Is Offline",
+    "offlineBadge": "Offline",
+    "invitesSent": "Sent {count} Invite | Sent {count} Invites"
   }
 }

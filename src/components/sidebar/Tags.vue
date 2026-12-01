@@ -9,11 +9,13 @@ import { useApiStore } from '@/stores/useApiStore'
 import TagList from '@/components/TagList.vue'
 import utils from '@/utils.js'
 import cache from '@/cache.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 const props = defineProps({
   visible: Boolean,
@@ -51,18 +53,15 @@ const toggleShouldShowCurrentSpaceTags = () => {
 .tags(v-if="props.visible" :style="styles")
   section
     .row.title-row
-      span Tags
+      span {{ t('sidebar.tags') }}
       .button-wrap(@click.left.prevent="toggleShouldShowCurrentSpaceTags" @keydown.stop.enter="toggleShouldShowCurrentSpaceTags")
         label.small-button(:class="{ active: shouldShowCurrentSpaceTags }")
           input(type="checkbox" v-model="shouldShowCurrentSpaceTags")
-          span In Current Space Only
+          span {{ t('sidebar.tagsCurrentSpaceOnly') }}
 
     section.subsection(v-if="!tags.length")
-      p Use tags to help cards stand out, and to connect ideas across spaces.
-      p Type
-        span {{' '}}
-        span.badge.secondary [[
-        span when editing a card to create tags.
+      p {{ t('sidebar.tagsEmptyState') }}
+      p {{ t('sidebar.tagsSyntaxHint', { syntax: '[[' }) }}
   //- tags list
   section.results-section(v-if="tags.length")
     TagList(:tags="filteredTags" :isLoading="state.isLoading" :parentIsPinned="props.parentIsPinned" :positionTagsOnLeftSide="true")

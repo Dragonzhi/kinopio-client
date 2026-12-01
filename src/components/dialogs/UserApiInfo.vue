@@ -7,6 +7,7 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 import { useApiStore } from '@/stores/useApiStore'
 
 import utils from '@/utils.js'
+import { useI18n } from 'vue-i18n'
 import OfflineBadge from '@/components/OfflineBadge.vue'
 import Loader from '@/components/Loader.vue'
 import AppApiKeyListItem from '@/components/AppApiKeyListItem.vue'
@@ -15,6 +16,7 @@ import AddAppApiKey from '@/components/dialogs/AddAppApiKey.vue'
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 const apiStore = useApiStore()
 
 const dialogElement = ref(null)
@@ -76,11 +78,11 @@ const copy = async (event, text) => {
   position.x += -40
   try {
     await navigator.clipboard.writeText(text)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
     console.info('🍇 copied', text)
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 const truncatedApiKey = (string, size) => {
@@ -189,34 +191,34 @@ dialog.user-api-info(
     .row.title-row
       span
         Loader(:visible="state.isLoading" :isSmall="true")
-        span API Keys
+        span {{ t('apiInfo.title') }}
       .button-wrap
         button.small-button(@click.stop="toggleAddAppApiKeyIsVisible" :class="{active: state.addAppApiKeyIsVisible}")
           img.icon.add-icon(src="@/assets/add.svg")
-          span New
+          span {{ t('common.new') }}
     OfflineBadge
 
   //- app api keys
   section.app-api-keys
     .row.badge.danger(v-if="state.isError")
-      span (シ_ _)シ Something went wrong, Please try again or contact support
+      span {{ t('errors.somethingWentWrong') }}
     template(v-for="appApiKey in state.appApiKeys" :key="appApiKey.apiKey")
       AppApiKeyListItem(:appApiKey="appApiKey" @deleteAppApiKey="deleteAppApiKey" @rotateAppApiKey="rotateAppApiKey")
 
     //- user api key
     details
-      summary User API Key
+      summary {{ t('apiInfo.userApiKey') }}
       section.subsection
         .row
           img.icon.key(src="@/assets/key.svg")
           code.badge.secondary.api-key-string(:data-apikey="userApiKey") {{ truncatedApiKey(userApiKey, 9) }}
           .button-wrap
-            button.small-button(@click.left="copy($event, userApiKey)" title="Copy User API Key")
+            button.small-button(@click.left="copy($event, userApiKey)" :title="t('apiInfo.copyUserApiKey')")
               img.icon.copy(src="@/assets/copy.svg")
         .row
           .badge.danger
             p
-              span Your user API key has full root permissions to your account, so keep it private.
+              span {{ t('apiInfo.rootPermissions') }}
 </template>
 
 <style lang="stylus">

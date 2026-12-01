@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -12,6 +13,7 @@ import utils from '@/utils.js'
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 const customInputElement = ref(null)
 
@@ -36,9 +38,9 @@ const updateShiftEnter = (value) => {
 const optionKey = computed(() => utils.optionKey())
 const optionKeyShortcut = computed(() => {
   if (shiftEnterShouldAddChildCard.value) {
-    return 'Line Break'
+    return t('settingsCards.lineBreak')
   } else {
-    return 'Child Card'
+    return t('settingsCards.childCard')
   }
 })
 
@@ -80,9 +82,9 @@ const customValue = computed({
       span Shift-Enter
     .segmented-buttons
       button(@click="updateShiftEnter(true)" :class="{ active: shiftEnterShouldAddChildCard }")
-        span Child Card
+        span {{ t('settingsCards.childCard') }}
       button(@click="updateShiftEnter(false)" :class="{ active: !shiftEnterShouldAddChildCard }")
-        span Line Break
+        span {{ t('settingsCards.lineBreak') }}
     .row
       span {{optionKey}}-Enter
       .badge.keyboard-shortcut {{optionKeyShortcut}}
@@ -90,12 +92,12 @@ const customValue = computed({
   //- wrap width
   section
     .row
-      span Card and List Wrap Width
+      span {{ t('settingsCards.cardAndListWrapWidth') }}
     .segmented-buttons
       button(@click="updateCardWrapWidth(consts.normalCardWrapWidth, true)" :class="{ active: cardWrapWidthIsNormal }")
-        span Normal
+        span {{ t('settingsCards.normal') }}
       button(@click="updateCardWrapWidth(consts.wideCardWrapWidth, true)" :class="{ active: cardWrapWidthIsWide }")
-        span Wide
+        span {{ t('settingsCards.wide') }}
     //- input
     .row
       span.badge.secondary.input-badge
@@ -114,7 +116,7 @@ const customValue = computed({
   //- new spaces
   section(v-if="parentIsUserSettings")
     .row
-      span New Space Cards
+      span {{ t('settingsCards.newSpaceCards') }}
     UserSettingsNewSpaceCards
 </template>
 

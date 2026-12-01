@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 import { useConnectionStore } from '@/stores/useConnectionStore'
@@ -8,6 +9,7 @@ import UserSettingsConnections from '@/components/dialogs/UserSettingsConnection
 
 const userStore = useUserStore()
 const connectionStore = useConnectionStore()
+const { t } = useI18n()
 
 const customInputElement = ref(null)
 
@@ -30,21 +32,19 @@ const toggleShouldUseLastConnectionColor = () => {
   //- use last color
   section
     .row
-      span New Connection Colors
+      span {{ t('settingsConnections.newConnectionColors') }}
     .row
       label(:class="{active: shouldUseLastConnectionColor}" @click.left.prevent="toggleShouldUseLastConnectionColor" @keydown.stop.enter="toggleShouldUseLastConnectionColor")
         input(type="checkbox" v-model="shouldUseLastConnectionColor")
         .badge.badge-in-button(v-if="lastColor" :style="{backgroundColor: lastColor}")
-        span Use Last Color
+        span {{ t('settingsConnections.useLastColor') }}
     section.subsection
       p(v-if="shouldUseLastConnectionColor")
-       span New connection color will be from connection last created, edited, or clicked on.
-      p(v-else) New connection color will be random.
+       span {{ t('settingsConnections.newConnectionColorDescription') }}
+      p(v-else) {{ t('settingsConnections.randomConnectionColorDescription') }}
       p
         img.icon.connector-icon(src="@/assets/connector-open.svg")
-        span Shift-Drag to use{{' '}}
-        span(v-if="shouldUseLastConnectionColor") random color
-        span(v-if="!shouldUseLastConnectionColor") last color
+        span {{ t('settingsConnections.shiftDragToUseColor', { color: shouldUseLastConnectionColor ? t('settingsConnections.randomColor') : t('settingsConnections.lastColor') }) }}
 </template>
 
 <style lang="stylus">

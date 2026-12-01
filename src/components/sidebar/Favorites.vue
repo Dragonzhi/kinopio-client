@@ -11,11 +11,13 @@ import SpaceList from '@/components/SpaceList.vue'
 import UserList from '@/components/UserList.vue'
 import utils from '@/utils.js'
 import User from '@/components/User.vue'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 onMounted(() => {
   userStore.restoreUserAssociatedData()
@@ -152,15 +154,15 @@ const updateFavoriteSpaceIsEdited = async () => {
 section.favorites(v-if="visible" :style="styles")
   section
     p
-      span Favorites
+      span {{ t('sidebar.favorites') }}
       Loader(:visible="loading" :isSmall="true")
     .row.title-row
       .button-wrap
         .segmented-buttons
           button(@click.left.stop="showSpaces" :class="{ active: state.spacesIsVisible }")
-            span Spaces
+            span {{ t('sidebar.spaces') }}
           button(@click.left.stop="hideSpaces" :class="{ active: !state.spacesIsVisible }")
-            span People
+            span {{ t('sidebar.people') }}
       .button-wrap
         label.user-filter-button(v-if="currentUserSpacesFilterIsVisible" :class="{active: state.currentUserSpacesIsVisible}")
           input(type="checkbox" v-model="showCurrentUserSpaces")
@@ -186,9 +188,9 @@ section.favorites(v-if="visible" :style="styles")
     section.subsection
       p(v-if="state.spacesIsVisible")
         img.icon(src="@/assets/heart.svg")
-        span Spaces to know when they've been updated
+        span {{ t('sidebar.favoritesSpacesEmptyState') }}
       p(v-if="!state.spacesIsVisible")
-        span Follow people to see them here
+        span {{ t('sidebar.favoritesPeopleEmptyState') }}
 
 </template>
 

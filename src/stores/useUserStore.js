@@ -646,9 +646,9 @@ export const useUserStore = defineStore('user', {
       const cannotEdit = this.getUserIsUnableToEditUnlessSignedIn
       const notificationWithPosition = document.querySelector('.notifications-with-position .item')
       if (cannotEdit) {
-        globalStore.addNotificationWithPosition({ message: 'Sign in to Edit', position, type: 'info', layer: 'space', icon: 'cancel' })
+        globalStore.addNotificationWithPosition({ message: 'notifications.signInToEdit', position, type: 'info', layer: 'space', icon: 'cancel' })
       } else {
-        globalStore.addNotificationWithPosition({ message: 'Space is Read Only', position, type: 'info', layer: 'space', icon: 'cancel' })
+        globalStore.addNotificationWithPosition({ message: 'notifications.spaceReadOnly', position, type: 'info', layer: 'space', icon: 'cancel' })
       }
     },
     notifyUpgrade (position) {
@@ -656,7 +656,7 @@ export const useUserStore = defineStore('user', {
       const spaceStore = useSpaceStore()
       const cannotAdd = spaceStore.getShouldPreventAddFreeCard
       if (cannotAdd) {
-        globalStore.addNotificationWithPosition({ message: 'Upgrade to Add', position, type: 'danger', layer: 'app', icon: 'cancel' })
+        globalStore.addNotificationWithPosition({ message: 'notifications.upgradeToAdd', position, type: 'danger', layer: 'app', icon: 'cancel' })
       }
     },
 

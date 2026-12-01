@@ -11,10 +11,23 @@
     "options": "选项",
     "back": "返回",
     "done": "完成",
+    "copy": "复制",
+    "all": "全部",
+    "cardNotFoundOrPrivate": "找不到卡片，或卡片为私密",
+    "dateAndTimeSettings": "日期和时间设置",
+    "dateSyntaxTip": "使用 '5d'、'3w'、'2m'、'1y'、'today'、'tomorrow'、'monday' 或 'nov20' 语法输入日期。",
+    "jumpToCard": "跳转到卡片",
+    "mentionTip": "要 @提及其他人，请邀请他们加入此空间或群组。",
+    "noMatchesFound": "没有匹配结果",
+    "removed": "已移除",
+    "signUpOrInForMentionsAndDueDates": "注册或登录以使用 @提及和截止日期",
+    "typeUsersOrDate": "输入用户或日期",
     "share": "分享",
     "moreOptions": "更多选项",
     "readOnly": "只读",
     "clear": "清除",
+    "space": "空间",
+    "box": "区域",
     "lockToBackground": "锁定到背景",
     "spaceName": "空间 {id}",
     "searchAndFilterWithShortcut": "搜索和筛选（{shortcut}）",
@@ -33,7 +46,8 @@
     "sidebar": "侧边栏",
     "header1": "标题 1",
     "header2": "标题 2",
-    "itemCount": "{count} 个项目"
+    "itemCount": "{count} 个项目",
+    "moreInfo": "更多信息"
   },
   "language": {
     "label": "语言",
@@ -47,10 +61,15 @@
     "controls": "操作",
     "cards": "卡片",
     "connections": "连接",
-    "language": "语言"
+    "language": "语言",
+    "spaceSettings": "空间设置",
+    "newCardColor": "新卡片颜色",
+    "toggleCardSnap": "切换卡片吸附",
+    "snap": "吸附"
   },
   "errors": {
     "server": "服务器错误",
+    "error": "错误",
     "offline": "当前离线",
     "tryAgainOrSupport": "(シ_ _)シ 出了点问题，请重试或联系支持",
     "incorrectEmailOrPassword": "邮箱或密码错误",
@@ -136,6 +155,119 @@
     "showHiddenSpaces": "显示隐藏空间",
     "showHidden": "显示隐藏"
   },
+  "settingsGeneral": {
+    "notifications": "通知",
+    "themeSettings": "主题设置",
+    "account": "账户",
+    "billing": "账单",
+    "dateAndTime": "日期和时间",
+    "debugMode": "调试模式",
+    "moderator": "版主",
+    "deleteAccount": "删除账户"
+  },
+  "settingsControls": {
+    "accessibility": "无障碍",
+    "disableHapticFeedback": "禁用触觉反馈",
+    "disableStickyCards": "禁用粘性卡片",
+    "increaseUIContrast": "增强界面对比度",
+    "pauseConnectionDirections": "暂停连接线方向",
+    "outsideSpaceColor": "空间外侧颜色",
+    "outsideSpaceColorDescription": "缩小画布时可见的空间外侧区域",
+    "colorful": "彩色",
+    "grey": "灰色",
+    "zoom": "缩放",
+    "invertZoomDirection": "反转缩放方向"
+  },
+  "settingsCards": {
+    "childCard": "子卡片",
+    "lineBreak": "换行",
+    "cardAndListWrapWidth": "卡片和列表换行宽度",
+    "normal": "正常",
+    "wide": "宽",
+    "newSpaceCards": "新空间卡片"
+  },
+  "settingsConnections": {
+    "newConnectionColors": "新连接线颜色",
+    "useLastColor": "使用上次颜色",
+    "newConnectionColorDescription": "新连接线将使用最近创建、编辑或点击的连接线颜色。",
+    "randomConnectionColorDescription": "新连接线将使用随机颜色。",
+    "shiftDragToUseColor": "按住 Shift 拖动以使用{color}",
+    "randomColor": "随机颜色",
+    "lastColor": "上次颜色"
+  },
+  "settingsNewSpaceCards": {
+    "hideDateCard": "隐藏日期卡片",
+    "hideTutorialCards": "隐藏教程卡片"
+  },
+  "shortcuts": {
+    "title": "键盘快捷键",
+    "categories": {
+      "all": "全部",
+      "general": "常规",
+      "toolbar": "工具栏",
+      "drawing": "绘图",
+      "navigate": "导航",
+      "edit": "编辑",
+      "select": "选择",
+      "filter": "筛选",
+      "connect": "连接",
+      "search": "搜索"
+    },
+    "uncheckToDisableNewSpaceShortcut": "取消勾选以禁用 N 快捷键",
+    "newSpace": "新建空间",
+    "toggleDarkTheme": "切换深色主题",
+    "closeDialogs": "关闭对话框",
+    "insertLineDivider": "插入分隔线",
+    "drawBox": "绘制区域",
+    "drawList": "绘制列表",
+    "drawingMode": "绘图模式",
+    "cycleBrushSize": "循环切换画笔大小",
+    "toggleEraser": "切换橡皮擦",
+    "straightLines": "直线",
+    "toggleToc": "切换目录",
+    "toggleMinimap": "切换小地图",
+    "presentationMode": "演示模式",
+    "dragToPan": "拖动平移",
+    "spaceOrRightClickDrag": "空格键/右键拖动",
+    "zoomInOrOut": "放大或缩小",
+    "metaZoom": "{meta}-+/-, {meta}-滚轮",
+    "toggleMaxZoomOut": "切换到最大缩小级别",
+    "addCard": "添加卡片",
+    "addChildCard": "添加子卡片",
+    "subsequentEnterAddsSiblings": "再次按 {enter} 添加同级卡片",
+    "lineBreakInCard": "卡片内换行",
+    "snapAlignToNearbyItems": "吸附对齐到附近项目",
+    "shiftDragItem": "Shift 拖动项目",
+    "toggleLockCards": "切换锁定卡片",
+    "surroundSelectedCardsWithBox": "用区域包围选中的卡片",
+    "duplicateSelectedBoxesAndCards": "复制选中的区域和卡片",
+    "optionDrag": "{option} 拖动",
+    "undoRedo": "撤销/重做",
+    "boxSelect": "框选",
+    "selectAllCards": "选择所有卡片",
+    "selectAllCardsBelowCursor": "选择光标下方的所有卡片",
+    "selectAllConnectedCards": "选择所有相连的卡片",
+    "metaClickCard": "{meta} 点击卡片",
+    "selectAllCardsInsideBox": "选择区域内所有卡片",
+    "metaClickBox": "{meta} 点击区域",
+    "moveBoxWithoutMovingCards": "移动区域而不移动卡片",
+    "metaDragOnBox": "在区域上按住 {meta} 拖动",
+    "copyCutPasteSelectedCards": "复制/剪切/粘贴选中的卡片",
+    "copyPasteBetweenSpaces": "你可以在空间之间复制和粘贴卡片",
+    "removeSelected": "移除所选项目",
+    "toggleCardUserFilter": "切换卡片用户筛选",
+    "toggleCardDateFilter": "切换卡片日期筛选",
+    "toggleCardsUncheckedFilter": "切换未勾选卡片筛选",
+    "toggleHideCommentCards": "切换隐藏评论卡片",
+    "new": "新",
+    "last": "上次",
+    "useConnectionColor": "使用{color}连接线颜色",
+    "shiftClickOn": "Shift 点击",
+    "connectWithColorDescription": "按住 {shiftDrag} 卡片连接点，或 {shiftClick}“连接”按钮，以使用{color}连接线颜色",
+    "searchSpaces": "搜索空间",
+    "searchCardsInCurrentSpace": "搜索当前空间中的卡片",
+    "searchCardsInAllSpaces": "搜索所有空间中的卡片"
+  },
   "toolbar": {
     "drawBoxWithShortcut": "绘制区域（{shortcut}）",
     "drawListWithShortcut": "绘制列表（{shortcut}）",
@@ -163,6 +295,7 @@
     "counter": "计数器",
     "vote": "投票",
     "editCard": "编辑卡片",
+    "justNow": "刚刚",
     "typeOrPasteUrl": "在此输入，或粘贴 URL",
     "removeCard": "移除卡片",
     "addOrUploadImage": "添加或上传图片",
@@ -185,7 +318,8 @@
   },
   "list": {
     "name": "列表名称",
-    "removeList": "移除列表"
+    "removeList": "移除列表",
+    "toggleLineOptions": "切换列表线条选项"
   },
   "box": {
     "label": "区域",
@@ -204,12 +338,15 @@
     "direction": "方向",
     "reverse": "反向",
     "curve": "曲线",
-    "straight": "直线"
+    "straight": "直线",
+    "toggleLineOptions": "切换连接线条选项"
   },
   "tag": {
     "label": "标签",
     "tagMoreCardsPrompt": "给更多卡片添加 [[{name}]] 标签，即可在这里查看",
-    "remove": "移除标签"
+    "remove": "移除标签",
+    "new": "新建标签",
+    "typeToAddOrSearch": "输入以添加或搜索标签"
   },
   "align": {
     "leftAndDistribute": "左对齐并分布",
@@ -249,6 +386,568 @@
     "spaceAddedWithMovedItems": "已创建 {name}，其中包含 {count} 个移动的项目",
     "spaceAddedWithCopiedItems": "已创建 {name}，其中包含 {count} 个复制的项目"
   },
+  "sidebar": {
+    "moveFromInbox": "从收件箱移动",
+    "favorites": "收藏",
+    "stats": "统计",
+    "spaceTags": "空间标签",
+    "backlinks": "反向链接",
+    "links": "链接",
+    "todos": "待办",
+    "userMentions": "@用户提及",
+    "dueDates": "截止日期",
+    "note": "笔记",
+    "spaceHistory": "空间历史",
+    "data": "数据",
+    "historyBetaNotice": "历史功能仍处于 Beta 阶段，主要用于调试",
+    "historySignIn": "登录后可访问空间历史",
+    "removedItems": "已移除的卡片和空间",
+    "inboxEmptyState": "添加到收件箱的卡片可以移动到此空间",
+    "todosProgress": "{remaining}/{total}，已完成 {value}%",
+    "currentSpace": "当前空间",
+    "allSpaces": "所有空间",
+    "todosSignInPrompt": "注册或登录以搜索你的空间",
+    "todosEmptyState": "在卡片或区域前添加 {syntax}，即可创建可在此跟踪的待办事项",
+    "tags": "标签",
+    "tagsCurrentSpaceOnly": "仅显示当前空间的标签",
+    "tagsEmptyState": "使用标签让卡片更醒目，并跨空间连接想法",
+    "tagsSyntaxHint": "编辑卡片时输入 {syntax} 可创建标签",
+    "linksIncoming": "入链",
+    "linksOutgoing": "出链",
+    "linksEmptyState": "可在此找到包含链接到当前空间的卡片的其他空间",
+    "linksSyntaxHint": "编辑卡片时输入 {syntax} 可创建链接",
+    "spaces": "空间",
+    "people": "用户",
+    "favoritesSpacesEmptyState": "收藏空间，及时了解更新",
+    "favoritesPeopleEmptyState": "关注用户后即可在此看到他们",
+    "mentions": "提及",
+    "signInToAccessMentions": "注册或登录以访问你的 @提及",
+    "userMentionsEmptyState": "使用 {syntax} 将用户指派到卡片",
+    "dateTimeSettings": "日期和时间设置",
+    "dateMentionsEmptyState": "使用 {syntax} 为卡片添加日期",
+    "spaceStats": "空间统计",
+    "visits": "访问次数",
+    "cards": "卡片",
+    "lines": "连接线",
+    "boxes": "区域",
+    "created": "创建时间",
+    "lastEdited": "最后编辑",
+    "wordCount": "字数",
+    "favoritedBy": "收藏者",
+    "statsEmptyState": "试试分享公开链接，或将此空间添加到探索中",
+    "now": "刚刚",
+    "timeAgo": "{time}前",
+    "restoreRemovedItems": "恢复已移除的项目",
+    "cardsInSpace": "空间中的卡片",
+    "deleteAll": "全部删除",
+    "deleteAllConfirmation": "永久删除所有已移除的{items}和上传内容？",
+    "cardsLowercase": "卡片",
+    "spacesLowercase": "空间",
+    "deletedAll": "已全部删除",
+    "removedCardsEmptyState": "可以在此恢复从此空间移除的卡片",
+    "collaboratorRequired": "你需要成为协作者",
+    "removedSpacesEmptyState": "可以在此恢复已移除的空间",
+    "privateNote": "私人笔记",
+    "privateNoteDescription": "为此空间撰写私人笔记",
+    "privateNoteMembersOnly": "只有此空间的成员可以撰写私人笔记",
+    "privateNotePlaceholder": "在此输入此空间的笔记。只有你能看到。",
+    "refreshHistory": "刷新最新历史",
+    "copyAllJson": "复制全部 JSON"
+  },
+  "theme": {
+    "settingsTitle": "主题设置",
+    "useSystemTheme": "使用系统主题",
+    "setCurrentBackgroundAsDefault": "将当前背景设为新空间的默认背景",
+    "setBackground": "设置背景",
+    "lightModeShortcut": "浅色模式（T）",
+    "darkModeShortcut": "深色模式（T）"
+  },
+  "explore": {
+    "spaces": "探索空间",
+    "liveSpaces": "实时空间"
+  },
+  "search": {
+    "userFilterShortcut": "切换卡片用户筛选（1）",
+    "dateFilterShortcut": "切换卡片日期筛选（2）",
+    "checkboxFilterShortcut": "切换复选框卡片筛选（3）",
+    "hideCommentsShortcut": "切换隐藏评论卡片（4）",
+    "todo": "待办",
+    "hide": "隐藏",
+    "search": "搜索",
+    "searchOrCreate": "搜索或创建",
+    "clearAllFilters": "清除所有筛选条件",
+    "connectionColor": "连接颜色",
+    "cards": "搜索卡片",
+    "cardsWithShortcut": "搜索卡片（{shortcut}）",
+    "noMatches": "未找到匹配结果"
+  },
+  "itemTips": {
+    "title": "提示",
+    "characterLimit": "字符上限为 {count}",
+    "addCard": "添加卡片",
+    "addChildCard": "添加子卡片",
+    "lineBreak": "换行",
+    "backlinkedTag": "反向链接标签",
+    "linkToOtherSpaces": "链接到其他空间",
+    "assignUserOrDueDate": "分配用户或截止日期",
+    "boldSelected": "将所选内容加粗",
+    "italicizeSelected": "将所选内容设为斜体",
+    "linkSelected": "为所选内容添加链接"
+  },
+  "notificationSettings": {
+    "title": "通知",
+    "signedOutDescription": "注册后即可在此管理通知设置",
+    "bulletinDescription": "大致每季度一封，介绍新功能和 Kinopio 的成长",
+    "emailBulletins": "邮件通讯",
+    "weeklyReviewDescription": "查看你本周创建和更新的卡片",
+    "emailWeeklyReview": "邮件周报",
+    "notificationsDescription": "当协作者向你的空间添加卡片或邀请你加入他们的空间时发送更新",
+    "emailNotifications": "邮件通知",
+    "resubscribeTo": "重新订阅：",
+    "resubscribedToSpace": "已重新订阅来自 {name} 的通知",
+    "resubscribedToGroup": "已重新订阅来自 {name} 的通知",
+    "emptyState": "协作者添加到你的空间中的卡片会显示在这里"
+  },
+  "account": {
+    "title": "账户",
+    "signedOutDescription": "注册后即可在此更新邮箱地址",
+    "updateEmail": "更新邮箱",
+    "emailUpdated": "邮箱已更新。确认邮件已发送到你的新邮箱和原邮箱"
+  },
+  "deleteAccount": {
+    "title": "永久删除账户",
+    "cancelPaidSubscription": "或取消付费订阅",
+    "billing": "账单",
+    "signedInConfirmation": "永久删除你的账户和所有空间，包括此电脑及 Kinopio 服务器上的数据？",
+    "signedOutConfirmation": "永久删除你的账户以及此电脑上的所有空间和用户数据？",
+    "confirmationInstruction": "请在下方输入“Permanently Delete Account”以确认。此操作无法撤销，请谨慎行事。",
+    "confirmationPlaceholder": "确认输入",
+    "deleteAll": "全部删除"
+  },
+  "emailInvites": {
+    "title": "通过邮件邀请编辑者",
+    "upgradeRequired": "要发送邀请邮件，你需要升级",
+    "from": "发件人：",
+    "addYourName": "添加你的名字",
+    "to": "收件人：",
+    "send": "发送 {count} 封邀请",
+    "missingRecipients": "收件人栏缺少有效的邮箱地址",
+    "maxRecipients": "为防止垃圾邮件，一次最多只能邀请 {count} 人"
+  },
+  "background": {
+    "title": "背景",
+    "urlPlaceholder": "粘贴图片 URL 或上传",
+    "readOnly": "{type}为只读",
+    "notImageUrl": "不是有效的图片 URL",
+    "maxSize": "背景图片应小于 1MB",
+    "tint": "色调",
+    "upload": "上传",
+    "stretchBackground": "拉伸背景",
+    "stretch": "拉伸",
+    "communityBackgrounds": "社区背景",
+    "noPexelsResults": "在 Pexels 上找不到“{search}”"
+  },
+  "askToAddToExplore": {
+    "action": "申请添加到 Explore",
+    "prompt": "以推荐空间添加到 Explore",
+    "success": "已通知空间创建者——感谢你的分享"
+  },
+  "upgradeUserRequired": {
+    "upgradeForGroups": "升级以使用群组"
+  },
+  "upgradeUserApple": {
+    "upgradeFor": "升级至 ${amount}/{period}",
+    "transactionError": "(シ_ _)シ 出了点问题，请重试或联系支持。你的交易未完成。",
+    "subscriptionError": "(シ_ _)シ 你的订阅未完成，请重试或联系支持。"
+  },
+  "upgradeUserStripe": {
+    "taxIncluded": "价格已含税。",
+    "lifetimeDescription": "这是一次性购买永久许可。",
+    "cancelAnytime": "你可以随时取消。",
+    "upgradeFor": "升级至 {amount}/{period}",
+    "affiliateDiscount": "结账时将在首年价格上额外优惠 10%（仅限首次购买客户）"
+  },
+  "upgradeUser": {
+    "description": "升级账户，获得无限卡片和上传空间",
+    "discountWebOnly": "你的账户符合学生或促销折扣资格，但需要通过网页升级才能使用",
+    "studentDiscount": "你的账户符合学生折扣资格",
+    "monthlyPrice": "{amount} 美元/月",
+    "yearlyPrice": "{amount} 美元/年",
+    "lifetimePrice": "{amount} 美元/终身",
+    "signUpRequired": "要升级账户，你需要先注册",
+    "paymentProcessor": "付款由 {processor} 安全处理"
+  },
+  "apiInfo": {
+    "title": "API 密钥",
+    "userApiKey": "用户 API 密钥",
+    "copyUserApiKey": "复制用户 API 密钥",
+    "rootPermissions": "你的用户 API 密钥拥有账户的完全 root 权限，请妥善保管。",
+    "scopeDescription": "范围：{description}",
+    "copyAppApiKey": "复制应用 API 密钥",
+    "rotateKey": "轮换密钥",
+    "deleteKey": "删除密钥",
+    "rotateApiKey": "轮换 API 密钥",
+    "deleteApiKey": "删除 API 密钥",
+    "newAppApiKey": "新建应用 API 密钥",
+    "changeColor": "更改颜色",
+    "appName": "应用名称",
+    "appNameRequired": "请输入应用名称",
+    "scope": "权限范围",
+    "createApiKey": "创建 API 密钥",
+    "scopes": {
+      "user": "用户",
+      "read": "读取",
+      "edit": "编辑",
+      "delete": "删除"
+    },
+    "scopeDescriptions": {
+      "user": "只能读取你的用户资料。",
+      "read": "可以读取你的所有内容（用户、空间、卡片等）。",
+      "edit": "可以读取和编辑你的内容。",
+      "delete": "可以完全读取、编辑和删除你的内容。"
+    }
+  },
+  "billing": {
+    "subscriptionSetFree": "你的订阅已改为免费版",
+    "stripeDescription": "你可以通过 Stripe 查看收据、更新付款方式或取消订阅",
+    "customerPortal": "客户门户",
+    "faq": "常见问题",
+    "changeToLifetimeQuestion": "我可以从订阅改为一次性购买吗？",
+    "changeToLifetimeDescription": "Stripe 没有内置的转换方式。你需要先在客户门户中取消订阅，等待当前计划失效，然后使用终身购买选项重新升级。",
+    "lifetimePurchased": "你已购买终身计划。如需新的收据，请联系支持。",
+    "thanksForSupporting": "感谢支持 Kinopio",
+    "appleSubscriptionDescription": "由于你通过 iOS 升级，你可以通过 Apple 更新或取消订阅",
+    "appleInfo": "Apple 账单与订阅信息",
+    "signedOutDescription": "升级账户后，即可在此管理付款信息"
+  },
+  "clearDrawing": {
+    "clearDrawing": "清空绘图"
+  },
+  "rssFeeds": {
+    "description": "订阅此空间中最近创建或更新的卡片",
+    "publicOnly": "空间 RSS 订阅仅适用于公开空间",
+    "copyFeed": "复制订阅 URL",
+    "communityDescription": "订阅新的社区空间",
+    "copyExplore": "复制 Explore 订阅 URL",
+    "copyEveryone": "复制 Everyone 订阅 URL"
+  },
+  "embed": {
+    "copyCode": "复制嵌入代码",
+    "copyUrl": "复制嵌入 URL"
+  },
+  "importArena": {
+    "title": "导入 Are.na 频道",
+    "connectDescription": "要导入频道，你需要将 Are.na 账户连接到 Kinopio",
+    "authorize": "授权 Kinopio",
+    "description": "将一个频道中最新的 100 个内容制作成情绪板",
+    "urlPlaceholder": "Are.na 频道 URL",
+    "invalidUrl": "URL 格式应类似于",
+    "channelNotFound": "在 Are.na 上找不到 {name}",
+    "authenticationError": "Are.na 身份验证失败，请重试或联系支持",
+    "import": "导入",
+    "forgetMe": "忘记我"
+  },
+  "groupInvitePreview": {
+    "label": "群组邀请"
+  },
+  "groupRoles": {
+    "adminRequired": "群组必须至少有一位管理员",
+    "descriptions": {
+      "member": "可以创建和编辑群组空间，并邀请成员",
+      "admin": "可以编辑群组信息、移除成员和指定管理员"
+    }
+  },
+  "aboutGroups": {
+    "description": "将空间分组以便整理，并与你的团队、朋友或组织分享。"
+  },
+  "share": {
+    "copyGroupInviteLink": "复制群组邀请链接",
+    "copyInviteLink": "复制邀请链接",
+    "copyPublicUrl": "复制公开链接",
+    "scanQrCode": "扫描二维码",
+    "presentationMode": "以演示模式分享",
+    "email": "邮件",
+    "title": "分享",
+    "users": "用户",
+    "rssFeeds": "RSS 订阅",
+    "embed": "嵌入",
+    "spreadWord": "帮忙传播",
+    "helpDescription": "我没有风投公司的资源，所以当你向朋友介绍 Kinopio，或在工作中分享空间时，真的能帮上大忙。",
+    "signUpPrefix": "要分享或邀请协作者，",
+    "signUpRequired": "请先注册或登录",
+    "signUpSuffix": "即可同步你的空间，并随时随地访问。",
+    "signUpOrIn": "注册或登录",
+    "signUpRequiredToEmbed": "注册或登录后即可将此空间嵌入任何网页",
+    "embedPrivacyPrefix": "要嵌入此空间，请将隐私设置为",
+    "or": "或"
+  },
+  "shareOptions": {
+    "groupDescription": "中的成员可以编辑此群组的所有空间。",
+    "editDescription": "任何拥有链接的人都可以编辑此空间并成为协作者。",
+    "privateReadDescription": "任何拥有链接的人都可以查看此空间，无需账户。",
+    "publicReadDescription": "由于此空间是公开的，任何拥有网址的人都可以查看。",
+    "upgradedCollaboratorsTip": "如果你的账户已升级，协作者可以在此空间创建卡片，而不会增加他们的免费卡片数量。"
+  },
+  "cardCollaboration": {
+    "cardHistory": "卡片历史",
+    "cardSettingsWithShortcut": "卡片设置（{shortcut}）",
+    "childCardShortcut": "Shift-Enter：子卡片",
+    "editBelowCard": "在卡片下方编辑",
+    "lineBreakShortcut": "Shift-Enter：换行"
+  },
+  "cardsCreated": {
+    "freeLimitFAQ": "免费额度常见问题",
+    "progress": "已创建 {count}/{limit} 张免费卡片"
+  },
+  "checkbox": {
+    "add": "添加复选框",
+    "toggle": "切换复选框"
+  },
+  "code": {
+    "copy": "复制代码",
+    "language": "代码语言"
+  },
+  "codeLanguage": {
+    "search": "搜索语言"
+  },
+  "colorPicker": {
+    "darkColors": "深色",
+    "lightColors": "浅色",
+    "remove": "移除",
+    "shuffleColors": "随机换色"
+  },
+  "date": {
+    "allSpaces": "所有空间",
+    "currentSpace": "当前空间",
+    "fridayShort": "五",
+    "mondayShort": "一",
+    "nextMonth": "下个月",
+    "past": "过去",
+    "previousMonth": "上个月",
+    "saturdayShort": "六",
+    "signUpOrInForMentions": "注册或登录以查看你的 @提及",
+    "sundayShort": "日",
+    "thursdayShort": "四",
+    "tuesdayShort": "二",
+    "useAtMentionTip": "使用 {syntax} 为卡片添加日期",
+    "wednesdayShort": "三",
+    "days": "{count}天",
+    "today": "今天",
+    "tomorrow": "明天",
+    "customDate": "自定义日期",
+    "format": "日期格式",
+    "daysLeft": "还剩 {count} 天",
+    "timezone": "时区",
+    "autoDetect": "自动检测",
+    "searchByCity": "按城市搜索"
+  },
+  "favorite": {
+    "space": "收藏空间"
+  },
+  "file": {
+    "download": "下载"
+  },
+  "group": {
+    "search": "搜索群组",
+    "namePlaceholder": "群组名称",
+    "upgradeRequired": "即可创建和管理群组",
+    "newGroup": "新建群组",
+    "createGroup": "创建群组",
+    "nameMissing": "请输入群组名称",
+    "deleteConfirmation": "永久删除群组？",
+    "deleteDescription": "此群组中的所有空间将恢复为其原始所有者所有。",
+    "deleteGroup": "删除群组"
+  },
+  "item": {
+    "empty": "此空间暂无项目",
+    "markAllComplete": "全部标为完成"
+  },
+  "privacy": {
+    "closed": "公开只读",
+    "open": "开放评论",
+    "private": "私密空间",
+    "public": "公开",
+    "spaceOptions": "空间隐私选项",
+    "openDescription": "任何拥有网址的人都可以查看和发表评论，只有协作者可以编辑。",
+    "closedDescription": "任何拥有网址的人都可以查看，只有协作者可以编辑。",
+    "privateDescription": "只有协作者可以查看和编辑。",
+    "openGroupDescription": "任何人都可以查看和发表评论，只有群组成员和协作者可以编辑。",
+    "closedGroupDescription": "任何人都可以查看，只有群组成员和协作者可以编辑。",
+    "privateGroupDescription": "只有群组成员和协作者可以查看和编辑。",
+    "signUpPrompt": "注册或登录以将你的空间设为公开"
+  },
+  "resize": {
+    "dragToTruncate": "拖动截断"
+  },
+  "spaceOptions": {
+    "duplicate": "复制",
+    "duplicateThisSpace": "复制此空间"
+  },
+  "spaceStatus": {
+    "canEditNow": "你现在可以编辑",
+    "cannotCollaborateYet": "但暂时无法协作，连接后会自动同步更改",
+    "changesSyncWhenConnected": "连接后会自动同步你的更改",
+    "changesToSync": "待同步 {count} 项更改",
+    "connected": "已连接",
+    "connectingToBroadcast": "正在连接到广播",
+    "downloading": "正在下载",
+    "refreshBrowser": "刷新浏览器",
+    "savingChanges": "正在将更改保存到服务器",
+    "syncing": "正在同步",
+    "updatesSynced": "更新已同步"
+  },
+  "toc": {
+    "title": "目录",
+    "toggleWithShortcut": "切换目录（{shortcut}）"
+  },
+  "today": {
+    "createdToday": "今天创建",
+    "createdYesterday": "昨天创建"
+  },
+  "todoFilters": {
+    "clearAll": "清除所有待办筛选条件",
+    "only": "仅限",
+    "showCompleted": "显示已完成",
+    "title": "待办筛选"
+  },
+  "updatePassword": {
+    "confirmNewPassword": "确认新密码",
+    "newPassword": "新密码",
+    "signOutNotice": "更改密码后，你将在所有设备上退出登录。",
+    "submit": "更新密码"
+  },
+  "user": {
+    "online": "在线"
+  },
+  "visibility": {
+    "toggle": "切换可见性"
+  },
+  "addToInbox": {
+    "maxLength": "长度上限 {count}"
+  },
+  "addToExplore": {
+    "addToExplore": "添加到 Explore",
+    "inExplore": "已在 Explore 中",
+    "signUpPrompt": "注册或登录，让其他人也能访问你的空间",
+    "editAndRename": "编辑并重命名此空间后再添加到 Explore",
+    "spaceCardsMinimum": "空间需要超过 {count} 张卡片才能添加到 Explore"
+  },
+  "comments": {
+    "emptyState": "此空间还没有评论卡片",
+    "card": "卡片"
+  },
+  "spaceInfo": {
+    "openToComments": "开放评论",
+    "inExplore": "已在 Explore 中"
+  },
+  "tagList": {
+    "type": "输入",
+    "syntaxHint": "以在编辑卡片时创建标签"
+  },
+  "urlPreview": {
+    "showUrl": "显示网址",
+    "all": "全部",
+    "image": "图片",
+    "text": "文本",
+    "none": "无"
+  },
+  "otherSpacePreview": {
+    "invite": "邀请"
+  },
+  "userBadges": {
+    "spectator": "旁观者",
+    "upgraded": "升级用户",
+    "donor": "捐赠者",
+    "moderator": "版主",
+    "ambassador": "大使",
+    "cardsCreated": "已创建 {count} 张卡片",
+    "spectatorDescription": "旁观者可以查看公开空间，并向开放空间添加卡片",
+    "upgradedDescription": "升级用户可以创建无限数量的卡片",
+    "donorDescription": "捐赠者通过慷慨捐赠支持 Kinopio 的可持续发展",
+    "moderatorDescription": "版主维护社区 <a href='https://club.kinopio.club'>论坛</a> 和 <a href='https://discord.gg/h2sR45Nby8'>Discord</a>",
+    "ambassadorDescription": "<a href='https://kinopio.club/friends-of-kinopio-ambassadors-YNmS6C3fofN3R9mYgO1Bu'>Kinopio 之友</a>向世界分享他们使用 Kinopio 的方式"
+  },
+  "userActions": {
+    "myGroups": "我的群组",
+    "donate": "捐赠",
+    "leaveSpace": "退出空间",
+    "signOut": "退出登录",
+    "follow": "关注",
+    "following": "已关注"
+  },
+  "userList": {
+    "spaceCreator": "空间创建者",
+    "removeGroupUserError": "(シ_ _)シ 无法移除群组成员，请重试或联系支持",
+    "roles": {
+      "member": "成员",
+      "admin": "管理员"
+    }
+  },
+  "imagePicker": {
+    "services": {
+      "pexels": "Pexels",
+      "stickers": "贴纸",
+      "gifs": "GIF"
+    },
+    "pexelsProvider": "Pexels 图片",
+    "giphyProvider": "Giphy",
+    "searchPlaceholder": "搜索{provider}",
+    "upload": "上传",
+    "noResults": "在 {service} 上未找到“{search}”",
+    "offlineSearchError": "离线时无法搜索{service}，请稍后重试"
+  },
+  "import": {
+    "fromFile": "从文件导入",
+    "spaceJson": "空间 JSON",
+    "otherFormats": "其他格式",
+    "parsingError": "(シ_ _)シ 解析文件时出了点问题",
+    "validationErrors": "文件验证错误：",
+    "missingField": "缺少“{field}”字段",
+    "arenaChannel": "Are.na 频道"
+  },
+  "export": {
+    "duplicateThisSpace": "复制此空间",
+    "copyAllCardNames": "复制所有卡片名称",
+    "spaceCopied": "空间已复制",
+    "downloadFile": "下载文件",
+    "spaceJson": "空间 JSON",
+    "pdfSent": "PDF 已发送到你的邮箱",
+    "otherFormats": "其他格式",
+    "signUpPrompt": "注册或登录以获取更多导出选项",
+    "downloadAllSpaces": "下载所有空间的备份（JSON 和 TXT）",
+    "loadingInfo": "这可能需要一分钟左右……"
+  },
+  "importExport": {
+    "import": "导入",
+    "export": "导出"
+  },
+  "shareItem": {
+    "shareType": "分享{type}",
+    "copyTypeLink": "复制{type}链接",
+    "shareCardDescription": "公开分享此卡片，或将其粘贴到其他空间",
+    "shareTypeDescription": "公开分享此{type}",
+    "privateSpaceWarning": "私密空间的{type}链接只能由协作者查看",
+    "signUpPrompt": "要让项目和空间拥有网址，你需要先注册或登录"
+  },
+  "spaceUsers": {
+    "title": "空间用户",
+    "openPrivacyMessage": "空间隐私设置为开放，因此任何人都可以发表评论",
+    "outsideContributors": "外部贡献者"
+  },
+  "offline": {
+    "title": "离线",
+    "worksOffline": "Kinopio 支持离线使用",
+    "changesSyncDescription": "你的更改会保存在本地，恢复网络后会自动同步",
+    "changesToSync": "{count} 项更改待同步",
+    "changesSavedLocally": "你的更改会保存在本地"
+  },
+  "cardHistory": {
+    "title": "卡片历史",
+    "dateUpdatedAt": "更新时间",
+    "createdViaPublicApi": "通过公开 API 创建",
+    "createdBy": "创建者",
+    "updatedBy": "更新者"
+  },
   "notifications": {
     "dragToResize": "拖动调整大小",
     "dragToTilt": "拖动倾斜",
@@ -267,7 +966,7 @@
     "cardsRemainingBeforeUpgrade": "升级前还可以添加 {count} 张卡片",
     "upgradeForUnlimited": "升级以获得无限卡片",
     "upgradeToAddCards": "要添加更多卡片，你需要升级",
-    "signInToEdit": "注册或登录以编辑",
+    "signUpOrInToEdit": "注册或登录以编辑",
     "spaceNotFound": "找不到你要访问的空间，或该空间为私密空间",
     "spaces": "空间",
     "spaceIsRemoved": "此空间已移除",
@@ -294,6 +993,50 @@
     "duplicatingSpace": "正在复制空间…",
     "joiningGroup": "正在加入群组…",
     "invitedToGroup": "你受邀加入一个群组",
-    "signInToJoinGroup": "注册或登录以加入群组"
+    "signInToJoinGroup": "注册或登录以加入群组",
+    "signInToEdit": "登录以编辑",
+    "spaceReadOnly": "空间为只读",
+    "upgradeToAdd": "升级以添加",
+    "uploadNotEditable": "你只能上传文件到可编辑的空间",
+    "signUpOrIn": "注册或登录",
+    "signUpOrInToUpload": "如需上传文件，请先注册或登录",
+    "outsideSpace": "空间范围外",
+    "overCardLimit": "超出卡片数量上限",
+    "fileTypeBlocked": "文件类型已被阻止",
+    "executableBlocked": "无法上传可执行文件",
+    "tooBig": "文件过大",
+    "uploadSizeLimit": "如需上传超过 {size}MB 的文件，请升级以获得无限大小上传",
+    "duplicatedSpace": "已创建空间副本",
+    "removedAsCollaborator": "你已被从 {name} 的协作者中移除",
+    "leftSpace": "你已离开 {name}",
+    "removedUserFromSpace": "已将 {name} 从空间中移除",
+    "spaceOpenToComments": "此空间开放评论",
+    "reconnected": "已重新连接到服务器",
+    "copiedCode": "已复制代码",
+    "pressAndHoldToDrag": "按住拖动",
+    "cardReadOnly": "卡片为只读",
+    "boxReadOnly": "区域为只读",
+    "addedToExplore": "已添加到 Explore",
+    "removedFromExplore": "已从 Explore 中移除",
+    "newSpaceCreated": "已创建新空间（N）",
+    "themeToggled": "已切换主题（T）",
+    "cut": "已剪切",
+    "couldNotCopy": "无法复制",
+    "couldNotCut": "无法剪切",
+    "pasted": "已粘贴",
+    "couldNotPaste": "无法粘贴",
+    "undo": "撤销",
+    "redo": "重做",
+    "cannotRemove": "无法移除",
+    "removedArenaToken": "已从 Kinopio 中移除你的 Are.na 访问令牌",
+    "arenaChannelImported": "已导入 Are.na 频道",
+    "updated": "已更新",
+    "changelogSpaceOpened": "已打开更新日志空间",
+    "joinedGroup": "已加入群组",
+    "failedToJoinGroup": "加入群组失败",
+    "accountUpgradedThanks": "你的账户已升级。感谢你支持独立、无广告、可持续的软件",
+    "offline": "当前离线",
+    "offlineBadge": "离线",
+    "invitesSent": "已发送 {count} 封邀请"
   }
 }

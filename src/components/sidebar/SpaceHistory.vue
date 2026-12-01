@@ -10,11 +10,13 @@ import Loader from '@/components/Loader.vue'
 import OfflineBadge from '@/components/OfflineBadge.vue'
 import User from '@/components/User.vue'
 import utils from '@/utils.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 let prevPosition
 
@@ -124,10 +126,10 @@ const copyOperations = async (event) => {
     let text = utils.clone(state.operations)
     text = JSON.stringify(text)
     await navigator.clipboard.writeText(text)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 const copyOperation = async (event, operation) => {
@@ -137,10 +139,10 @@ const copyOperation = async (event, operation) => {
   try {
     operation = JSON.stringify(operation)
     await navigator.clipboard.writeText(operation)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 
@@ -151,22 +153,22 @@ section.space-history(v-if="props.visible" :style="styles")
   section
     .row.title-row
       div
-        span Space History
+        span {{ t('sidebar.spaceHistory') }}
         Loader(:visible="state.isLoading" :isSmall="true")
       div
         .button-wrap(v-if="!state.isLoading")
-          button.small-button.refresh-button(@click="refreshOperations" title="Refresh latest history")
+          button.small-button.refresh-button(@click="refreshOperations" :title="t('sidebar.refreshHistory')")
             img.icon(src="@/assets/refresh.svg")
-        .button-wrap(v-if="!state.isLoading" title="Copy All JSON")
+        .button-wrap(v-if="!state.isLoading" :title="t('sidebar.copyAllJson')")
           button.small-button(@click="copyOperations")
             img.icon(src="@/assets/copy.svg")
-            span Data
+            span {{ t('sidebar.data') }}
     .row
-      .badge.info While History is in Beta, it is mainly for debug purposes
+      .badge.info {{ t('sidebar.historyBetaNotice') }}
     .row(v-if="!currentUserIsSignedIn")
-      .badge.info Sign in to access space history
+      .badge.info {{ t('sidebar.historySignIn') }}
     .row.badge.error-badge.danger(v-if="state.unknownServerError")
-      span (シ_ _)シ Something went wrong, Please try again or contact support
+      span {{ t('errors.somethingWentWrong') }}
     OfflineBadge
 
   section.results-section
