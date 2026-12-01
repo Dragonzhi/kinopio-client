@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -15,6 +16,8 @@ import utils from '@/utils.js'
 import consts from '@/consts.js'
 import cache from '@/cache.js'
 import postMessage from '@/postMessage.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -196,17 +199,17 @@ const removeCollaboratorFromSpace = () => {
       .button-wrap
         button(@click.stop="toggleGroupsIsVisible")
           img.icon.group(src="@/assets/group.svg")
-          span My Groups
+          span {{ t('userActions.myGroups') }}
       //- donate
       .button-wrap(v-if="userIsUpgraded && !isSecureAppContextIOS")
         button(@click.left.stop="triggerDonateIsVisible")
           .badge.donate-badge.badge-in-button
-          span Donate
+          span {{ t('userActions.donate') }}
   //- leave space
   section(v-if="currentUserIsSpaceCollaborator")
     button.danger(@click="removeCollaboratorFromSpace")
       img.icon.cancel(src="@/assets/add.svg")
-      span Leave Space
+      span {{ t('userActions.leaveSpace') }}
 
   section(v-if="isCurrentUser")
     //- settings, sign out
@@ -215,27 +218,27 @@ const removeCollaboratorFromSpace = () => {
       .button-wrap
         button(@click.left.stop="toggleUserSettingsIsVisible" :class="{active: userSettingsIsVisible}")
           img.icon.settings(src="@/assets/settings.svg")
-          span Settings
+          span {{ t('settings.title') }}
       //- sign out
       button.danger(v-if="currentUserIsSignedIn" @click.left="signOut")
         img.icon.sign-out(src="@/assets/sign-out.svg")
-        span Sign Out
+        span {{ t('userActions.signOut') }}
       button(v-else @click.left="triggerSignUpOrInIsVisible")
-        span Sign Up or In
+        span {{ t('auth.signUpOrIn') }}
   //- spaces, follow
   section(v-if="!isCurrentUser && userIsSignedIn")
     .button-wrap
       button(@click.left.stop="getUserSpaces" :class="{active: state.loading.userSpaces || state.spacePickerIsVisible}")
         User(:user="props.user" :isClickable="false" :detailsOnRight="false" :key="props.user.id")
-        span Spaces
+        span {{ t('sidebar.spaces') }}
         Loader(:visible="state.loading.userSpaces")
       SpacePicker(:visible="state.spacePickerIsVisible" :loading="state.loading.userSpaces" :user="props.user" :userSpaces="state.userSpaces" @selectSpace="changeSpace")
     .button-wrap
       button(:class="{active: isFavoriteUser}" @click.left.prevent="updateFavoriteUser" @keydown.stop.enter="updateFavoriteUser")
-        span(v-if="!isFavoriteUser") Follow
-        span(v-if="isFavoriteUser") Following
+        span(v-if="!isFavoriteUser") {{ t('userActions.follow') }}
+        span(v-if="isFavoriteUser") {{ t('userActions.following') }}
         Loader(:visible="isLoadingFavorites")
-    .badge.danger.error-message(v-if="state.error.unknownServerError") (シ_ _)シ Something went wrong, Please try again or contact support
+    .badge.danger.error-message(v-if="state.error.unknownServerError") {{ t('errors.tryAgainOrSupport') }}
   //- Explore Spaces
   section.results-section.explore-spaces-section(v-if="exploreSpacesIsVisible" ref="results")
     SpaceList(

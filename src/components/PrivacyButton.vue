@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -10,6 +11,8 @@ import PrivacyPicker from '@/components/dialogs/PrivacyPicker.vue'
 import PrivacyIcon from '@/components/PrivacyIcon.vue'
 import utils from '@/utils.js'
 import privacy from '@/data/privacy.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -44,13 +47,12 @@ const description = computed(() => {
   }
   return utils.capitalizeFirstLetter(description)
 })
-const name = computed(() => {
-  const name = privacyState.value.friendlyName || privacyState.value.name
-  return utils.capitalizeFirstLetter(name)
-})
+const name = computed(() => t(`privacy.${privacyState.value.name}`))
 const shortName = computed(() => {
-  const name = privacyState.value.shortName || privacyState.value.name
-  return utils.capitalizeFirstLetter(name)
+  if (privacyState.value.name === 'closed') {
+    return t('privacy.public')
+  }
+  return name.value
 })
 
 // handle events
@@ -72,7 +74,7 @@ const updateLocalSpaces = () => {
     @click.left.stop="togglePrivacyPickerIsVisible"
     :disabled="isInvitedButCannotEditSpace"
     :class="{ active: props.privacyPickerIsVisible, 'small-button': props.isSmallButton }"
-    title="Space Privacy Options"
+    :title="t('privacy.spaceOptions')"
   )
     //- short name
     template(v-if="props.showShortName")

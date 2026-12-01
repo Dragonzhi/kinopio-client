@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -15,6 +16,8 @@ import GroupLabel from '@/components/GroupLabel.vue'
 import utils from '@/utils.js'
 
 import last from 'lodash-es/last'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -137,7 +140,7 @@ const isCurrentUser = (user) => {
 }
 const currentUserIsMember = computed(() => userStore.getUserIsSpaceMember)
 const placeholder = computed(() => {
-  return props.filterPlaceholder || 'Search'
+  return props.filterPlaceholder || t('search.search')
 })
 
 // options
@@ -239,7 +242,7 @@ const groupUser = (user) => {
 const groupUserRole = (user) => {
   const role = groupUser(user)?.role
   if (!role) { return }
-  return utils.capitalizeFirstLetter(role)
+  return t(`userList.roles.${role}`)
 }
 const currentUserIsGroupAdmin = (user) => {
   const group = userGroup(user)
@@ -294,7 +297,7 @@ const removeGroupUser = async (event, user) => {
   // check if should prevent
   if (shouldPreventRemoveGroupUser(user)) {
     const position = utils.cursorPositionInViewport(event)
-    globalStore.addNotificationWithPosition({ message: 'Cannot Remove', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.cannotRemove', position, type: 'danger', layer: 'app', icon: 'cancel' })
     return
   }
   // remove user
@@ -340,12 +343,12 @@ const removeGroupUser = async (event, user) => {
           GroupLabel(v-if="groupUser(user)" :group="userGroup(user)")
           //- space creator
           template(v-if="userIsSpaceCreator(user)")
-            span.badge.secondary Space Creator
+            span.badge.secondary {{ t('userList.spaceCreator') }}
           //- space collaborator
           template(v-else-if="currentUserIsMember")
             button.small-button.danger(@click.stop="removeCollaborator(user)")
               img.icon.cancel(src="@/assets/add.svg")
-              span Remove
+              span {{ t('space.remove') }}
 
         //- group user actions
         .row.actions-row(v-if="props.showGroupUserActions && isOptionsIsVisibleForUser(user)")
@@ -358,14 +361,14 @@ const removeGroupUser = async (event, user) => {
           .button-wrap(v-if="currentUserIsGroupAdmin(user) || isCurrentUser(user)")
             button.small-button.danger(@click.stop="removeGroupUser($event, user)" :class="{ active: isLoadingRemoveGroupUser(user) }")
               img.icon.cancel(src="@/assets/add.svg")
-              span(v-if="isCurrentUser(user)") Leave
-              span(v-else) Remove
+              span(v-if="isCurrentUser(user)") {{ t('space.leave') }}
+              span(v-else) {{ t('space.remove') }}
               Loader(:visible="isLoadingRemoveGroupUser(user)" :isSmall="true")
 
         //- error
         .row(v-if="isErrorRemoveGroupUser(user)")
           p.badge.danger
-            span (シ_ _)シ Could not remove group user, Please try again or contact support
+            span {{ t('userList.removeGroupUserError') }}
 </template>
 
 <style lang="stylus">

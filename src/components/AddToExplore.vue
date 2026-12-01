@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -7,6 +8,8 @@ import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -103,9 +106,9 @@ const notifyShowInExplore = (event) => {
   const shouldShow = showInExplore.value
   const position = utils.cursorPositionInPage(event)
   if (shouldShow) {
-    globalStore.addNotificationWithPosition({ message: 'Added to Explore', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.addedToExplore', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } else {
-    globalStore.addNotificationWithPosition({ message: 'Removed from Explore', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.removedFromExplore', position, type: 'success', layer: 'app', icon: 'checkmark' })
   }
 }
 const emitUpdateShowInExplore = () => {
@@ -148,21 +151,21 @@ const clearErrors = () => {
   button(:class="{active: showInExplore, 'small-button': props.isSmall}" @click.left.prevent="toggleShowInExplore" @keydown.stop.enter="toggleShowInExplore")
     span(v-if="!showInExplore")
     img.icon.sunglasses(src="@/assets/sunglasses.svg")
-    span(v-if="!showInExplore") Add to Explore
-    span(v-if="showInExplore") In Explore
+    span(v-if="!showInExplore") {{ t('addToExplore.addToExplore') }}
+    span(v-if="showInExplore") {{ t('addToExplore.inExplore') }}
 
   template(v-if="state.error.userNeedsToSignUpOrIn")
     .badge.info
-      span Sign Up or In for your spaces to be accessible to others
-    button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+      span {{ t('addToExplore.signUpPrompt') }}
+    button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
 
   template(v-else-if="state.error.spaceMustBeEdited")
     .badge.info
-      span Edit and rename this space to add to Explore
+      span {{ t('addToExplore.editAndRename') }}
 
   template(v-else-if="state.error.spaceCardsMinimum")
     .badge.info
-      span Space needs more than 10 cards to add to Explore
+      span {{ t('addToExplore.spaceCardsMinimum', { count: 10 }) }}
 </template>
 
 <style lang="stylus">

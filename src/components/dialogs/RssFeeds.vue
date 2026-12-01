@@ -1,11 +1,13 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import utils from '@/utils.js'
 import consts from '@/consts.js'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const spaceStore = useSpaceStore()
 
@@ -34,11 +36,11 @@ const copyUrl = async (event, url) => {
   const position = utils.cursorPositionInPage(event)
   try {
     await navigator.clipboard.writeText(url)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
     console.info('🍇 copy rss url', url)
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 </script>
@@ -46,31 +48,31 @@ const copyUrl = async (event, url) => {
 <template lang="pug">
 dialog.narrow.space-rss-feed(v-if="visible" :open="visible" @click.left.stop)
   section.title-section
-    p RSS Feeds
+    p {{ t('share.rssFeeds') }}
   section
     .row
-      p Subscribe to cards recently created or updated in this space
+      p {{ t('rssFeeds.description') }}
     .row(v-if="spaceIsPrivate")
       p.badge.danger
         img.icon(src="@/assets/lock.svg")
-        span Space RSS Feeds are only available on public spaces
+        span {{ t('rssFeeds.publicOnly') }}
     .row(v-if="!spaceIsPrivate")
       button(@click.left="copyUrl($event, spaceUrl)")
         img.icon.copy(src="@/assets/copy.svg")
-        span Copy Feed URL
+        span {{ t('rssFeeds.copyFeed') }}
   section
     .row
       p
         img.icon.sunglasses(src="@/assets/sunglasses.svg")
-        span Subscribe to new community spaces
+        span {{ t('rssFeeds.communityDescription') }}
     .row
       button(@click.left="copyUrl($event, exploreUrl)")
         img.icon.copy(src="@/assets/copy.svg")
-        span Copy Explore Feed URL
+        span {{ t('rssFeeds.copyExplore') }}
     .row
       button(@click.left="copyUrl($event, everyoneUrl)")
         img.icon.copy(src="@/assets/copy.svg")
-        span Copy Everyone Feed URL
+        span {{ t('rssFeeds.copyEveryone') }}
 
 </template>
 

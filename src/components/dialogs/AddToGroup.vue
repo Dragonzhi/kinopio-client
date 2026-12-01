@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 
@@ -8,6 +9,8 @@ import AboutGroups from '@/components/subsections/AboutGroups.vue'
 import Loader from '@/components/Loader.vue'
 import AddGroup from '@/components/dialogs/AddGroup.vue'
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 
@@ -80,11 +83,11 @@ dialog.narrow.add-to-group(v-if="visible" :open="visible" @click.left.stop="clos
     .row.title-row
       span
         Loader(:visible="isLoadingGroups" :isSmall="true")
-        span Add to Group
+        span {{ t('space.addToGroup') }}
       .button-wrap
         button.small-button(:class="{ active: state.addGroupIsVisible }" @click.stop="toggleAddGroupIsVisible")
           img.icon.add(src="@/assets/add.svg")
-          span New
+          span {{ t('common.new') }}
 
       //- .row
       //-   .button-wrap

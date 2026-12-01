@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -15,6 +16,7 @@ import Loader from '@/components/Loader.vue'
 
 import uniqBy from 'lodash-es/uniqBy'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
@@ -114,12 +116,12 @@ dialog.narrow.user-groups(v-if="visible" :open="visible" @click.left.stop="close
     .row.title-row
       div
         Loader(:visible="isLoadingGroups" :isSmall="true")
-        span My Groups
+        span {{ t('userActions.myGroups') }}
       //- add group
       .button-wrap
         button.small-button(:class="{ active: state.addGroupIsVisible }" @click.stop="toggleAddGroupIsVisible")
           img.icon.add(src="@/assets/add.svg")
-          span New
+          span {{ t('shortcuts.new') }}
         AddGroup(:visible="state.addGroupIsVisible" @closeDialogs="closeDialogs")
 
   //- groups

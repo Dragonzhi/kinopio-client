@@ -1,10 +1,13 @@
 <script setup>
 import { reactive, computed, onMounted, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 
@@ -86,7 +89,7 @@ span.user-label-inline-wrap(:title="title")
   )
     span(v-if="props.isAtMention") @{{' '}}
     img.anon-avatar(src="@/assets/anon-avatar.svg" :class="{ 'is-dark': colorIsDark, 'should-hide-name': shouldHideName }")
-    img.icon.camera(v-if="props.user.isOnline" src="@/assets/camera.svg" title="Online" :class="{ 'is-dark': colorIsDark }")
+    img.icon.camera(v-if="props.user.isOnline" src="@/assets/camera.svg" :title="t('user.online')" :class="{ 'is-dark': colorIsDark }")
     span.user-name(v-if="userHasName && !shouldHideName" :class="{ 'is-dark': colorIsDark }") {{ userName }}
 </template>
 

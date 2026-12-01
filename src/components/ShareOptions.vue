@@ -16,11 +16,13 @@ import utils from '@/utils.js'
 import consts from '@/consts.js'
 
 import randomColor from 'randomcolor'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const groupStore = useGroupStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -174,17 +176,17 @@ const copyInviteLink = async (event) => {
   const position = utils.cursorPositionInPage(event)
   try {
     await navigator.clipboard.writeText(inviteUrl.value)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyInviteLink', error, inviteUrl.value)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 const copyInviteLinkString = computed(() => {
   if (state.inviteType === 'group') {
-    return 'Copy Group Invite Link'
+    return t('share.copyGroupInviteLink')
   } else {
-    return 'Copy Invite Link'
+    return t('share.copyInviteLink')
   }
 })
 
@@ -203,10 +205,10 @@ const copySpaceUrl = async (event) => {
   const position = utils.cursorPositionInPage(event)
   try {
     await navigator.clipboard.writeText(spaceUrl.value)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 
@@ -229,13 +231,13 @@ const copySpaceUrl = async (event) => {
         button(@click.left="copySpaceUrl")
           img.icon.copy(src="@/assets/copy.svg")
           //- .badge.badge-in-button.danger.private-copy-badge(v-if="spaceIsPrivate" title="Private spaces can only be viewed by collaborators")
-          span Copy Public URL
-        button(@click.stop="toggleQRCodeIsVisible" :class="{ active: state.QRCodeIsVisible }" title="Scan QR Code")
+          span {{ t('share.copyPublicUrl') }}
+        button(@click.stop="toggleQRCodeIsVisible" :class="{ active: state.QRCodeIsVisible }" :title="t('share.scanQrCode')")
           img.icon.qr-code(src="@/assets/qr-code.svg")
       QRCode(:visible="state.QRCodeIsVisible" :value="spaceUrl")
       .row
         //- presentation mode
-        label.label.small-button.extra-options-button.inline-button(title="Share in Presentation Mode" @mouseup.prevent.stop.left="toggleIsShareInPresentationMode" @touchend.prevent.stop="toggleIsShareInPresentationMode" :class="{active: state.isShareInPresentationMode}")
+        label.label.small-button.extra-options-button.inline-button(:title="t('share.presentationMode')" @mouseup.prevent.stop.left="toggleIsShareInPresentationMode" @touchend.prevent.stop="toggleIsShareInPresentationMode" :class="{active: state.isShareInPresentationMode}")
           input(type="checkbox" :value="state.isShareInPresentationMode")
           img.icon(src="@/assets/presentation.svg")
 
@@ -249,7 +251,7 @@ const copySpaceUrl = async (event) => {
       .button-wrap(v-if="inviteTypeIsEdit")
         button(@click.stop="toggleEmailInvitesIsVisible" :class="{ active: state.emailInvitesIsVisible }")
           img.icon.mail(src="@/assets/mail.svg")
-          span Email
+          span {{ t('share.email') }}
         EmailInvites(:visible="state.emailInvitesIsVisible")
 
 </template>

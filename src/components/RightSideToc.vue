@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useBoxStore } from '@/stores/useBoxStore'
@@ -9,6 +10,8 @@ import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const boxStore = useBoxStore()
@@ -164,7 +167,7 @@ nav.right-side-toc(v-if="isVisible")
         @click.stop="triggerTocIsVisible"
         @touchend.stop
         :class="{'hidden': state.isHiddenOnTouch, 'translucent-button': !shouldIncreaseUIContrast}"
-        title="Toggle TOC (C)"
+        :title="t('toc.toggleWithShortcut', { shortcut: 'C' })"
       )
         img.icon.toc(src="@/assets/toc.svg")
         //- .badge.info.label-badge.label-badge {{allItems.length}}

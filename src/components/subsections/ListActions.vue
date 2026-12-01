@@ -12,11 +12,13 @@ import utils from '@/utils.js'
 
 import uniq from 'lodash-es/uniq'
 import uniqBy from 'lodash-es/uniqBy'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const spaceStore = useSpaceStore()
 const listStore = useListStore()
 const userStore = useUserStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -145,7 +147,7 @@ section.subsection.list-actions(
     .row
       //- Color
       .button-wrap(v-if="!colorIsHidden" @click.left.stop="toggleColorPickerIsVisible")
-        button.change-color(:disabled="!canEditAll" :class="{active: state.colorPickerIsVisible}" title="Color")
+        button.change-color(:disabled="!canEditAll" :class="{active: state.colorPickerIsVisible}" :title="t('common.color')")
           .current-color(:style="{ background: color }")
         ColorPicker(
           :currentColor="color"
@@ -157,7 +159,7 @@ section.subsection.list-actions(
       //- Frame
       .button-wrap
         button(:disabled="!canEditAll" @click.left.stop="toggleFramePickerIsVisible" :class="{ active: state.framePickerIsVisible || isFrames }")
-          span Frame
+          span {{ t('card.frame') }}
         FramePicker(:visible="state.framePickerIsVisible" :lists="lists")
 
   //- collapsed horizontal label
@@ -165,7 +167,7 @@ section.subsection.list-actions(
     .subsection-horizontal-label(@click="toggleShouldShowMultipleSelectedListActions")
       span {{ props.label }}
   //- collapse/expand button
-  .collapse-expand-button-wrap.inline-button-wrap(v-if="props.collapseExpandIsVisible" @click="toggleShouldShowMultipleSelectedListActions" title="Toggle List Line Options")
+  .collapse-expand-button-wrap.inline-button-wrap(v-if="props.collapseExpandIsVisible" @click="toggleShouldShowMultipleSelectedListActions" :title="t('list.toggleLineOptions')")
     button.small-button.inline-button(:class="{active: shouldShowMultipleSelectedListActions || isHoverVisible}")
       img.icon.down-arrow(src="@/assets/down-arrow.svg")
 </template>

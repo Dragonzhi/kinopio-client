@@ -4,10 +4,12 @@ import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 const props = defineProps({
   message: String
@@ -35,15 +37,15 @@ section.upgraded-user-required(v-if="visible")
   //- sign up or in
   template(v-if="!currentUserIsSignedIn")
     p
-      span.badge.info Sign Up or In
+      span.badge.info {{ t('auth.signUpOrIn') }}
       span {{props.message}}
-    button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+    button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
   //- upgrade
   template(v-else-if="!currentUserIsUpgraded")
     p
-      span.badge.info Upgrade
+      span.badge.info {{ t('common.upgrade') }}
       span {{props.message}}
-    button(@click.left="triggerUpgradeUserIsVisible") Upgrade for Groups
+    button(@click.left="triggerUpgradeUserIsVisible") {{ t('upgradeUserRequired.upgradeForGroups') }}
 
 </template>
 

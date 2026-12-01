@@ -1,15 +1,18 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 </script>
 
 <template lang="pug">
 section.about-groups
-  p Group spaces together to organize them, and share them with your team, friends, or organization.
+  p {{ t('aboutGroups.description') }}
   p
     a(href="https://kinopio.club/help/groups" target="_blank")
       button
-        span More Info{{' '}}
+        span {{ t('common.moreInfo') }}{{' '}}
         img.icon.visit(src="@/assets/visit.svg")
   img.placeholder(src="@/assets/collaborators.jpg")
 </template>

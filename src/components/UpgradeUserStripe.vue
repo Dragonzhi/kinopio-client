@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
@@ -9,6 +10,7 @@ import User from '@/components/User.vue'
 import Loader from '@/components/Loader.vue'
 import utils from '@/utils.js'
 
+const { t } = useI18n()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
@@ -76,23 +78,23 @@ const subscribe = async () => {
 
 <template lang="pug">
 .upgrade-user-stripe(v-if="visible")
-  p Tax included.
+  p {{ t('upgradeUserStripe.taxIncluded') }}
     span {{' '}}
     template(v-if="isLifetimePlan")
-      span This is a one-time perpetual license purchase.
+      span {{ t('upgradeUserStripe.lifetimeDescription') }}
     template(v-else)
-      span You can cancel anytime.
+      span {{ t('upgradeUserStripe.cancelAnytime') }}
 
   //- button
   .row
     button(@click.left="subscribe" :class="{active : state.loading.subscribe}")
       User(:user="currentUser" :isClickable="false" :hideYouLabel="true" :key="currentUser.id" :isSmall="true")
-      span Upgrade for ${{price.amount}}/{{price.period}}
+      span {{ t('upgradeUserStripe.upgradeFor', { amount: price.amount, period: price.period }) }}
       Loader(:visible="state.loading.subscribe")
   .row(v-if="affiliateDiscountIsAvailable && !isLifetimePlan")
-    .badge.success An additional 10% discount off your first year will be applied during checkout (first-time customers only)
+    .badge.success {{ t('upgradeUserStripe.affiliateDiscount') }}
   .badge.danger(v-if="state.error.unknownServerError")
-    span (シ_ _)シ Something went wrong, Please try again or contact support. Your transaction was not processed.
+    span {{ t('upgradeUserApple.transactionError') }}
 
 </template>
 

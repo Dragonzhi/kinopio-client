@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -9,6 +10,8 @@ import { useBroadcastStore } from '@/stores/useBroadcastStore'
 
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -115,7 +118,7 @@ const isResizing = computed(() => {
     @mousedown.left.stop="start($event, 'resizeWidth')"
     @touchstart.stop="start($event, 'resizeWidth')"
     @dblclick="remove('resizeWidth')"
-    title="Drag to Resize"
+    :title="t('notifications.dragToResize')"
   )
     button.inline-button(tabindex="-1" :class="{hidden: isPresentationMode, active: isResizing}")
       img.icon(src="@/assets/resize-corner.svg" :class="colorClass")
@@ -125,7 +128,7 @@ const isResizing = computed(() => {
     @mousedown.left.stop="start($event, 'truncateHeight')"
     @touchstart.stop="start($event, 'truncateHeight')"
     @dblclick="remove('truncateHeight')"
-    title="Drag to Truncate"
+    :title="t('resize.dragToTruncate')"
   )
     button.inline-button(tabindex="-1" :class="{hidden: isPresentationMode, active: isResizing}")
       img.icon(src="@/assets/resize-middle.svg" :class="colorClass")
@@ -135,7 +138,7 @@ const isResizing = computed(() => {
     @mousedown.left.stop="start($event, 'tilt')"
     @touchstart.stop="start($event, 'tilt')"
     @dblclick="remove('tilt')"
-    title="Drag to Tilt"
+    :title="t('notifications.dragToTilt')"
   )
     button.inline-button(tabindex="-1" :class="{hidden: isPresentationMode, active: isTilting}")
       img.icon(src="@/assets/resize-corner.svg" :class="colorClass")

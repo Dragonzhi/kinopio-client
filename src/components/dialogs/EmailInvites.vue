@@ -13,12 +13,14 @@ import Loader from '@/components/Loader.vue'
 import utils from '@/utils.js'
 import consts from '@/consts.js'
 import { nanoid } from 'nanoid'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
 const themeStore = useThemeStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 const textareaWrapElement = ref(null)
@@ -112,13 +114,6 @@ const emailsPlaceholder = computed(() => 'space@jam.com, hi@kinopio.club')
 
 // send button
 
-const invitePlural = computed(() => {
-  if (state.emailsList.length === 1) {
-    return 'Invite'
-  } else {
-    return utils.pluralize('Invite', state.emailsList.length)
-  }
-})
 const emailsLength = computed(() => {
   if (state.emailsList.length) {
     return state.emailsList.length
@@ -160,8 +155,7 @@ const sendInvites = async () => {
 }
 
 const notifySuccessAndClose = () => {
-  const message = `Sent ${emailsLength.value} Invite ${invitePlural.value}`
-  globalStore.addNotification({ message, type: 'success', icon: 'mail' })
+  globalStore.addNotification({ message: 'notifications.invitesSent', params: { count: emailsLength.value }, type: 'success', icon: 'mail' })
   globalStore.triggerCloseChildDialogs()
 }
 </script>
@@ -169,24 +163,24 @@ const notifySuccessAndClose = () => {
 <template lang="pug">
 dialog.email-invites(v-if="visible" :open="visible" @click.left.stop="hideUserDetails" ref="dialogElement" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
-    p Email Invites to Edit
+    p {{ t('emailInvites.title') }}
   section
     section.subsection
       .mail-subsection(:class="{ dark: isDarkTheme }")
         template(v-if="!currentUserIsUpgraded")
-          p To send invite emails, you'll need to upgrade
-          button(@click.left.stop="triggerUpgradeUserIsVisible") Upgrade for Unlimited
+          p {{ t('emailInvites.upgradeRequired') }}
+          button(@click.left.stop="triggerUpgradeUserIsVisible") {{ t('notifications.upgradeForUnlimited') }}
         template(v-if="currentUserIsUpgraded")
           //- from
           .row
-            span.field-title From:
+            span.field-title {{ t('emailInvites.from') }}
             UserLabelInline(:user="currentUser" :isClickable="true")
             span.badge.danger.add-your-name(v-if="!currentUser.name")
-              span Add Your Name
+              span {{ t('emailInvites.addYourName') }}
           //- to
           .row.title-row
             p
-              span.field-title  To:
+              span.field-title {{ t('emailInvites.to') }}
           Textarea(
             @updateName="updateEmailsWithMatches"
             :defaultValue="state.defaultEmailsValue"
@@ -198,19 +192,19 @@ dialog.email-invites(v-if="visible" :open="visible" @click.left.stop="hideUserDe
           .row.button-row
             button(@click.stop="sendInvites" :class="{ active: state.isLoading }")
               img.icon.mail(src="@/assets/mail.svg")
-              span Send {{emailsLength}} {{invitePlural}}
+              span {{ t('emailInvites.send', { count: emailsLength }) }}
               Loader(:visible="state.isLoading")
           //- status
           Transition(name="fadeIn")
             .row(v-if="state.errors.noRecipients")
-              .badge.danger To field is missing valid email addresses
+              .badge.danger {{ t('emailInvites.missingRecipients') }}
           Transition(name="fadeIn")
             .row(v-if="state.errors.maxEmailsAllowed")
-              .badge.danger For spam prevention reasons, you cannot invite more than {{maxEmailsAllowed}} people at once
+              .badge.danger {{ t('emailInvites.maxRecipients', { count: maxEmailsAllowed }) }}
           Transition(name="fadeIn")
             .row(v-if="state.errors.unknownServerError")
               .badge.danger
-                span (シ_ _)シ Something went wrong, Please try again or contact support
+                span {{ t('errors.somethingWentWrong') }}
 </template>
 
 <style lang="stylus">

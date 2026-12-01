@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -11,6 +12,8 @@ import UserLabelInline from '@/components/UserLabelInline.vue'
 import utils from '@/utils.js'
 import Loader from '@/components/Loader.vue'
 import OfflineBadge from '@/components/OfflineBadge.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -81,7 +84,7 @@ const dateUpdatedAt = computed(() => {
       return utils.shortRelativeTime(date)
     }
   } else {
-    return 'now'
+    return t('sidebar.now')
   }
 })
 const toggleFilterShowAbsoluteDates = () => {
@@ -118,26 +121,26 @@ dialog.narrow.card-history(v-if="props.visible" :open="props.visible" @click.lef
   section.title-section
     .row.title-row
       div
-        span Card History
+        span {{ t('cardHistory.title') }}
         Loader(:visible="state.isLoading" :isSmall="true")
 
   section.summary
     //- date
     .row
-      .badge.status.button-badge.time-badge(@click.left.prevent.stop="toggleFilterShowAbsoluteDates" @touchend.prevent.stop="toggleFilterShowAbsoluteDates" title="Date Updated At")
+      .badge.status.button-badge.time-badge(@click.left.prevent.stop="toggleFilterShowAbsoluteDates" @touchend.prevent.stop="toggleFilterShowAbsoluteDates" :title="t('cardHistory.dateUpdatedAt')")
         img.icon.time(src="@/assets/time.svg")
         span.name {{dateUpdatedAt}}
 
       .users(@click.left.stop)
         //- created through api
-        .badge.status.system-badge(v-if="props.card.isCreatedThroughPublicApi" title="Created via public API")
+        .badge.status.system-badge(v-if="props.card.isCreatedThroughPublicApi" :title="t('cardHistory.createdViaPublicApi')")
           img.icon.system(src="@/assets/system.svg")
         //- created by
         template(v-if="createdByUserIsNotEmpty")
-          UserLabelInline(:user="createdByUser" :title="'Created by'" :truncateNameToLength="15")
+          UserLabelInline(:user="createdByUser" :title="t('cardHistory.createdBy')" :truncateNameToLength="15")
         //- updated by
         template(v-if="isUpdatedByDifferentUser")
-          UserLabelInline(:user="updatedByUser" :title="'Updated by'" :truncateNameToLength="15")
+          UserLabelInline(:user="updatedByUser" :title="t('cardHistory.updatedBy')" :truncateNameToLength="15")
 
   //- section.history
   //-   .row

@@ -9,12 +9,14 @@ import { useThemeStore } from '@/stores/useThemeStore'
 
 import NewCardColorSettings from '@/components/dialogs/NewCardColorSettings.vue'
 import utils from '@/utils.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const themeStore = useThemeStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -86,25 +88,25 @@ const toggleShouldSnapToCard = () => {
     //- settings
     button.small-button.translucent-button(
       @click.stop="toggleUserSettingsIsVisible"
-      title="Settings"
+      :title="t('settings.title')"
     )
       img.icon.settings(src="@/assets/settings.svg")
     //- new card color
     button.small-button.translucent-button(
       @click.left.stop="toggleNewCardColorSettingsIsVisible"
       :class="{active: state.newCardColorSettingsIsVisible}"
-      title="Space Settings"
+      :title="t('settings.spaceSettings')"
     )
-      .badge.small-badge.new-card-color-badge(:style="{ 'background-color': newCardColor }" title="New Card Color")
+      .badge.small-badge.new-card-color-badge(:style="{ 'background-color': newCardColor }" :title="t('settings.newCardColor')")
     //- toggle snap
     label.small-button.translucent-button(
       :class="{active: shouldSnapToCard}"
       @click.left.prevent="toggleShouldSnapToCard"
       @keydown.stop.enter="toggleShouldSnapToCard"
-      title="Toggle Card Snap"
+      :title="t('settings.toggleCardSnap')"
     )
       input(type="checkbox" v-model="shouldSnapToCard")
-      span Snap
+      span {{ t('settings.snap') }}
 
   NewCardColorSettings(:visible="state.newCardColorSettingsIsVisible" :defaultColor="state.defaultColor")
 </template>

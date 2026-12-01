@@ -10,10 +10,12 @@ import utils from '@/utils.js'
 
 import uniq from 'lodash-es/uniq'
 import UserLabelInline from '@/components/UserLabelInline.vue'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -85,28 +87,28 @@ section.filters.title-section
       //- first row
       .segmented-buttons
         //- Users
-        label.show-users(title="Toggle Card User Filter (1)" :class="{active: filterShowUsers}" @click.left.prevent.stop="toggleFilterShowUsers" @keydown.stop.enter="toggleFilterShowUsers")
+        label.show-users(:title="t('search.userFilterShortcut')" :class="{active: filterShowUsers}" @click.left.prevent.stop="toggleFilterShowUsers" @keydown.stop.enter="toggleFilterShowUsers")
           input(type="checkbox" v-model="filterShowUsers")
           UserLabelInline(:user="currentUser" :shouldHideName="true")
         //- Time
-        label(title="Toggle Card Date Filter (2)" :class="{active: filterShowDateUpdated}" @click.left.prevent.stop="toggleFilterShowDateUpdated" @keydown.stop.enter="toggleFilterShowDateUpdated")
+        label(:title="t('search.dateFilterShortcut')" :class="{active: filterShowDateUpdated}" @click.left.prevent.stop="toggleFilterShowDateUpdated" @keydown.stop.enter="toggleFilterShowDateUpdated")
           input(type="checkbox" v-model="filterShowDateUpdated")
           img.icon.time(src="@/assets/time.svg")
         //- Todo
-        label(title="Toggle Checkbox Card Filter (3)" :class="{active: filterUnchecked}" @click.left.prevent.stop="toggleFilterUnchecked" @keydown.stop.enter="toggleFilterUnchecked")
+        label(:title="t('search.checkboxFilterShortcut')" :class="{active: filterUnchecked}" @click.left.prevent.stop="toggleFilterUnchecked" @keydown.stop.enter="toggleFilterUnchecked")
           input(type="checkbox" v-model="filterUnchecked")
-          span Todo
+          span {{ t('search.todo') }}
       .segmented-buttons
         //- Comments Hide
-        label(title="Toggle Hide Comment Cards (4)" :class="{active: filterComments}" @click.left.prevent.stop="toggleFilterComments" @keydown.stop.enter="toggleFilterComments")
+        label(:title="t('search.hideCommentsShortcut')" :class="{active: filterComments}" @click.left.prevent.stop="toggleFilterComments" @keydown.stop.enter="toggleFilterComments")
           input(type="checkbox" v-model="filterComments")
           img.icon.comment-icon(src="@/assets/comment.svg")
-          span Hide
+          span {{ t('search.hide') }}
 
     //- Pin
     .title-row.title-row-vertical
       //- Pin
-      .button-wrap(@click.left="toggleDialogIsPinned" title="Pin dialog")
+      .button-wrap(@click.left="toggleDialogIsPinned" :title="t('settings.pinDialog')")
         button.small-button(:class="{active: dialogIsPinned}")
           img.icon.pin.right-pin(src="@/assets/pin.svg")
       //- More Filters

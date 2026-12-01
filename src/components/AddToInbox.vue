@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
@@ -11,6 +12,8 @@ import cache from '@/cache.js'
 // import Loader from '@/components/Loader.vue'
 
 import { nanoid } from 'nanoid'
+
+const { t } = useI18n()
 
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
@@ -39,7 +42,7 @@ const state = reactive({
 })
 
 const cardsCreatedIsOverLimit = computed(() => userStore.getUserCardsCreatedIsOverLimit)
-const textareaPlaceholder = computed(() => 'Type here, or paste a URL')
+const textareaPlaceholder = computed(() => t('card.typeOrPasteUrl'))
 const maxCardCharacterLimit = computed(() => consts.cardCharacterLimit)
 const updateMaxLengthError = () => {
   if (state.newName.length >= consts.cardCharacterLimit - 1) {
@@ -156,7 +159,7 @@ const checkIsMissingInboxSpace = async () => {
 <template lang="pug">
 section.add-to-inbox(v-if="props.visible")
   .row.badge.danger(v-if="state.error.isMissingInboxSpace")
-    span Could not find space named Inbox
+    span {{ t('add.inboxSpaceNotFound') }}
   section.subsection
     .textarea-wrap
       textarea.name(
@@ -175,13 +178,13 @@ section.add-to-inbox(v-if="props.visible")
     .row
       button(@click="addCard" :disabled="state.error.isMissingInboxSpace")
         img.icon.add-icon(src="@/assets/add.svg")
-        span Add to Inbox
+        span {{ t('add.addToInbox') }}
       .badge.error-badge.danger(v-if="state.error.cardsCreatedIsOverLimit")
-        span Upgrade for more cards
+        span {{ t('add.upgradeForMoreCards') }}
       .badge.error-badge.danger(v-if="state.error.maxLength")
-        span Max Length {{maxCardCharacterLimit}}
+        span {{ t('addToInbox.maxLength', { count: maxCardCharacterLimit }) }}
       .badge.error-badge.danger(v-if="state.error.unknownServerError")
-        span (シ_ _)シ Something went wrong, Please try again or contact support
+        span {{ t('errors.tryAgainOrSupport') }}
 </template>
 
 <style lang="stylus">

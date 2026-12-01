@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -13,6 +14,8 @@ import utils from '@/utils.js'
 
 import uniqBy from 'lodash-es/uniqBy'
 import dayjs from 'dayjs'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -94,13 +97,10 @@ const date = (mention) => {
 // card settings
 
 const cardSettingsTitle = computed(() => {
-  let title = 'Card Settings'
-  let shortcut = '( Shift-Enter: Line Break)'
-  if (userStore.cardSettingsShiftEnterShouldAddChildCard) {
-    shortcut = '(Shift-Enter: Child Card)'
-  }
-  title = `${title} ${shortcut}`
-  return title
+  const shortcut = userStore.cardSettingsShiftEnterShouldAddChildCard
+    ? t('cardCollaboration.childCardShortcut')
+    : t('cardCollaboration.lineBreakShortcut')
+  return t('cardCollaboration.cardSettingsWithShortcut', { shortcut })
 })
 const toggleCardsSettingsIsVisible = () => {
   const value = !state.cardsSettingsIsVisible
@@ -146,11 +146,11 @@ const toggleCardDetailsIsBelowCard = () => {
   .buttons-wrap
     //- card history
     .button-wrap
-      button.small-button.history-button.inline-button(@click.stop="toggleCardHistoryIsVisible" title="Card History" :class="{active: state.cardHistoryIsVisible}")
+      button.small-button.history-button.inline-button(@click.stop="toggleCardHistoryIsVisible" :title="t('cardCollaboration.cardHistory')" :class="{active: state.cardHistoryIsVisible}")
         img.icon.time(src="@/assets/time.svg")
       CardHistory(:visible="state.cardHistoryIsVisible" :card="props.card" :createdByUser="props.createdByUser" :updatedByUser="props.updatedByUser")
     .button-wrap
-      button.small-button.history-button.inline-button(@click.stop="toggleCardDetailsIsBelowCard" title="Edit Below Card" :class="{active: cardDetailsIsBelowCard}")
+      button.small-button.history-button.inline-button(@click.stop="toggleCardDetailsIsBelowCard" :title="t('cardCollaboration.editBelowCard')" :class="{active: cardDetailsIsBelowCard}")
         img.below.icon(src="@/assets/below.svg" :class="{above: cardDetailsIsBelowCard}")
     //- settings
     .button-wrap

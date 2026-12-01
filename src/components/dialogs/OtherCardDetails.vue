@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -11,6 +12,8 @@ import utils from '@/utils.js'
 import Loader from '@/components/Loader.vue'
 import consts from '@/consts.js'
 import OtherSpacePreview from '@/components/OtherSpacePreview.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -158,7 +161,7 @@ const selectSpaceCard = () => {
 dialog.narrow.other-card-details(v-if="visible" :open="visible" :style="styles" @click.left.stop ref="dialog")
   //- edit parent card
   section.edit-card(v-if="!cardDetailsIsVisibleForCardId && parentCardId")
-    button(@click="showCardDetails") Edit Card
+    button(@click="showCardDetails") {{ t('card.editCard') }}
   section
     template(v-if="otherCard.id")
       //- space
@@ -173,12 +176,12 @@ dialog.narrow.other-card-details(v-if="visible" :open="visible" :style="styles" 
             :value="otherCard.name"
             @input="updateName($event.target.value)"
             :maxlength="maxCardCharacterLimit()"
-            placeholder="Type here, or paste a URL"
+            :placeholder="t('card.typeOrPasteUrl')"
           )
         .row(v-if="state.errorMaxCharacterLimit")
           .badge.danger
             img.icon.cancel(src="@/assets/add.svg")
-            span Max Length
+            span {{ t('card.maxLength') }}
       //- badges
       template(v-else)
         .row
@@ -186,22 +189,22 @@ dialog.narrow.other-card-details(v-if="visible" :open="visible" :style="styles" 
         .row
           .badge.info
             img.icon(src="@/assets/unlock.svg")
-            span Read Only
+            span {{ t('common.readOnly') }}
           .badge.danger(v-if="otherCard.isRemoved")
             img.icon(src="@/assets/remove.svg")
-            span Removed
+            span {{ t('common.removed') }}
       //- jump to
       .row
         a(:href="url")
           button(@click.stop.prevent="selectSpaceCard" @keyup.enter.prevent="selectSpaceCard")
-            span Jump to Card{{' '}}
+            span {{ t('common.jumpToCard') }}{{' '}}
             img.icon.visit(src="@/assets/visit.svg")
 
     template(v-else)
       .row(v-if="isLoadingOtherItems")
         Loader(:visible="true")
       .row(v-else)
-        .badge.danger Card not found or is private
+        .badge.danger {{ t('common.cardNotFoundOrPrivate') }}
 
 </template>
 

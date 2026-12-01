@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useCardStore } from '@/stores/useCardStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -10,6 +11,8 @@ import utils from '@/utils.js'
 
 import sortBy from 'lodash-es/sortBy'
 import dayjs from 'dayjs'
+
+const { t } = useI18n()
 
 const cardStore = useCardStore()
 const userStore = useUserStore()
@@ -48,9 +51,9 @@ const userById = (userId) => {
 section.results-section.comments
   CardList(:cards="comments" @selectCard="showCardDetails" :dateIsCreatedAt="true")
   section.subsection.tips-section(v-if="!comments.length")
-    p No comment cards in this space yet
+    p {{ t('comments.emptyState') }}
     p
-      span.badge.secondary Card →{{' '}}
+      span.badge.secondary {{ t('comments.card') }} →{{' '}}
         img.icon.down-arrow.down-arrow-inline(src="@/assets/down-arrow.svg")
         span →
         img.icon.comment-icon(src="@/assets/comment.svg")

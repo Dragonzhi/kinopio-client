@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
@@ -12,6 +13,8 @@ import UpgradedUserRequired from '@/components/UpgradedUserRequired.vue'
 import GroupDetailsInfo from '@/components/GroupDetailsInfo.vue'
 
 import randomColor from 'randomcolor'
+
+const { t } = useI18n()
 
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
@@ -34,7 +37,7 @@ const props = defineProps({
 const state = reactive({
   dialogHeight: null,
   group: {
-    name: 'Group Name',
+    name: t('group.namePlaceholder'),
     color: randomColor(),
     emoji: null
   },
@@ -70,7 +73,7 @@ const clearErrors = () => {
 // upgrade user required
 
 const currentUserIsUpgraded = computed(() => userStore.isUpgraded)
-const upgradeMessage = computed(() => 'to create and manage Groups')
+const upgradeMessage = computed(() => t('group.upgradeRequired'))
 
 // group
 
@@ -104,7 +107,7 @@ const createGroup = async () => {
 <template lang="pug">
 dialog.narrow.add-group(v-if="visible" :open="visible" @click.left.stop="closeDialogs" ref="dialogElement" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
-    p New Group
+    p {{ t('group.newGroup') }}
   UpgradedUserRequired(:message="upgradeMessage")
   section(v-if="currentUserIsUpgraded")
     GroupDetailsInfo(:group="state.group" @updateGroup="updateGroup")
@@ -112,13 +115,13 @@ dialog.narrow.add-group(v-if="visible" :open="visible" @click.left.stop="closeDi
       button(:class="{ active: state.loading.createGroup }" @click.stop="createGroup")
         img.icon.add(src="@/assets/add.svg")
         GroupLabel(:group="state.group")
-        span Create Group
+        span {{ t('group.createGroup') }}
         Loader(:visible="state.loading.createGroup")
     //- errors
     .row(v-if="state.error.missingName")
-      .badge.danger Group name missing
+      .badge.danger {{ t('group.nameMissing') }}
     .row(v-if="state.unknownServerError")
-      .badge.danger (シ_ _)シ Something went wrong, Please try again or contact support
+      .badge.danger {{ t('errors.tryAgainOrSupport') }}
 
 </template>
 

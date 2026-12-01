@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -10,6 +11,8 @@ import Loader from '@/components/Loader.vue'
 import utils from '@/utils.js'
 
 import { nanoid } from 'nanoid'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -158,7 +161,7 @@ const showNone = async () => {
           .button-wrap(v-if="state.moreOptionsIsVisible")
             button.small-button(@click="toggleUrlIsVisible" :class="{active: props.card.urlIsVisible}")
               img.icon(src="@/assets/view.svg")
-              span Show URL
+              span {{ t('urlPreview.showUrl') }}
           .button-wrap
             button.small-button(@click.stop="toggleMoreOptionsIsVisible" :class="{active: state.moreOptionsIsVisible}")
               img.icon.down-arrow(src="@/assets/down-arrow.svg")
@@ -166,19 +169,19 @@ const showNone = async () => {
         .row(v-if="previewHasInfo && state.moreOptionsIsVisible")
           .segmented-buttons
             button(v-if="previewHasImage && previewHasInfo" @click="showAll" :class="{active : isShowAll}")
-              span All
+              span {{ t('urlPreview.all') }}
             button(v-if="previewHasImage" @click="showImage" :class="{active : isShowImage}")
-              span Image
+              span {{ t('urlPreview.image') }}
             button(v-if="previewHasInfo" @click="showInfo" :class="{active : isShowInfo}")
-              span Text
+              span {{ t('urlPreview.text') }}
             button(@click="showNone" :class="{active : isShowNone}")
-              span None
+              span {{ t('urlPreview.none') }}
         .row(v-else-if="!previewHasInfo && state.moreOptionsIsVisible")
           .segmented-buttons
             button(@click="showAll" :class="{active : isShowAll}")
-              span All
+              span {{ t('urlPreview.all') }}
             button(@click="showNone" :class="{active : isShowNone}")
-              span None
+              span {{ t('urlPreview.none') }}
 
       //- image
       img.hidden(v-if="card.urlPreviewImage" :src="card.urlPreviewImage" @load="updateImageCanLoad")

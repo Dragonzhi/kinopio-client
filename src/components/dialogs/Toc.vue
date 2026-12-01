@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useBoxStore } from '@/stores/useBoxStore'
@@ -10,6 +11,8 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import ItemList from '@/components/ItemList.vue'
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const boxStore = useBoxStore()
@@ -101,8 +104,8 @@ dialog.narrow.toc.is-pinnable#toc(
 )
   section.toc-section.title-section
     .row.title-row(ref="rowElement")
-      span TOC
-      .button-wrap(@click.left.stop="toggleDialogIsPinned" title="Pin dialog")
+      span {{ t('toc.title') }}
+      .button-wrap(@click.left.stop="toggleDialogIsPinned" :title="t('settings.pinDialog')")
         button.small-button(:class="{active: dialogIsPinned}")
           img.icon.pin.right-pin(src="@/assets/pin.svg")
   section.results-section.results-section-border-top

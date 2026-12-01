@@ -14,11 +14,13 @@ import consts from '@/consts.js'
 import Loader from '@/components/Loader.vue'
 import OfflineBadge from '@/components/OfflineBadge.vue'
 import ResultsFilter from '@/components/ResultsFilter.vue'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
 const themeStore = useThemeStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 const resultsSectionsElement = ref(null)
@@ -189,10 +191,10 @@ dialog.templates.wide(
   section.title-section
     .row.title-row
       span
-        span Templates
+        span {{ t('space.templates') }}
         Loader(:visible="isLoading" :isSmall="true")
       button.small-button(v-if="!props.hideMySpacesButton" @click="showSpaceDetailsDialog")
-        span My Spaces
+        span {{ t('userActions.myGroups') }}
     //- categories
     .categories
       template(v-for="category in categories" :key="category.id")
@@ -201,7 +203,7 @@ dialog.templates.wide(
     //- errors
     OfflineBadge(:isDanger="true" :isInline="true")
     p.badge.error-badge.danger(v-if="state.error.unknownServerError")
-      span (シ_ _)シ Something went wrong, Please try again or contact support
+      span {{ t('errors.somethingWentWrong') }}
     //- search filter
     ResultsFilter(:items="allTemplates" @updateFilter="updateFilter" @updateFilteredItems="updateFilteredItems")
   .results-sections(ref="resultsSectionsElement" :style="{'max-height': state.resultsSectionsHeight + 'px'}")

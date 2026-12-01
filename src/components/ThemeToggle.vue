@@ -4,10 +4,12 @@ import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } 
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
 import { useThemeStore } from '@/stores/useThemeStore'
+import { useI18n } from 'vue-i18n'
 
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const themeStore = useThemeStore()
+const { t } = useI18n()
 
 const props = defineProps({
   isSmall: Boolean
@@ -22,9 +24,9 @@ const updateTheme = (themeName) => {
 </script>
 
 <template lang="pug">
-button(:class="{active: themeName === 'light', 'small-button': props.isSmall}" @click="updateTheme('light')" title="Light Mode (T)")
+button(:class="{active: themeName === 'light', 'small-button': props.isSmall}" @click="updateTheme('light')" :title="t('theme.lightModeShortcut')")
   img.icon.light(src="@/assets/light.svg")
-button(:class="{active: themeName === 'dark', 'small-button': props.isSmall}" @click="updateTheme('dark')" title="Dark Mode (T)")
+button(:class="{active: themeName === 'dark', 'small-button': props.isSmall}" @click="updateTheme('dark')" :title="t('theme.darkModeShortcut')")
   img.icon.dark(src="@/assets/dark.svg")
 </template>
 

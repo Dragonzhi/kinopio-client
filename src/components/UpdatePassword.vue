@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -7,6 +8,8 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 import { useApiStore } from '@/stores/useApiStore'
 
 import Loader from '@/components/Loader.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -110,23 +113,23 @@ const updatePassword = async (event) => {
 <template lang="pug">
 section
   form(@submit.prevent="updatePassword")
-    input(name="password" type="password" placeholder="New Password" required @input="clearErrors" v-model="state.password")
-    input(name="confirm password" type="password" placeholder="Confirm New Password" required @input="clearErrors")
+    input(name="password" type="password" :placeholder="t('updatePassword.newPassword')" required @input="clearErrors" v-model="state.password")
+    input(name="confirm password" type="password" :placeholder="t('updatePassword.confirmNewPassword')" required @input="clearErrors")
     .row(v-if="state.error.passwordMatch")
-      .badge.danger Passwords can't match
+      .badge.danger {{ t('errors.passwordMatch') }}
     .row(v-if="state.error.passwordTooShort")
-      .badge.danger Password must be longer than 4 characters
+      .badge.danger {{ t('errors.passwordTooShort') }}
     .row(v-if="state.error.tooManyAttempts")
-      .badge.danger Too many attempts, try again in 10 minutes
+      .badge.danger {{ t('errors.tooManyAttempts') }}
     .row(v-if="state.error.unknownServerError")
-      .badge.danger (シ_ _)シ Something went wrong, Please try again or contact support
+      .badge.danger {{ t('errors.somethingWentWrong') }}
     .row(v-if="state.error.passwordIsExposed")
-      .badge.danger Password has been exposed in another company's data breach, try a different password
+      .badge.danger {{ t('errors.passwordExposed') }}
     .row
       button(type="submit" :class="{active : state.loading}")
-        span Update Password
+        span {{ t('updatePassword.submit') }}
         Loader(:visible="state.loading")
-    p Changing your password will sign you out on all devices.
+    p {{ t('updatePassword.signOutNotice') }}
 </template>
 
 <style lang="stylus">

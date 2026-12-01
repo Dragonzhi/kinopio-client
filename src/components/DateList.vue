@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 
@@ -7,6 +8,8 @@ import DatePicker from '@/components/dialogs/DatePicker.vue'
 import utils from '@/utils.js'
 
 import dayjs from 'dayjs'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 
@@ -144,17 +147,17 @@ const toggleDatePicker = () => {
     li.date-list-item(@click.left="selectDaysFromToday(0)" :class="{ hover: itemIsFocused('today') }")
       .badge.info
         img.icon.cal(src="@/assets/cal.svg")
-        span 0d
-      span Today
+        span {{ t('date.days', { count: 0 }) }}
+      span {{ t('date.today') }}
     li.date-list-item(@click.left="selectDaysFromToday(1)" :class="{ hover: itemIsFocused('tomorrow') }")
       .badge.secondary
         img.icon.cal(src="@/assets/cal.svg")
-        span 1d
-      span Tomorrow
+        span {{ t('date.days', { count: 1 }) }}
+      span {{ t('date.tomorrow') }}
     li.date-list-item(@click.stop="toggleDatePicker" :class="{ active: props.datePickerIsVisible, hover: itemIsFocused('custom') }")
       .badge.secondary
         img.icon.cal(src="@/assets/cal.svg")
-        span Custom Date
+        span {{ t('date.customDate') }}
     DatePicker(:visible="props.datePickerIsVisible" @selectDate="selectDate")
 </template>
 

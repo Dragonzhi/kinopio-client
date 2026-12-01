@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGroupStore } from '@/stores/useGroupStore'
 import { useThemeStore } from '@/stores/useThemeStore'
@@ -9,6 +10,7 @@ import Loader from '@/components/Loader.vue'
 import GroupLabel from '@/components/GroupLabel.vue'
 import utils from '@/utils.js'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const groupStore = useGroupStore()
 const themeStore = useThemeStore()
@@ -139,7 +141,7 @@ const updateGroup = async () => {
   )
     .row
       .badge.info.inline-badge
-        span Group Invite
+        span {{ t('groupInvitePreview.label') }}
     .row
       Loader(:visible="state.isLoading" :isSmall="true" :isStatic="true")
       template(v-if="!state.isLoading")

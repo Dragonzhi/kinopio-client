@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useGroupStore } from '@/stores/useGroupStore'
@@ -8,6 +9,7 @@ import utils from '@/utils.js'
 import groupUserRoles from '@/data/groupUserRoles.js'
 import User from '@/components/User.vue'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const groupStore = useGroupStore()
 
@@ -88,14 +90,14 @@ dialog.narrow.group-user-role-picker(v-if="visible" :open="visible" @click.left.
       User(:user="props.user" :isClickable="false" :hideYouLabel="true" :isSmall="true" :shouldBounceIn="true")
       span {{ props.user.email }}
   section(v-if="state.error.isRemovingSoleAdmin")
-    .badge.danger Group must have at least one admin
+    .badge.danger {{ t('groupRoles.adminRequired') }}
   section.results-section.results-section-border-top
     ul.results-list
       template(v-for="(role in roles")
         li(:class="{ active: roleIsActive(role) }" @click.left="updateRole(role)")
           .badge.secondary
-            span {{roleName(role)}}
-          .description {{ role.description }}
+            span {{ t(`userList.roles.${role.name}`) }}
+          .description {{ t(`groupRoles.descriptions.${role.name}`) }}
 </template>
 
 <style lang="stylus">

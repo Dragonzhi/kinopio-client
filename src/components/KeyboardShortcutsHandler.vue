@@ -158,7 +158,7 @@ const handleShortcutsOnKeyUp = (event) => {
     if (globalStore.isAddPage) { return }
     if (isDisabledKeyboardShortcut('newSpace')) { return }
     spaceStore.createSpace()
-    globalStore.addNotification({ message: 'New space created (N)', icon: 'add', type: 'success' })
+    globalStore.addNotification({ message: 'notifications.newSpaceCreated', icon: 'add', type: 'success' })
     globalStore.triggerSpaceDetailsInfoIsVisible()
   // c
   } else if (keyC && (isSpaceScope || isTocDialogScope)) {
@@ -169,7 +169,7 @@ const handleShortcutsOnKeyUp = (event) => {
     userStore.updateUser({ shouldShowMinimap: value })
   // t
   } else if (keyT && isSpaceScope) {
-    globalStore.addNotification({ message: 'Theme toggled (T)', type: 'info' })
+    globalStore.addNotification({ message: 'notifications.themeToggled', type: 'info' })
     themeStore.toggleTheme()
     themeStore.updateThemeIsSystem(false)
   // Backspace, Clear, Delete
@@ -721,10 +721,11 @@ const handleCopyCutEvent = async (event) => {
   try {
     await writeSelectedToClipboard(position)
     if (event.type === 'cut') { remove() }
-    globalStore.addNotificationWithPosition({ message: utils.pastTense(event.type), position, type: 'success', layer: 'app', icon: 'cut' })
+    const message = event.type === 'cut' ? 'notifications.cut' : 'notifications.copied'
+    globalStore.addNotificationWithPosition({ message, position, type: 'success', layer: 'app', icon: 'cut' })
   } catch (error) {
     console.warn('🚑 handleCopyCutEvent', error)
-    const message = error.message || `Could not ${event.type}`
+    const message = error.message || (event.type === 'cut' ? 'notifications.couldNotCut' : 'notifications.couldNotCopy')
     globalStore.addNotificationWithPosition({ message, position, type: 'danger', layer: 'app', icon: 'cut' })
   }
 }
@@ -787,12 +788,12 @@ const getClipboardData = async () => {
     const data = await utils.dataFromClipboard()
     data.clipboardData = clipboardDataFromData(data, position)
     if (data.text || data.file || data.clipboardData) {
-      globalStore.addNotificationWithPosition({ message: 'Pasted', position, type: 'success', layer: 'app', icon: 'cut' })
+      globalStore.addNotificationWithPosition({ message: 'notifications.pasted', position, type: 'success', layer: 'app', icon: 'cut' })
       return data
     }
   } catch (error) {
     console.error('🚑 getClipboardData', error)
-    globalStore.addNotificationWithPosition({ message: 'Could not paste', position, type: 'danger', layer: 'app', icon: 'cut' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.couldNotPaste', position, type: 'danger', layer: 'app', icon: 'cut' })
   }
 }
 
@@ -806,7 +807,7 @@ const handlePasteEvent = async (event) => {
   // check card limits
   if (spaceStore.getShouldPreventAddFreeCard) {
     globalStore.updateNotifyCardsCreatedIsOverLimit(true)
-    globalStore.addNotificationWithPosition({ message: 'Upgrade to Add', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.upgradeToAdd', position, type: 'danger', layer: 'app', icon: 'cancel' })
     return
   }
   // check read only

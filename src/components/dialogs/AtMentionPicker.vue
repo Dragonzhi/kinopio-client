@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -14,6 +15,8 @@ import uniqBy from 'lodash-es/uniqBy'
 import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 dayjs.extend(customParseFormat)
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -307,18 +310,18 @@ dialog.narrow.at-picker(v-if="props.visible" :open="props.visible" @click.left.s
   template(v-if="!currentUserIsSignedIn")
     section
       p.badge.info
-        span Sign Up or In for @mentions and due dates
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+        span {{ t('common.signUpOrInForMentionsAndDueDates') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
 
   template(v-else)
     section.info-section(v-if="!props.search && !props.searchIsDisabled")
       .row.title-row
         div
           img.icon.search(src="@/assets/search.svg")
-          span Type users or date
+          span {{ t('common.typeUsersOrDate') }}
         div
           //- settings
-          button.small-button(@click.stop="triggerDateAndTimeSettingsIsVisible" title="Date and Time Settings")
+          button.small-button(@click.stop="triggerDateAndTimeSettingsIsVisible" :title="t('common.dateAndTimeSettings')")
             img.icon.settings(src="@/assets/settings.svg")
           //- tips
           button.small-button(@click.stop="toggleTipsIsVisible" :class="{ active: state.tipsIsVisible }")
@@ -326,8 +329,8 @@ dialog.narrow.at-picker(v-if="props.visible" :open="props.visible" @click.left.s
       //- tips
       .row(v-if="state.tipsIsVisible")
         span.badge.info.tips-badge
-          p To @mention other people, invite them to this space, or a group.
-          p Type dates with '5d', '3w', '2m', '1y', 'today', 'tomorrow', 'monday', or 'nov20' syntax.
+          p {{ t('common.mentionTip') }}
+          p {{ t('common.dateSyntaxTip') }}
     //- users
     UserList(
       :users="filteredUsers"
@@ -350,7 +353,7 @@ dialog.narrow.at-picker(v-if="props.visible" :open="props.visible" @click.left.s
       @focusPreviousList="focusUserList"
     )
     //- no matches
-    section(v-if="isNoResults") No matches found
+    section(v-if="isNoResults") {{ t('common.noMatchesFound') }}
 </template>
 
 <style lang="stylus">

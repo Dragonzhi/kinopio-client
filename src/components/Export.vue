@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useConnectionStore } from '@/stores/useConnectionStore'
@@ -9,6 +10,8 @@ import { useApiStore } from '@/stores/useApiStore'
 
 import Loader from '@/components/Loader.vue'
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -52,10 +55,10 @@ const copyText = async (event) => {
   const position = utils.cursorPositionInPage(event)
   try {
     await navigator.clipboard.writeText(text.value)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 const downloadLocalJson = () => {
@@ -200,17 +203,17 @@ template(v-if="visible")
     .row
       button(@click.left="duplicateSpace")
         img.icon.duplicate(src="@/assets/duplicate.svg")
-        span Duplicate this Space
+        span {{ t('export.duplicateThisSpace') }}
     .row
       button(@click.left="copyText")
         img.icon.copy(src="@/assets/copy.svg")
-        span Copy All Card Names
+        span {{ t('export.copyAllCardNames') }}
     .row(v-if="state.spaceIsDuplicated")
-      span.badge.success Space copied
+      span.badge.success {{ t('export.spaceCopied') }}
 
   section.export
     .row
-      p Download File
+      p {{ t('export.downloadFile') }}
     .row
       .button-wrap(v-if="currentUserIsSignedIn")
         button(@click.left.stop="togglePdfIsVisible" :class="{ active: state.pdfIsVisible }")
@@ -219,12 +222,12 @@ template(v-if="visible")
       .button-wrap
         button(@click.left="downloadLocalJson")
           img.icon.file(src="@/assets/file.svg")
-          span Space JSON
+          span {{ t('export.spaceJson') }}
     .row(v-if="state.pdfIsVisible")
-      span.badge.success PDF Sent to your Email
+      span.badge.success {{ t('export.pdfSent') }}
 
     details
-      summary Other Formats
+      summary {{ t('export.otherFormats') }}
       section.subsection
         .row
           .button-wrap
@@ -236,18 +239,18 @@ template(v-if="visible")
         // anon user
         template(v-if="!currentUserIsSignedIn")
           p
-            span Sign Up or In for more export options
-          button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+            span {{ t('export.signUpPrompt') }}
+          button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
         // signed in user
         template(v-if="currentUserIsSignedIn")
           button(@click.left="downloadAllSpacesRemote" :class="{ active: state.isLoadingAllSpaces }")
-            span Download All Spaces Backup (JSON and TXT)
+            span {{ t('export.downloadAllSpaces') }}
             Loader(:visible="state.isLoadingAllSpaces")
         a#export-downlaod-anchor.hidden
         .info-container(v-if="state.isLoadingAllSpaces")
-          .badge.info This will take a minute or so…
+          .badge.info {{ t('export.loadingInfo') }}
         .info-container(v-if="state.unknownServerError")
-          .badge.danger (シ_ _)シ Something went wrong, Please try again or contact support
+          .badge.danger {{ t('errors.tryAgainOrSupport') }}
 </template>
 
 <style lang="stylus">

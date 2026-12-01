@@ -3,8 +3,10 @@ import { reactive, computed, onMounted, onUnmounted, watch, ref, nextTick } from
 
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+import { useI18n } from 'vue-i18n'
 
 const textareaWrapElement = ref(null)
+const { t } = useI18n()
 
 onMounted(async () => {
   if (props.shouldAutoFocus) {
@@ -97,7 +99,7 @@ const focusName = () => {
   )
   span.badge.danger(v-if="isMaxLength")
     img.icon.cancel(src="@/assets/add.svg")
-    span Max Length
+    span {{ t('card.maxLength') }}
 </template>
 
 <style lang="stylus">

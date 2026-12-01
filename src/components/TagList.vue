@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useCardStore } from '@/stores/useCardStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -8,6 +9,8 @@ import { useGlobalStore } from '@/stores/useGlobalStore'
 
 import ResultsFilter from '@/components/ResultsFilter.vue'
 import Tag from '@/components/Tag.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -180,7 +183,7 @@ span.tag-list(@click.left="closeDialogs")
     .row(v-if="addTagIsVisible")
       button.small-button(tabindex="0" @click.stop="addTag" @touchend.stop="addTag" @keyup.enter="addTag")
         img.icon(src="@/assets/add.svg")
-        span New Tag
+        span {{ t('tag.new') }}
 
     ul.results-list
       template(v-for="tag in tagsFiltered" :key="tag.id")
@@ -194,10 +197,10 @@ span.tag-list(@click.left="closeDialogs")
         )
           Tag(:tag="tag")
   p.info(v-if="!tags")
-    span Type
+    span {{ t('tagList.type') }}
     span {{' '}}
     span.badge.secondary [[
-      span when editing a card to create tags
+      span {{ t('tagList.syntaxHint') }}
 </template>
 
 <style lang="stylus">

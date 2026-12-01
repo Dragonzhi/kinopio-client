@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -13,6 +14,8 @@ import GroupLabel from '@/components/GroupLabel.vue'
 import GroupDetails from '@/components/dialogs/GroupDetails.vue'
 
 import uniqBy from 'lodash-es/uniqBy'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -126,10 +129,10 @@ dialog.narrow.space-users(
   :style="{'max-height': state.dialogHeight + 'px'}"
 )
   section.title-section
-    p Space Users
+    p {{ t('spaceUsers.title') }}
     p.badge.success(v-if="spaceIsOpen")
       img.icon.open(src="@/assets/comment.svg")
-      span Space privacy is Open, so anyone can leave comments
+      span {{ t('spaceUsers.openPrivacyMessage') }}
   //- users
   section.results-section(v-if="users.length")
     UserList(
@@ -154,7 +157,7 @@ dialog.narrow.space-users(
   section.title-section(v-if="contributors.length")
     p
       img.icon.open(src="@/assets/open.svg")
-      span Outside contributors
+      span {{ t('spaceUsers.outsideContributors') }}
   section.results-section(v-if="contributors.length")
     UserList(
       :users="contributors"

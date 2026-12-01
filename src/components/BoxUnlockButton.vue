@@ -71,7 +71,7 @@ const unlockBox = (event) => {
   // notify read only if user cannot edit
   if (!canEditBox.value) {
     const position = utils.cursorPositionInPage(event)
-    globalStore.addNotificationWithPosition({ message: 'Box is Read Only', position, type: 'info', layer: 'space', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.boxReadOnly', position, type: 'info', layer: 'space', icon: 'cancel' })
     return
   }
   globalStore.currentUserIsDraggingBox = false

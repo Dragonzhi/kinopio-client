@@ -234,7 +234,7 @@ const addConnections = async (event) => {
   const shouldPreventCreate = utils.isPositionOutsideOfSpace(position)
   if (shouldPreventCreate) {
     position = utils.cursorPositionInPage(event)
-    globalStore.addNotificationWithPosition({ message: 'Outside Space', position, type: 'info', icon: 'cancel', layer: 'app' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.outsideSpace', position, type: 'info', icon: 'cancel', layer: 'app' })
     return
   }
   if (cursorIsOverStartItem(event)) { return }

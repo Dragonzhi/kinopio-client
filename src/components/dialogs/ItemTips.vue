@@ -8,10 +8,12 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 import UserSettingsCards from '@/components/dialogs/UserSettingsCards.vue'
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 
@@ -89,7 +91,7 @@ const lineBreakShortcut = computed(() => {
 dialog.item-tips.narrow(v-if="visible" @click.stop="closeDialogs" :open="visible" ref="dialogElement")
   section.title-section
     .row.title-row
-      span Tips
+      span {{ t('itemTips.title') }}
       .button-details(v-if="isCard")
         button.small-button(@click.stop="toggleCardSettingsIsVisible" :class="{ active: state.cardsSettingsIsVisible }")
           img.settings.icon(src="@/assets/settings.svg")
@@ -98,56 +100,56 @@ dialog.item-tips.narrow(v-if="visible" @click.stop="closeDialogs" :open="visible
     template(v-if="isCard")
       article
         div
-          .badge.info Character limit is {{maxCardCharacterLimit}}
+          .badge.info {{ t('itemTips.characterLimit', { count: maxCardCharacterLimit }) }}
       article
         .row
           p
             img.icon(src="@/assets/add.svg")
-            span Add Card
+            span {{ t('itemTips.addCard') }}
           span.badge.keyboard-shortcut Enter
       article
         .row
           p
             img.icon(src="@/assets/add.svg")
-            span Add Child Card
+            span {{ t('itemTips.addChildCard') }}
           span.badge.keyboard-shortcut {{childCardShortcut}}
       article
         .row
           p
             img.icon(src="@/assets/line-break.svg")
-            span Line Break
+            span {{ t('itemTips.lineBreak') }}
           span.badge.keyboard-shortcut {{ lineBreakShortcut }}
       template(v-if="!shouldHideAdvanced")
         article
           .row
             p
-              span Backlinked Tag
+              span {{ t('itemTips.backlinkedTag') }}
             span.badge.keyboard-shortcut [[
         article
           .row
             p
-              span Link to Other Spaces
+              span {{ t('itemTips.linkToOtherSpaces') }}
             span.badge.keyboard-shortcut /
         article
           .row
             p
-              span Assign User or Due Date
+              span {{ t('itemTips.assignUserOrDueDate') }}
             span.badge.keyboard-shortcut @
 
     article
       .row
         p
-          span Bold selected
+          span {{ t('itemTips.boldSelected') }}
         span.badge.keyboard-shortcut {{meta}}-B
     article
       .row
         p
-          span Italicize selected
+          span {{ t('itemTips.italicizeSelected') }}
         span.badge.keyboard-shortcut {{meta}}-I
     article
       .row
         p
-          span Link selected
+          span {{ t('itemTips.linkSelected') }}
         span.badge.keyboard-shortcut {{meta}}-K
 
       //- article

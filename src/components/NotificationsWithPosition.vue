@@ -8,7 +8,7 @@ import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const { t, te } = useI18n()
-const messageText = (message) => te(message) ? t(message) : message
+const messageText = (message, params) => te(message) ? t(message, params) : message
 
 const props = defineProps({
   layer: String // app, space
@@ -18,9 +18,9 @@ const items = computed(() => {
   let itemsInLayer = globalStore.notificationsWithPosition.filter(item => item.layer === props.layer)
   itemsInLayer = utils.clone(itemsInLayer)
   itemsInLayer = itemsInLayer.map(item => {
-    const isReadOnlyMessage = item.message === 'Space is Read Only'
+    const isReadOnlyMessage = item.message === 'notifications.spaceReadOnly'
     if (globalStore.currentSpaceIsUnavailableOffline && isReadOnlyMessage) {
-      item.message = 'Space is Unavailable Offline'
+      item.message = 'notifications.spaceUnavailableOffline'
       item.icon = 'offline'
     }
     return item
@@ -47,7 +47,7 @@ aside.notifications-with-position
     img.icon.checkmark(v-if="item.icon === 'checkmark'" src="@/assets/checkmark.svg")
     img.icon.cut(v-if="item.icon === 'cut'" src="@/assets/cut.svg")
     img.icon.offline(v-if="item.icon === 'offline'" src="@/assets/offline.svg")
-    span {{ messageText(item.message) }}
+    span {{ messageText(item.message, item.params) }}
 </template>
 
 <style lang="stylus">

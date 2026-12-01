@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -10,6 +11,8 @@ import templates from '@/data/templates.js'
 // import AskToAddToExplore from '@/components/AskToAddToExplore.vue'
 import AddToExplore from '@/components/AddToExplore.vue'
 import ImportExportButton from '@/components/ImportExportButton.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -92,9 +95,9 @@ section.subsection.space-options(v-if="props.visible")
     ImportExportButton(@closeDialogs="closeDialogsAndEmit")
     //- Duplicate
     .button-wrap
-      button(@click.left="duplicateSpace" title="Duplicate this Space")
+      button(@click.left="duplicateSpace" :title="t('spaceOptions.duplicateThisSpace')")
         img.icon.duplicate(src="@/assets/duplicate.svg")
-        span Duplicate
+        span {{ t('spaceOptions.duplicate') }}
   .row(v-if="props.isSpaceMember")
     .button-wrap
       .segmented-buttons
@@ -102,13 +105,13 @@ section.subsection.space-options(v-if="props.visible")
         button.danger(@click.left="removeCurrentSpace" :class="{ disabled: currentSpaceIsTemplate }")
           template(v-if="currentUserIsSpaceCollaborator")
             img.icon.cancel(src="@/assets/add.svg")
-            span Leave
+            span {{ t('space.leave') }}
           template(v-else)
             img.icon.remove(src="@/assets/remove.svg")
-            span Remove
+            span {{ t('space.remove') }}
         //- Hide
         button(@click.stop="toggleHideSpace" :class="{ active: props.currentSpaceIsHidden }")
-          span Hide
+          span {{ t('search.hide') }}
 </template>
 
 <style lang="stylus">

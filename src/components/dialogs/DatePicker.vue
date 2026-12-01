@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -11,6 +12,8 @@ import utils from '@/utils.js'
 import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 dayjs.extend(customParseFormat)
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -119,27 +122,27 @@ dialog.narrow.date-picker(v-if="props.visible" :open="props.visible" @click.left
   section.title-section
     .row.title-row
       p {{currentDayLabel}}{{' '}}
-        span.badge.danger.badge-in-button(v-if="isPast") Past
+        span.badge.danger.badge-in-button(v-if="isPast") {{ t('date.past') }}
       div
         .segmented-buttons
           //- prev
-          button.small-button(@click="toPrevMonth" title="Previous Month")
+          button.small-button(@click="toPrevMonth" :title="t('date.previousMonth')")
             img.icon.left-arrow(src="@/assets/down-arrow.svg")
           //- today
           button.small-button(@click="toToday")
             span.badge.info.badge-in-button.today-badge-icon
           //- next
-          button.small-button(@click="toNextMonth" title="Next Month")
+          button.small-button(@click="toNextMonth" :title="t('date.nextMonth')")
             img.icon.right-arrow(src="@/assets/down-arrow.svg")
 
   section.calendar-day-labels
-    .day.day-label Su
-    .day.day-label Mo
-    .day.day-label Tu
-    .day.day-label We
-    .day.day-label Th
-    .day.day-label Fr
-    .day.day-label Sa
+    .day.day-label {{ t('date.sundayShort') }}
+    .day.day-label {{ t('date.mondayShort') }}
+    .day.day-label {{ t('date.tuesdayShort') }}
+    .day.day-label {{ t('date.wednesdayShort') }}
+    .day.day-label {{ t('date.thursdayShort') }}
+    .day.day-label {{ t('date.fridayShort') }}
+    .day.day-label {{ t('date.saturdayShort') }}
 
   section.calendar
     button.day(

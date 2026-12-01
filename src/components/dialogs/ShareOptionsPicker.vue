@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useSpaceStore } from '@/stores/useSpaceStore'
 
@@ -7,6 +8,8 @@ import InviteLabel from '@/components/InviteLabel.vue'
 import GroupLabel from '@/components/GroupLabel.vue'
 import utils from '@/utils.js'
 import invite from '@/data/invite.js'
+
+const { t } = useI18n()
 
 const spaceStore = useSpaceStore()
 
@@ -72,6 +75,18 @@ const select = (inviteState) => {
   emit('select', { type: inviteState.type, groupId: inviteState.group?.id })
   emit('closeDialogs')
 }
+const inviteStateDescription = (inviteState) => {
+  if (inviteState.type === 'group') {
+    return t('shareOptions.groupDescription')
+  }
+  if (inviteState.type === 'edit') {
+    return t('shareOptions.editDescription')
+  }
+  if (spaceIsPublic.value) {
+    return t('shareOptions.publicReadDescription')
+  }
+  return t('shareOptions.privateReadDescription')
+}
 </script>
 
 <template lang="pug">
@@ -84,12 +99,12 @@ dialog.narrow.share-options-picker(v-if="props.visible" :open="props.visible" @c
           .row.description(v-if="inviteState.description")
             span(v-if="inviteState.type === 'group'")
               GroupLabel(:group="inviteState.group" :showName="true")
-              span {{ inviteState.description }}
-            span(v-else) {{ inviteState.description }}
+              span {{ inviteStateDescription(inviteState) }}
+            span(v-else) {{ inviteStateDescription(inviteState) }}
   //- tips
   section
     p
-      span.badge.info If your account is upgraded, collaborators can create cards in this space without increasing their free card count.
+      span.badge.info {{ t('shareOptions.upgradedCollaboratorsTip') }}
 </template>
 
 <style lang="stylus">

@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -9,6 +10,7 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 import UserSettingsCards from '@/components/subsections/UserSettingsCards.vue'
 import utils from '@/utils.js'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
@@ -27,11 +29,11 @@ const toggleUserSettings = () => {
 <template lang="pug">
 dialog.narrow.user-settings-cards-dialog(v-if="props.visible" :open="props.visible" @click.left.stop ref="dialogElement")
   section.title-section.title-row
-    span Card Settings
+    span {{ t('settings.cards') }}
     .button-wrap
       button.small-button(@click="toggleUserSettings")
         img.settings.icon(src="@/assets/settings.svg")
-        span All
+        span {{ t('common.all') }}
   UserSettingsCards(:visible="props.visible")
 </template>
 

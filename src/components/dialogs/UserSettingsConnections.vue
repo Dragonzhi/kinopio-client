@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -9,6 +10,7 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 import UserSettingsConnections from '@/components/subsections/UserSettingsConnections.vue'
 import utils from '@/utils.js'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
@@ -27,11 +29,11 @@ const toggleUserSettings = () => {
 <template lang="pug">
 dialog.narrow.user-settings-connections-dialog(v-if="props.visible" :open="props.visible" @click.left.stop ref="dialogElement")
   section.title-section.title-row
-    span Connection Settings
+    span {{ t('settings.connections') }}
     .button-wrap
       button.small-button(@click="toggleUserSettings")
         img.settings.icon(src="@/assets/settings.svg")
-        span All
+        span {{ t('common.all') }}
   UserSettingsConnections(:visible="props.visible")
 </template>
 

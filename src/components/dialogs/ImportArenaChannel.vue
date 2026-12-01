@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -14,6 +15,7 @@ import consts from '@/consts.js'
 
 import { nanoid } from 'nanoid'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
@@ -87,7 +89,7 @@ const authorizeUrl = computed(() => {
 
 const forgetArenaAccessToken = () => {
   userStore.updateUser({ arenaAccessToken: '' })
-  globalStore.addNotification({ message: 'Removed your Are.na access token from Kinopio', type: 'success' })
+  globalStore.addNotification({ message: 'notifications.removedArenaToken', type: 'success' })
 }
 const importChannel = async () => {
   if (state.loading) { return }
@@ -176,7 +178,7 @@ const importSpace = async (space) => {
     cache.saveSpace(space)
     await apiStore.createSpace(space)
     spaceStore.changeSpace(space)
-    globalStore.addNotification({ message: 'Are.na channel imported', type: 'success' })
+    globalStore.addNotification({ message: 'notifications.arenaChannelImported', type: 'success' })
     globalStore.closeAllDialogs()
   } catch (error) {
     console.error('🚒 importSpace', error)
@@ -240,41 +242,41 @@ const cardPositions = ({ currentIndex, lastCard }) => {
 <template lang="pug">
 dialog.import-arena-channel.narrow(v-if="visible" :open="visible" @click.left.stop ref="dialogElement")
   section.title-section
-    p Import Are.na Channel
+    p {{ t('importArena.title') }}
 
   template(v-if="!arenaAccessToken")
     section
-      p To import channels you need to connect your Are.na account to Kinopio
+      p {{ t('importArena.connectDescription') }}
       .button-wrap
         a(:href="authorizeUrl")
           button(:class="{active: isAuthenticatingWithArena}")
             img.icon.arena(src="@/assets/arena.svg")
-            span Authorize Kinopio
+            span {{ t('importArena.authorize') }}
             Loader(:visible="isAuthenticatingWithArena")
-      .badge.danger(v-if="state.error.unknownServerError") (シ_ _)シ Something went wrong, Please try again or contact support
+      .badge.danger(v-if="state.error.unknownServerError") {{ t('errors.somethingWentWrong') }}
 
   template(v-if="arenaAccessToken")
     section
-      p Make a moodboard from the newest 100 blocks in a channel
+      p {{ t('importArena.description') }}
       form(@submit.prevent="importChannel")
         .input-wrap
-          input(type="url" placeholder="Are.na channel url" required @input="clearErrors" v-model="state.channelUrl")
+          input(type="url" :placeholder="t('importArena.urlPlaceholder')" required @input="clearErrors" v-model="state.channelUrl")
           button.borderless.clear-input-wrap(@mouseup.left="clearForm" @touchend="clearForm")
             img.cancel.icon(src="@/assets/add.svg")
 
-        .badge.danger.badge-with-url(v-if="state.error.invalidUrl") Url should look like
+        .badge.danger.badge-with-url(v-if="state.error.invalidUrl") {{ t('importArena.invalidUrl') }}
           br
           span https://www.are.na/user/channel-name
-        .badge.danger(v-if="state.error.channelNotFound") Could not find {{state.error.channelNotFoundName}} on Are.na
-        .badge.danger(v-if="state.error.unknownServerError") Are.na authentication failed, Please try again or contact support
+        .badge.danger(v-if="state.error.channelNotFound") {{ t('importArena.channelNotFound', { name: state.error.channelNotFoundName }) }}
+        .badge.danger(v-if="state.error.unknownServerError") {{ t('importArena.authenticationError') }}
 
         button(:class="{active: state.loading}" type="submit")
           img.icon.arena(src="@/assets/arena.svg")
-          span Import
+          span {{ t('importArena.import') }}
           Loader(:visible="state.loading")
 
     section
-      button(@click.left="forgetArenaAccessToken") Forget Me
+      button(@click.left="forgetArenaAccessToken") {{ t('importArena.forgetMe') }}
 </template>
 
 <style lang="stylus">

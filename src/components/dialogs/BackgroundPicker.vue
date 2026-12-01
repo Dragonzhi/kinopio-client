@@ -23,6 +23,7 @@ import uniq from 'lodash-es/uniq'
 import debounce from 'lodash-es/debounce'
 import times from 'lodash-es/times'
 import { nanoid } from 'nanoid'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const boxStore = useBoxStore()
@@ -30,6 +31,7 @@ const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
 const uploadStore = useUploadStore()
+const { t } = useI18n()
 
 const searchInputElement = ref(null)
 const inputElement = ref(null)
@@ -127,9 +129,9 @@ const currentUser = computed(() => userStore.getUserAllState)
 const currentUserIsMember = computed(() => userStore.getUserIsSpaceMember)
 const itemTypeString = computed(() => {
   if (props.space) {
-    return 'Space'
+    return t('common.space')
   } else {
-    return 'Box'
+    return t('common.box')
   }
 })
 const imageListIsSmall = computed(() => Boolean(props.box))
@@ -489,7 +491,7 @@ dialog.background-picker.wide(v-if="visible" :open="visible" @click.left.stop="c
     .row.title-row
       div
         BackgroundPreview(:space="props.space" :box="props.box")
-        span.title Background
+        span.title {{ t('background.title') }}
       .row
         .button-wrap
           button.small-button(:class="{active: state.urlInputIsVisible}" @click="toggleUrlInputIsVisible")
@@ -497,14 +499,14 @@ dialog.background-picker.wide(v-if="visible" :open="visible" @click.left.stop="c
         .button-wrap(v-if="currentUserIsMember")
           button.small-button(@click.left="removeBackgroundAll")
             img.icon.cancel(src="@/assets/add.svg")
-            span Clear
+            span {{ t('common.clear') }}
 
   //- url input
   section(@mouseup.stop @touchend.stop)
     .row(v-if="state.urlInputIsVisible")
       input(
         rows="1"
-        placeholder="Paste an image URL or upload"
+        :placeholder="t('background.urlPlaceholder')"
         v-model="background"
         data-type="name"
         maxlength="400"
@@ -514,7 +516,7 @@ dialog.background-picker.wide(v-if="visible" :open="visible" @click.left.stop="c
       .row
         span.badge.info
           img.icon.cancel(src="@/assets/add.svg")
-          span {{itemTypeString}} is Read Only
+          span {{ t('background.readOnly', { type: itemTypeString }) }}
 
     //- upload progress
     .uploading-container(v-if="pendingUpload")
@@ -533,21 +535,21 @@ dialog.background-picker.wide(v-if="visible" :open="visible" @click.left.stop="c
       p
         span.badge.danger
           img.icon.cancel(src="@/assets/add.svg")
-          span Is not an image URL
+          span {{ t('background.notImageUrl') }}
     .error-container(v-if="state.error.signUpToUpload")
       p
-        span To upload files,
-        span.badge.info you need to Sign Up or In
-      button(@click.left.stop="triggerSignUpOrInIsVisible") Sign Up or In
+        span {{ t('card.uploadSignInPrefix') }}
+        span.badge.info {{ t('card.uploadSignInRequired') }}
+      button(@click.left.stop="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
     .error-container(v-if="state.error.sizeLimit")
       p
         span.badge.danger
           img.icon.cancel(src="@/assets/add.svg")
-          span Too Big
+          span {{ t('notifications.tooBig') }}
       p
-        span Background images should be smaller than 1mb
+        span {{ t('background.maxSize') }}
     .error-container(v-if="state.error.unknownUploadError")
-      .badge.danger (シ_ _)シ Something went wrong, Please try again or contact support
+      .badge.danger {{ t('errors.somethingWentWrong') }}
 
     //- buttons
     template(v-if="currentUserIsMember")
@@ -556,7 +558,7 @@ dialog.background-picker.wide(v-if="visible" :open="visible" @click.left.stop="c
         .button-wrap(v-if="!props.box")
           button.change-color(@click.left.stop="toggleColorPicker" :class="{active: state.colorPickerIsVisible}")
             span.current-color(:style="{ background: backgroundTintBadgeColor }")
-            span Tint
+            span {{ t('background.tint') }}
           ColorPicker(:currentColor="state.backgroundTint || '#fff'" :visible="state.colorPickerIsVisible" @selectedColor="updateBackgroundTint" :removeIsVisible="true" @removeColor="removeBackgroundTint" :shouldLightenColors="true" :luminosityIsLight="true")
         //- Type
         .segmented-buttons
@@ -569,13 +571,13 @@ dialog.background-picker.wide(v-if="visible" :open="visible" @click.left.stop="c
         //- Upload
         .button-wrap
           button(@click.left.stop="selectFile")
-            span Upload
+            span {{ t('background.upload') }}
           input.hidden(type="file" ref="inputElement" @change="uploadFile" accept="image/*,.avif,image/avif")
         //- Stretch
         .button-wrap(v-if="stretchIsVisible")
-          label.show-users(title="Stretch Background" :class="{active: backgroundIsStretch}" @click.left.prevent.stop="toggleBackgroundIsStretch" @keydown.stop.enter="toggleBackgroundIsStretch")
+          label.show-users(:title="t('background.stretchBackground')" :class="{active: backgroundIsStretch}" @click.left.prevent.stop="toggleBackgroundIsStretch" @keydown.stop.enter="toggleBackgroundIsStretch")
             input(type="checkbox" v-model="backgroundIsStretch")
-            span Stretch
+            span {{ t('background.stretch') }}
 
   //- results
   template(v-if="currentUserIsMember")
@@ -595,7 +597,7 @@ dialog.background-picker.wide(v-if="visible" :open="visible" @click.left.stop="c
       //- community backgrounds
       section.results-section.community-backgrounds-section
         .row.title-row
-          p.row-title Community Backgrounds
+          p.row-title {{ t('background.communityBackgrounds') }}
           a.right-side-button-wrap(target="_blank" href="https://www.are.na/kinopio/community-backgrounds")
             button.small-button
               img.icon.arena(src="@/assets/arena.svg")
@@ -627,9 +629,9 @@ dialog.background-picker.wide(v-if="visible" :open="visible" @click.left.stop="c
           button.borderless.clear-input-wrap(@click.left="clearSearch")
             img.icon.cancel(src="@/assets/add.svg")
         .error-container(v-if="state.error.isNoSearchResults")
-          .badge.danger Nothing found on Pexels for {{state.search}}
+          .badge.danger {{ t('background.noPexelsResults', { search: state.search }) }}
         .error-container(v-if="state.error.unknownServerError")
-          .badge.danger (シ_ _)シ Something went wrong, Please try again or contact support
+          .badge.danger {{ t('errors.somethingWentWrong') }}
         ul.results-list.image-list
           template(v-for="image in state.images" :key="image.id")
             li(@click.left="updateBackground(image.url)" tabindex="0" v-on:keydown.enter="updateBackground(image.url)" :class="{ active: isCurrentBackground(image)}")

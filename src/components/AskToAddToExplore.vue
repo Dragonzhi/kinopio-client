@@ -5,11 +5,13 @@ import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
 import { useUserNotificationStore } from '@/stores/useUserNotificationStore'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const userNotificationStore = useUserNotificationStore()
+const { t } = useI18n()
 
 const emit = defineEmits(['updateDialogHeight'])
 
@@ -66,15 +68,15 @@ const triggerSignUpOrInIsVisible = () => {
   template(v-if="!state.isAsked")
     button(@click.left.prevent="askToAddToExplore" @keydown.stop.enter="askToAddToExplore")
       img.icon.sunglasses(src="@/assets/sunglasses.svg")
-      span Ask to Add to Explore
+      span {{ t('askToAddToExplore.action') }}
     template(v-if="state.error.userNeedsToSignUpOrIn")
       p
-        span.badge.info Sign Up or In
-        span to propose spaces to be added to explore
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+        span.badge.info {{ t('auth.signUpOrIn') }}
+        span {{ t('askToAddToExplore.prompt') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
 
   template(v-else)
-    .badge.success Space Creator Notified – Thank you for sharing the love
+    .badge.success {{ t('askToAddToExplore.success') }}
 </template>
 
 <style lang="stylus">

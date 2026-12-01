@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useSpaceStore } from '@/stores/useSpaceStore'
 import { useThemeStore } from '@/stores/useThemeStore'
@@ -12,6 +13,7 @@ import Loader from '@/components/Loader.vue'
 import UserLabelInline from '@/components/UserLabelInline.vue'
 import utils from '@/utils.js'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const spaceStore = useSpaceStore()
@@ -167,7 +169,7 @@ const openUrl = async (event) => {
   )
     //- badges
     .badge.info.inline-badge(v-if="isInvite")
-      span Invite
+      span {{ t('otherSpacePreview.invite') }}
     .badge.danger.inline-badge(v-if="isRemoved")
       img.icon(src="@/assets/remove.svg")
     //- space info
@@ -179,7 +181,7 @@ const openUrl = async (event) => {
       img.icon.private(v-if="otherSpaceIsPrivate" src="@/assets/lock.svg")
     template(v-else)
       Loader(:visible="true" :isSmall="true" :isStatic="!isLoadingOtherItems")
-      span Space
+      span {{ t('common.space') }}
 </template>
 
 <style lang="stylus">

@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -11,6 +12,7 @@ import postMessage from '@/postMessage.js'
 import consts from '@/consts.js'
 import utils from '@/utils.js'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
@@ -82,7 +84,7 @@ const handleSubscriptionSuccess = (event) => {
   globalStore.updateNotifyCardsCreatedIsOverLimit(false)
   if (!utils.dialogIsVisible()) {
     globalStore.addNotification({
-      message: 'Your account has been upgraded. Thank you for supporting independent, ad-free, sustainable software',
+      message: 'notifications.accountUpgradedThanks',
       type: 'success',
       isPersistentItem: true
     })
@@ -96,14 +98,14 @@ const handleSubscriptionSuccess = (event) => {
   .row(v-if='!isUpgraded')
     button(@click.left="subscribe" :class="{active : state.loading.subscriptionIsBeingCreated}")
       User(:user="user" :isClickable="false" :hideYouLabel="true" :key="user.id" :isSmall="true")
-      span Upgrade for ${{price.amount}}/{{price.period}}
+      span {{ t('upgradeUserApple.upgradeFor', { amount: price.amount, period: price.period }) }}
       Loader(:visible="state.loading.subscriptionIsBeingCreated")
   .badge.danger(v-if="state.error.unknownServerError")
-    span (シ_ _)シ Something went wrong, Please try again or contact support. Your transaction was not processed.
+    span {{ t('upgradeUserApple.transactionError') }}
   .badge.danger(v-if='state.error.subscriptionError')
-    span (シ_ _)シ Your subscription was not processed, Please try again or contact support.
+    span {{ t('upgradeUserApple.subscriptionError') }}
   .badge.success(v-if="isUpgraded")
-    span Your account has been upgraded. Thank you for supporting independent, ad-free, sustainable software
+    span {{ t('notifications.accountUpgradedThanks') }}
 
 </template>
 

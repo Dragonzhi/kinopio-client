@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
@@ -7,6 +8,8 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 import Loader from '@/components/Loader.vue'
 import cache from '@/cache.js'
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const spaceStore = useSpaceStore()
@@ -47,10 +50,6 @@ const isConnectingToBroadcast = computed(() => globalStore.isConnectingToBroadca
 
 const sendingQueue = computed(() => globalStore.sendingQueue)
 const isSavingOperations = computed(() => Boolean(sendingQueue.value.length))
-const pluralChanges = computed(() => {
-  const condition = sendingQueue.value.length !== 1
-  return utils.pluralize('change', condition)
-})
 
 // connected
 
@@ -65,32 +64,32 @@ dialog.space-status(v-if="visible" :open="visible" ref="dialog")
   section
     .row.title-row
       div(v-if="isConnected")
-        .badge.success Connected
+        .badge.success {{ t('spaceStatus.connected') }}
       div(v-else)
         Loader(:visible="true")
-        span(v-if="isLoadingSpace || isLoadingOtherItems") Downloading
-        span(v-else-if="isJoiningSpace || isConnectingToBroadcast") Connecting to Broadcast
-        span(v-else-if="isSavingOperations") Syncing
+        span(v-if="isLoadingSpace || isLoadingOtherItems") {{ t('spaceStatus.downloading') }}
+        span(v-else-if="isJoiningSpace || isConnectingToBroadcast") {{ t('spaceStatus.connectingToBroadcast') }}
+        span(v-else-if="isSavingOperations") {{ t('spaceStatus.syncing') }}
       .button-wrap
-        button.small-button(@click.left="refreshBrowser" title="Refresh browser")
+        button.small-button(@click.left="refreshBrowser" :title="t('spaceStatus.refreshBrowser')")
           img.icon(src="@/assets/refresh.svg")
 
   section(v-if="isConnected")
-    p Updates synced
+    p {{ t('spaceStatus.updatesSynced') }}
   section(v-else)
     div(v-if="(isLoadingSpace || isLoadingOtherItems) && state.spaceIsCached")
-      span.badge.info You can edit right now
-      span and your changes will sync once connected
+      span.badge.info {{ t('spaceStatus.canEditNow') }}
+      span {{ t('spaceStatus.changesSyncWhenConnected') }}
     div(v-else-if="isJoiningSpace || isConnectingToBroadcast")
-      span.badge.info You can edit right now
+      span.badge.info {{ t('spaceStatus.canEditNow') }}
       span {{' '}}
-      span but cannot collaborate yet, your changes will sync once connected
+      span {{ t('spaceStatus.cannotCollaborateYet') }}
     div(v-else-if="isSavingOperations")
-      span Your changes are saving to the server
+      span {{ t('spaceStatus.savingChanges') }}
       section.subsection.operations-list
         span.badge.info
           Loader(:visible="true" :isSmall="true" :isStatic="true")
-          span {{sendingQueue.length}} {{pluralChanges}} to sync
+          span {{ t('spaceStatus.changesToSync', sendingQueue.length) }}
 </template>
 
 <style lang="stylus">

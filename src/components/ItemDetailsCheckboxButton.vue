@@ -1,11 +1,14 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useCardStore } from '@/stores/useCardStore'
 import { useConnectionStore } from '@/stores/useConnectionStore'
 import { useBoxStore } from '@/stores/useBoxStore'
 
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const cardStore = useCardStore()
 const connectionStore = useConnectionStore()
@@ -127,10 +130,10 @@ const updateDimensionsAndPaths = async () => {
 </script>
 
 <template lang="pug">
-.button-wrap.items-checkboxes.item-details-checkbox-button(:class="{ disabled: isDisabled }" title="Toggle Checkboxes")
+.button-wrap.items-checkboxes.item-details-checkbox-button(:class="{ disabled: isDisabled }" :title="t('checkbox.toggle')")
   label.fixed-height(v-if="state.itemsHaveCheckboxes" :class="{active: state.itemsCheckboxIsChecked}" tabindex="0")
     input(type="checkbox" v-model="itemCheckboxes" tabindex="-1")
-  label.fixed-height(v-if="!state.itemsHaveCheckboxes" @click.left.prevent="addCheckboxToItems" @keydown.stop.enter="addCheckboxToItems" tabindex="0" title="Add Checkboxes")
+  label.fixed-height(v-if="!state.itemsHaveCheckboxes" @click.left.prevent="addCheckboxToItems" @keydown.stop.enter="addCheckboxToItems" tabindex="0" :title="t('checkbox.add')")
     input.add(type="checkbox" tabindex="-1")
 </template>
 

@@ -226,7 +226,7 @@ const addSpaceToGroup = async (group) => {
     await groupStore.addSpaceToGroup(group)
   } else {
     globalStore.addNotification({
-      message: t('space.onlyCreatorCanAssignToGroup'),
+      message: 'space.onlyCreatorCanAssignToGroup',
       type: 'danger'
     })
   }
@@ -238,7 +238,7 @@ const removeSpaceGroup = async (group) => {
     await groupStore.removeSpaceFromGroup(group)
   } else {
     globalStore.addNotification({
-      message: t('space.onlyCreatorOrAdminCanRemoveFromGroup'),
+      message: 'space.onlyCreatorOrAdminCanRemoveFromGroup',
       type: 'danger'
     })
   }

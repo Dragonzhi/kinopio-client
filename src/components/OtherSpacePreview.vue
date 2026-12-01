@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -10,6 +11,7 @@ import Loader from '@/components/Loader.vue'
 import UserLabelInline from '@/components/UserLabelInline.vue'
 import utils from '@/utils.js'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
@@ -99,9 +101,9 @@ const previewImageHover = (value) => {
       .row(v-if="state.moreOptionsIsVisible")
         .segmented-buttons
           button(@click="togglePreviewImageIsVisible(true)" :class="{active : previewImageIsVisible}")
-            span All
+            span {{ t('common.all') }}
           button(@click="togglePreviewImageIsVisible(false)" :class="{active : !previewImageIsVisible}")
-            span Text
+            span {{ t('urlPreview.text') }}
     a.preview-image-wrap.side-image(v-if="previewImageIsVisible" :href="url" @click.stop.prevent="changeSpace" @mouseover="previewImageHover(true)" @mouseleave="previewImageHover(false)")
       img.preview-image.clickable-item(:src="previewImage")
     div
@@ -109,7 +111,7 @@ const previewImageHover = (value) => {
         a(:href="url" :class="{ hover: state.previewImageIsHover }")
           //- badges
           .badge.info.inline-badge(v-if="isInvite")
-            span Invite
+            span {{ t('otherSpacePreview.invite') }}
           .badge.danger.inline-badge(v-if="isRemoved")
             img.icon(src="@/assets/remove.svg")
           //- space info
@@ -119,7 +121,7 @@ const previewImageHover = (value) => {
             img.icon.private(v-if="otherSpaceIsPrivate" src="@/assets/lock.svg")
       template(v-else)
         Loader(:visible="true" :isSmall="true" :isStatic="!isLoadingOtherItems")
-        span Space
+        span {{ t('common.space') }}
 </template>
 
 <style lang="stylus">

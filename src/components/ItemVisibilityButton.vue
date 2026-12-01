@@ -1,5 +1,8 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const emit = defineEmits(['toggleIsVisible'])
 
@@ -16,7 +19,7 @@ const toggleIsVisible = () => {
 button.small-button.item-visibility-button(
   :class="{active: !props.isVisible}"
   @click.left.stop="toggleIsVisible"
-  title="Toggle Visibility"
+  :title="t('visibility.toggle')"
 )
   img.icon.view(v-if="props.isVisible" src="@/assets/view.svg")
   img.icon.view-hidden(v-else src="@/assets/view-hidden.svg")

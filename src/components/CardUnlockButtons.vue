@@ -90,7 +90,7 @@ const unlockCard = (event) => {
   event.stopPropagation()
   if (!canEditCard.value || !canEditSpace.value) {
     const position = utils.cursorPositionInPage(event)
-    globalStore.addNotificationWithPosition({ message: 'Card is Read Only', position, type: 'info', layer: 'space', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.cardReadOnly', position, type: 'info', layer: 'space', icon: 'cancel' })
     return
   }
   globalStore.currentUserIsDraggingCard = false

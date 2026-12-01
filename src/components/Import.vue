@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
@@ -13,6 +14,8 @@ import consts from '@/consts.js'
 import { nanoid } from 'nanoid'
 import randomColor from 'randomcolor'
 import dayjs from 'dayjs'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -115,7 +118,7 @@ const validateSchema = (space, schema) => {
   keys.forEach(key => {
     const isValidType = utils.typeCheck({ value: space[key], type: schema[key], origin: 'isValidJson' })
     if (!isValidType) {
-      const error = `Missing '${key}' field`
+      const error = t('import.missingField', { field: key })
       state.errors.push(error)
     }
   })
@@ -156,15 +159,15 @@ template(v-if="visible")
   section.import
     //- iOS does not support '.canvas' in input accept
     input.hidden(type="file" ref="inputElement" accept="" @change="readFile")
-    .row From File
+    .row {{ t('import.fromFile') }}
     .row
       button(@click.left="selectFile('json')" :class="{active: isLoadingJson}")
         img.icon.file(src="@/assets/file.svg")
-        span Space JSON
+        span {{ t('import.spaceJson') }}
         Loader(:visible="isLoadingJson")
 
     details
-      summary Other Formats
+      summary {{ t('import.otherFormats') }}
       section.subsection
         .row
           button(@click.left="selectFile('canvas')" :class="{active: isLoadingCanvas}")
@@ -173,10 +176,10 @@ template(v-if="visible")
             Loader(:visible="isLoadingCanvas")
 
     .row(v-if="state.unknownError")
-      .badge.danger (シ_ _)シ Something went wrong parsing your file
+      .badge.danger {{ t('import.parsingError') }}
     .row(v-if="state.errors.length")
       span.badge.danger
-        p File Validation Errors:
+        p {{ t('import.validationErrors') }}
         ul
           li(v-for="(error in state.errors") {{error}}
 
@@ -185,7 +188,7 @@ template(v-if="visible")
       .button-wrap(@click.stop)
         button(@click.left.stop="toggleImportArenaChannelIsVisible")
           img.icon.arena(src="@/assets/arena.svg")
-          span Are.na Channel
+          span {{ t('import.arenaChannel') }}
 </template>
 
 <style lang="stylus">

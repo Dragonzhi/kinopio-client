@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -12,6 +13,7 @@ import Loader from '@/components/Loader.vue'
 import NameSegment from '@/components/NameSegment.vue'
 import utils from '@/utils.js'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 const userStore = useUserStore()
@@ -192,7 +194,7 @@ a.other-card-preview(@click.prevent.stop :href="props.url")
         NameSegment(:segment="segment" :backgroundColorIsDark="backgroundColorIsDark")
     template(v-else)
       Loader(:visible="true" :isSmall="true" :isStatic="!isLoadingOtherItems")
-      span Card
+      span {{ t('comments.card') }}
 
 </template>
 

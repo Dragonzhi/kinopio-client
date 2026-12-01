@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -7,6 +8,8 @@ import { useUserStore } from '@/stores/useUserStore'
 import UserLabelInline from '@/components/UserLabelInline.vue'
 
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -82,23 +85,23 @@ dialog.narrow.todo-filters(v-if="props.visible" :open="props.visible" @click.lef
   section.title-section
     .row.title-row
       div
-        span Todo Filters
-      button.small-button(@click.left="clearAllFilters" title="Clear all todo filters")
+        span {{ t('todoFilters.title') }}
+      button.small-button(@click.left="clearAllFilters" :title="t('todoFilters.clearAll')")
         img.icon.cancel(src="@/assets/add.svg")
-        span Clear
+        span {{ t('common.clear') }}
         span.badge.info.filter-is-active(v-if="totalFiltersIsActive")
   section
     .row
       .button-wrap(@click.left.prevent="toggleShouldShowCompleted" @keydown.stop.enter="toggleShouldShowCompleted")
         label(:class="{ active: shouldShowCompleted }")
           input(type="checkbox" v-model="shouldShowCompleted")
-          span Show Completed
+          span {{ t('todoFilters.showCompleted') }}
     .row
       .button-wrap(@click.left.prevent="toggleShouldShowAtUserMentionOnly" @keydown.stop.enter="toggleShouldShowCompleted")
         label(:class="{ active: shouldShowAtUserMentionOnly }")
           input(type="checkbox" v-model="shouldShowAtUserMentionOnly")
           UserLabelInline(:user="currentUser" :shouldHideName="true" :isAtMention="true")
-          span Only
+          span {{ t('todoFilters.only') }}
 </template>
 
 <style lang="stylus">

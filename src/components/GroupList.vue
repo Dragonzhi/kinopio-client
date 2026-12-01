@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import GroupLabel from '@/components/GroupLabel.vue'
 import GroupDetails from '@/components/dialogs/GroupDetails.vue'
@@ -7,6 +8,8 @@ import ResultsFilter from '@/components/ResultsFilter.vue'
 import utils from '@/utils.js'
 
 import sortBy from 'lodash-es/sortBy'
+
+const { t } = useI18n()
 
 const emit = defineEmits(['selectGroup'])
 
@@ -62,7 +65,7 @@ span.group-list-wrap
     :items="groups"
     @updateFilter="updateFilter"
     @updateFilteredItems="updateFilteredGroups"
-    placeholder="Search Groups"
+    :placeholder="t('group.search')"
   )
   ul.results-list.group-list
     template(v-for="group in groupsFiltered" :key="group.id")

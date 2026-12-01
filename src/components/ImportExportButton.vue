@@ -1,9 +1,12 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 
 import ImportExport from '@/components/dialogs/ImportExport.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 
@@ -59,9 +62,9 @@ const toggleImportIsVisible = () => {
 .button-wrap.import-export-button
   .segmented-buttons
     button(@click.left.stop="toggleImportIsVisible" :class="{ active: state.importIsVisible }")
-      span Import
+      span {{ t('importExport.import') }}
     button(@click.left.stop="toggleExportIsVisible" :class="{ active: state.exportIsVisible }")
-      span Export
+      span {{ t('importExport.export') }}
   ImportExport(:visible="state.exportIsVisible || state.importIsVisible" :isExport="state.exportIsVisible" :isImport="state.importIsVisible")
 </template>
 

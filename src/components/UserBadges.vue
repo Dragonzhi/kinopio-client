@@ -1,10 +1,13 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 
 import userBadges from '@/data/userBadges.json'
 import GroupLabel from '@/components/GroupLabel.vue'
+
+const { t } = useI18n()
 
 const userStore = useUserStore()
 
@@ -32,6 +35,16 @@ const toggleDescription = (name) => {
   state.name = badge.name
   state.description = badge.description
 }
+const badgeDescriptionKey = computed(() => {
+  const keys = {
+    Spectators: 'userBadges.spectatorDescription',
+    Upgraded: 'userBadges.upgradedDescription',
+    Donor: 'userBadges.donorDescription',
+    Moderator: 'userBadges.moderatorDescription',
+    Ambassador: 'userBadges.ambassadorDescription'
+  }
+  return keys[state.name]
+})
 
 const cardsCreatedCount = computed(() => {
   let count
@@ -49,31 +62,31 @@ const cardsCreatedCount = computed(() => {
 .row.user-badges(v-if="isBadges")
   //- Spectator
   .badge.button-badge.status(v-if="user.isSpectator" @click.stop="toggleDescription('Spectators')" :class="{active: state.name === 'Spectators'}")
-    span Spectator
+    span {{ t('userBadges.spectator') }}
   //- Upgraded
   .badge.button-badge.success.badge-upgraded(v-if="user.isUpgraded" @click.stop="toggleDescription('Upgraded')" :class="{active: state.name === 'Upgraded'}")
-    span Upgraded
+    span {{ t('userBadges.upgraded') }}
   //- Donor
   .badge.button-badge.success.badge-donor(v-if="user.isDonor" @click.stop="toggleDescription('Donor')" :class="{active: state.name === 'Donor'}")
-    span Donor
+    span {{ t('userBadges.donor') }}
   //- Moderator
   .badge.button-badge.info.badge-moderator(v-if="user.isModerator" @click.stop="toggleDescription('Moderator')" :class="{active: state.name === 'Moderator'}")
-    span Moderator
+    span {{ t('userBadges.moderator') }}
   //- Ambassador
   .badge.button-badge.success.badge-ambassador(v-if="user.isAmbassador" @click.stop="toggleDescription('Ambassador')" :class="{active: state.name === 'Ambassador'}")
     //- img.icon.heart(src="@/assets/heart.svg")
-    span Ambassador
+    span {{ t('userBadges.ambassador') }}
 
 //- badge description
 .row(v-if="state.description")
   section.subsection
-    span(v-html="state.description")
+    span(v-html="t(badgeDescriptionKey)")
 
 //- card count
 .row
   .badge.secondary
     img.icon.card(src="@/assets/card.svg")
-    span {{cardsCreatedCount}} Cards Created
+    span {{ t('userBadges.cardsCreated', { count: cardsCreatedCount }) }}
 </template>
 
 <style lang="stylus">

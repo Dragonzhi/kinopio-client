@@ -241,7 +241,7 @@ const latestChangelogPost = computed(() => {
 const changeSpaceToChangelog = () => {
   const space = { id: consts.changelogSpaceId() }
   spaceStore.changeSpace(space)
-  globalStore.addNotification({ message: 'Changelog space opened', type: 'success' })
+  globalStore.addNotification({ message: 'notifications.changelogSpaceOpened', type: 'success' })
 }
 
 // toggle notifications
@@ -386,7 +386,7 @@ aside.notifications(@click.left="closeAllDialogs")
         img.icon(v-else-if="item.icon === 'mail'" src="@/assets/mail.svg" class="mail")
         img.icon(v-else-if="item.icon === 'group'" src="@/assets/group.svg" class="group")
         img.icon(v-else-if="item.icon === 'comment'" src="@/assets/comment.svg" class="comment")
-      span {{ messageText(item.message) }}
+      span {{ messageText(item.message, item.params) }}
     .row(v-if="item.isPersistentItem")
       button.small-button(@click="removeById(item)")
         img.icon.cancel(src="@/assets/add.svg")
@@ -464,7 +464,7 @@ aside.notifications(@click.left="closeAllDialogs")
   .persistent-item.success(v-if="notifySignUpToEditSpace" ref="readOnlyElement" :class="{'notification-jiggle': state.readOnlyJiggle}")
     p
       PrivacyIcon(:privacy="privacyState.name")
-      button(@click.left.stop="triggerSignUpOrInIsVisible") {{ t('notifications.signInToEdit') }}
+      button(@click.left.stop="triggerSignUpOrInIsVisible") {{ t('notifications.signUpOrInToEdit') }}
 
   .persistent-item.danger(v-if="notifySpaceNotFound")
     p {{ t('notifications.spaceNotFound') }}

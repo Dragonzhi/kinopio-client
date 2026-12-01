@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -15,6 +16,8 @@ import consts from '@/consts.js'
 
 import debounce from 'lodash-es/debounce'
 import sample from 'lodash-es/sample'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -102,12 +105,13 @@ const searchInput = computed({
     }
   }
 })
+const serviceName = computed(() => t(`imagePicker.services.${state.service}`))
 const placeholder = computed(() => {
-  let label = provider.value
-  if (label === 'pexels') {
-    label = 'images on Pexel'
+  let label = t('imagePicker.giphyProvider')
+  if (state.service === 'pexels') {
+    label = t('imagePicker.pexelsProvider')
   }
-  return `Search ${utils.capitalizeFirstLetter(label)}`
+  return t('imagePicker.searchPlaceholder', { provider: label })
 })
 const focusSearchInput = () => {
   if (utils.isMobile()) { return }
@@ -383,14 +387,14 @@ dialog.image-picker(v-if="visible" :open="visible" @click.left.stop ref="dialogE
   section
     .row.title-row-flex
       .segmented-buttons
-        button(@click.left.stop="toggleServiceIsPexels" :class="{active : serviceIsPexels}" title="pexels")
+        button(@click.left.stop="toggleServiceIsPexels" :class="{active : serviceIsPexels}" :title="t('imagePicker.services.pexels')")
           img.icon(src="@/assets/search.svg")
-        button(@click.left.stop="toggleServiceIsStickers" :class="{active : serviceIsStickers}" title="stickers")
+        button(@click.left.stop="toggleServiceIsStickers" :class="{active : serviceIsStickers}" :title="t('imagePicker.services.stickers')")
           img.icon.sticker(src="@/assets/sticker.svg")
-        button(@click.left.stop="toggleServiceIsGifs" :class="{active : serviceIsGifs}" title="gifs")
+        button(@click.left.stop="toggleServiceIsGifs" :class="{active : serviceIsGifs}" :title="t('imagePicker.services.gifs')")
           span GIF
       .button-wrap
-        button(@click.left.stop="selectFile") Upload
+        button(@click.left.stop="selectFile") {{ t('imagePicker.upload') }}
         input.hidden(type="file" ref="inputElement" @change="uploadFiles" multiple="true" @click="addPlaceholderToCardName")
 
     //- upload progress
@@ -401,23 +405,18 @@ dialog.image-picker(v-if="visible" :open="visible" @click.left.stop ref="dialogE
         span {{cardPendingUpload.percentComplete}}%
     //- errors
     .error-container-top(v-if="state.error.signUpToUpload")
-      p
-        span To upload files,
-        span.badge.info
-          span you need to Sign Up or In
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+      p {{ t('notifications.signUpOrInToUpload') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
     .error-container-top(v-if="state.error.sizeLimit")
       p
         span.badge.danger
           img.icon.cancel(src="@/assets/add.svg")
-          span Too Big
-      p
-        span To upload files over {{freeUploadSizeLimit}}mb,
-        span.badge.info upgrade for unlimited
-      button(@click.left="triggerUpgradeUserIsVisible") Upgrade for Unlimited
+          span {{ t('notifications.tooBig') }}
+      p {{ t('notifications.uploadSizeLimit', { size: freeUploadSizeLimit }) }}
+      button(@click.left="triggerUpgradeUserIsVisible") {{ t('notifications.upgradeForUnlimited') }}
     .error-container-top(v-if="state.error.unknownUploadError")
       .badge.danger
-        span (シ_ _)シ Something went wrong, Please try again or contact support
+        span {{ t('errors.tryAgainOrSupport') }}
 
   //- search box
   section.results-section.search-input-wrap
@@ -436,11 +435,11 @@ dialog.image-picker(v-if="visible" :open="visible" @click.left.stop ref="dialogE
       button.borderless.clear-input-wrap(@click.left="clearSearch")
         img.icon.cancel(src="@/assets/add.svg")
     .error-container(v-if="isNoSearchResults || state.error.unknownServerError || state.error.userIsOffline")
-      p(v-if="isNoSearchResults") Nothing found on {{state.service}} for {{state.search}}
+      p(v-if="isNoSearchResults") {{ t('imagePicker.noResults', { service: serviceName, search: state.search }) }}
       .badge.danger(v-if="state.error.unknownServerError")
-        span (シ_ _)シ Something went wrong, Please try again or contact support
+        span {{ t('errors.tryAgainOrSupport') }}
       .badge.danger(v-if="state.error.userIsOffline")
-        span Can't search {{state.service}} while offline, Please try again later
+        span {{ t('imagePicker.offlineSearchError', { service: serviceName }) }}
 
   //- search results
   section.results-section.search-results(ref="resultsSectionElement" :style="{'max-height': state.resultsSectionHeight + 'px'}")

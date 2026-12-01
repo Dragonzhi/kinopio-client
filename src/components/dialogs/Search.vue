@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -15,6 +16,8 @@ import utils from '@/utils.js'
 
 import dayjs from 'dayjs'
 import orderBy from 'lodash-es/orderBy'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -229,15 +232,15 @@ const focusItem = (item) => {
 
 const dialogIsPinned = computed(() => globalStore.searchIsPinned)
 const placeholder = computed(() => {
-  let text = 'Search Cards'
-  let shift = ''
-  if (!utils.isMobile()) {
-    if (!state.scopeIsCurrentSpace) {
-      shift = 'Shift-'
-    }
-    text = text + ` (${utils.metaKey()}-${shift}F)`
+  if (utils.isMobile()) {
+    return t('search.cards')
   }
-  return text
+  let shift = ''
+  if (!state.scopeIsCurrentSpace) {
+    shift = 'Shift-'
+  }
+  const shortcut = `${utils.metaKey()}-${shift}F`
+  return t('search.cardsWithShortcut', { shortcut })
 })
 const closeDialogs = () => {
   globalStore.triggerMoreFiltersIsNotVisible()
@@ -288,9 +291,9 @@ dialog.search.is-pinnable(@click="closeDialogs" v-if="visible" :open="visible" r
   section
     .segmented-buttons
       button(@click="updateScopeIsCurrentSpace(true)" :class="{ active: state.scopeIsCurrentSpace }")
-        span Current Space
+        span {{ t('sidebar.currentSpace') }}
       button(@click="updateScopeIsCurrentSpace(false)" :class="{ active: !state.scopeIsCurrentSpace }")
-        span All Spaces
+        span {{ t('sidebar.allSpaces') }}
   section.results-section(v-if="currentUserIsSignedIn" ref="resultsElement" :style="{'max-height': state.resultsSectionHeight + 'px'}")
     ResultsFilter(
       :showFilter="true"
@@ -309,12 +312,12 @@ dialog.search.is-pinnable(@click="closeDialogs" v-if="visible" :open="visible" r
 
     CardList(:cards="cards" :search="search" @selectCard="selectCard")
     p.description(v-if="noResults")
-      span No matches found
+      span {{ t('search.noMatches') }}
 
   section(v-if="!currentUserIsSignedIn")
     .row.badge.info
-      span Sign Up or In to search your spaces
-    button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+      span {{ t('sidebar.todosSignInPrompt') }}
+    button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
 
 </template>
 

@@ -14,11 +14,13 @@ import fuzzy from '@/libs/fuzzy.js'
 import last from 'lodash-es/last'
 import randomColor from 'randomcolor'
 import uniqBy from 'lodash-es/uniqBy'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 const resultsElement = ref(null)
@@ -150,7 +152,7 @@ const color = () => {
 }
 const tagBadgeLabel = () => {
   if (!searchTagMatch.value) {
-    return 'New Tag'
+    return t('tag.new')
   }
 }
 const clickTag = (event, tag) => {
@@ -244,7 +246,7 @@ dialog.narrow.tag-picker(v-if="visible" :open="visible" @click.left.stop ref="di
   section.info-section(v-if="!search")
     p
       img.icon.search(src="@/assets/search.svg")
-      span Type to add or search tags
+      span {{ t('tag.typeToAddOrSearch') }}
 
   section.results-section(ref="resultsElement" :style="{'max-height': state.resultsSectionHeight + 'px'}")
     ul.results-list

@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -12,6 +13,7 @@ import Loader from '@/components/Loader.vue'
 import utils from '@/utils.js'
 import consts from '@/consts.js'
 
+const { t } = useI18n()
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
@@ -140,7 +142,7 @@ const discountIsAvailableOnWeb = computed(() => {
 dialog.upgrade-user.wide(v-if="props.visible" :open="props.visible" @click.left.stop="closeChildDialogs" @keydown.stop ref="dialog" :style="{'max-height': state.dialogHeight + 'px'}")
   section
     .row.title-row
-      p Upgrade your account for unlimited cards and uploads
+      p {{ t('upgradeUser.description') }}
       .button-wrap
         button.small-button(@click.stop="toggleUpgradeFAQIsVisible" :class="{active: state.upgradeFAQIsVisible}")
           span ?
@@ -148,21 +150,21 @@ dialog.upgrade-user.wide(v-if="props.visible" :open="props.visible" @click.left.
 
     //- discount info
     .row(v-if="discountIsAvailableOnWeb")
-      .badge.danger Your account qualifies for a student or promo discount but you have to upgrade via the web to use it
+      .badge.danger {{ t('upgradeUser.discountWebOnly') }}
     .row(v-else-if="studentDiscountIsAvailable")
-      .badge.success Your account qualifies for a student discount
+      .badge.success {{ t('upgradeUser.studentDiscount') }}
 
     //- period picker
     .row
       .segmented-buttons
-        button(:class="{active: state.period === 'month'}" @click.left="updatePeriod('month')") ${{monthlyPrice.amount}}/month
-        button(:class="{active: state.period === 'year'}" @click.left="updatePeriod('year')") ${{yearlyPrice.amount}}/year
+        button(:class="{active: state.period === 'month'}" @click.left="updatePeriod('month')") {{ t('upgradeUser.monthlyPrice', { amount: monthlyPrice.amount }) }}
+        button(:class="{active: state.period === 'year'}" @click.left="updatePeriod('year')") {{ t('upgradeUser.yearlyPrice', { amount: yearlyPrice.amount }) }}
           .badge.label-badge -{{yearlyDiscount}}%
-        button(v-if="!isSecureAppContextIOS" :class="{active: state.period === 'life'}" @click.left="updatePeriod('life')") ${{lifetimePrice.amount}}/life
+        button(v-if="!isSecureAppContextIOS" :class="{active: state.period === 'life'}" @click.left="updatePeriod('life')") {{ t('upgradeUser.lifetimePrice', { amount: lifetimePrice.amount }) }}
     //- checkout
     template(v-if="!currentUserIsSignedIn")
-      p To upgrade your account, you'll need to sign up first
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+      p {{ t('upgradeUser.signUpRequired') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
     template(v-if="currentUserIsSignedIn")
       UpgradeUserStripe(:visible="!isSecureAppContextIOS" :price="currentPrice")
       UpgradeUserApple(:visible="isSecureAppContextIOS" :price="currentPrice")
@@ -170,7 +172,7 @@ dialog.upgrade-user.wide(v-if="props.visible" :open="props.visible" @click.left.
   section(v-if="currentUserIsSignedIn")
     p
       img.icon(src="@/assets/lock.svg")
-      span Payments securely processed by {{paymentProcessor}}
+      span {{ t('upgradeUser.paymentProcessor', { processor: paymentProcessor }) }}
 </template>
 
 <style lang="stylus">

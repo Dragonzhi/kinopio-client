@@ -1,9 +1,12 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -32,7 +35,7 @@ const toggleIsFavoriteSpace = () => {
 </script>
 
 <template lang="pug">
-  button.favorite-space-button(v-if="isOnline" :class="{active: isFavoriteSpace && props.parentIsDialog, 'translucent-button': isTranslucentButton, 'small-button': props.isSmall}" @click.left.prevent="toggleIsFavoriteSpace" title="Favorite Space")
+  button.favorite-space-button(v-if="isOnline" :class="{active: isFavoriteSpace && props.parentIsDialog, 'translucent-button': isTranslucentButton, 'small-button': props.isSmall}" @click.left.prevent="toggleIsFavoriteSpace" :title="t('favorite.space')")
     img.icon(v-show="isFavoriteSpace" src="@/assets/heart.svg")
     img.icon(v-show="!isFavoriteSpace" src="@/assets/heart-empty.svg")
 </template>

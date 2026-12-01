@@ -6,9 +6,12 @@ import isYesterday from 'dayjs/plugin/isYesterday'
 import isToday from 'dayjs/plugin/isToday'
 
 import { reactive, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 dayjs.extend(isYesterday)
 dayjs.extend(isToday)
+
+const { t } = useI18n()
 
 const props = defineProps({
   space: Object
@@ -31,9 +34,9 @@ const isCreatedYesterday = computed(() => {
 </script>
 
 <template lang="pug">
-span.badge.info.inline-badge.space-today-badge(v-if="isCreatedToday" title="Created Today")
+span.badge.info.inline-badge.space-today-badge(v-if="isCreatedToday" :title="t('today.createdToday')")
   img.icon.today(src="@/assets/today.svg")
-span.badge.info.inline-badge.space-today-badge.yesterday(v-if="isCreatedYesterday" title="Created Yesterday")
+span.badge.info.inline-badge.space-today-badge.yesterday(v-if="isCreatedYesterday" :title="t('today.createdYesterday')")
   img.icon.today(src="@/assets/today.svg")
   </template>
 

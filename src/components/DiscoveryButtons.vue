@@ -11,11 +11,13 @@ import dayjs from 'dayjs'
 import Explore from '@/components/dialogs/Explore.vue'
 import Live from '@/components/dialogs/Live.vue'
 import utils from '@/utils.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 let unsubscribes
 const maxUnreadCountCharacter = '+'
@@ -209,7 +211,7 @@ const liveSpacesCount = computed(() => {
   .segmented-buttons.space-functions-row
     //- Explore
     .button-wrap
-      button.small-button(:class="{active: state.exploreIsVisible, 'translucent-button': !shouldIncreaseUIContrast}" @click="toggleExploreIsVisible" title="Explore Spaces")
+      button.small-button(:class="{active: state.exploreIsVisible, 'translucent-button': !shouldIncreaseUIContrast}" @click="toggleExploreIsVisible" :title="t('explore.spaces')")
         img.icon.sunglasses(src="@/assets/sunglasses.svg" alt="explore icon")
         span(v-if="state.unreadSpacesCount") {{state.unreadSpacesCount}}
       Explore(
@@ -222,7 +224,7 @@ const liveSpacesCount = computed(() => {
       )
     //- Live
     .button-wrap
-      button.small-button(@click.left="toggleLiveIsVisible" :class="{ active: state.liveIsVisible, 'translucent-button': !shouldIncreaseUIContrast }" title="Live Spaces")
+      button.small-button(@click.left="toggleLiveIsVisible" :class="{ active: state.liveIsVisible, 'translucent-button': !shouldIncreaseUIContrast }" :title="t('explore.liveSpaces')")
         img.icon.camera(src="@/assets/camera.svg" alt="live icon")
         span(v-if="liveSpacesCount") {{ liveSpacesCount }}
       Live(:visible="state.liveIsVisible" :spaces="state.liveSpaces" :loading="state.isLoadingLiveSpaces")

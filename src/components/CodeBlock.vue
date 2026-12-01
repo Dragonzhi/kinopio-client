@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -13,6 +14,8 @@ import utils from '@/utils.js'
 import latex from '@/libs/latex.js'
 import markdownHighlight from '@/libs/markdownHighlight.js'
 import yamlHighlight from '@/libs/yamlHighlight.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -159,10 +162,10 @@ const copy = async (event) => {
   const position = utils.cursorPositionInPage(event)
   try {
     await navigator.clipboard.writeText(props.content)
-    globalStore.addNotificationWithPosition({ message: 'Copied Code', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copiedCode', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 </script>
@@ -170,12 +173,12 @@ const copy = async (event) => {
 <template lang="pug">
 .code-block
   .code-buttons(:data-x="canEditCard")
-    .button-wrap(v-if="canEditCard" @click.stop="toggleCodeLanguagePicker" title="Code Language")
+    .button-wrap(v-if="canEditCard" @click.stop="toggleCodeLanguagePicker" :title="t('code.language')")
       button.small-button.inline-button(:class="{ active: languagePickerIsVisible }")
         span(v-if="currentLanguage.color")
           .badge.dot(:style="{ backgroundColor: currentLanguage.color }")
         span {{currentLanguage.name}}
-    .button-wrap(@click.stop="copy" title="Copy Code")
+    .button-wrap(@click.stop="copy" :title="t('code.copy')")
       button.small-button.inline-button
         img.icon.copy(src="@/assets/copy.svg")
 

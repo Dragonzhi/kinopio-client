@@ -9,10 +9,12 @@ import utils from '@/utils.js'
 
 import dayjs from 'dayjs'
 import microfuzz from '@nozbe/microfuzz'
+import { useI18n } from 'vue-i18n'
 const createFuzzySearch = microfuzz.default || microfuzz
 
 const globalStore = useGlobalStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 const resultsFilterElement = ref(null)
 const filterInputElement = ref(null)
@@ -123,9 +125,9 @@ const inputPlaceholder = computed(() => {
   if (props.placeholder) {
     return props.placeholder
   } else if (props.showCreateNewSpaceFromSearch) {
-    return 'Search or Create'
+    return t('search.searchOrCreate')
   } else {
-    return 'Search'
+    return t('search.search')
   }
 })
 const shouldShowFilter = computed(() => {
@@ -248,9 +250,9 @@ const selectItem = (event) => {
     @keyup.delete.stop
     @keyup.clear.stop
   )
-  button.borderless.clear-input-wrap(v-if="addSpaceIsVisible" @click="addSpace" title="New Space")
+  button.borderless.clear-input-wrap(v-if="addSpaceIsVisible" @click="addSpace" :title="t('space.newSpace')")
     img.icon.add(src="@/assets/add.svg")
-  button.borderless.clear-input-wrap(@click.left="clearFilter(true)" title="Clear")
+  button.borderless.clear-input-wrap(@click.left="clearFilter(true)" :title="t('common.clear')")
     img.icon.cancel(src="@/assets/add.svg")
 </template>
 

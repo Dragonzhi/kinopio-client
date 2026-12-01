@@ -15,6 +15,7 @@ import { useBroadcastStore } from '@/stores/useBroadcastStore'
 import { useThemeStore } from '@/stores/useThemeStore'
 
 import { useStickyCard } from '@/composables/useStickyCard.js'
+import { useI18n } from 'vue-i18n'
 import { useStoreAction } from '@/composables/useStoreAction.js'
 import { useViewportObserver } from '@/composables/useViewportObserver.js'
 import { useCardConnectorSpacer } from '@/composables/useCardConnectorSpacer.js'
@@ -51,6 +52,7 @@ dayjs.extend(isToday)
 extend([namesPlugin])
 
 const globalStore = useGlobalStore()
+const { t } = useI18n()
 const cardStore = useCardStore()
 const connectionStore = useConnectionStore()
 const boxStore = useBoxStore()
@@ -791,7 +793,7 @@ const dateUpdatedAt = computed(() => {
       return utils.shortRelativeTime(date)
     }
   } else {
-    return 'Just now'
+    return t('card.justNow')
   }
 })
 const dateIsToday = computed(() => {
@@ -922,12 +924,12 @@ const uploadFile = async (event) => {
   // pre-upload errors
   if (!currentUserIsSignedIn.value) {
     state.error.signUpToUpload = true
-    globalStore.addNotification({ message: 'To upload files, you need to Sign Up or In', type: 'info' })
+    globalStore.addNotification({ message: 'notifications.signUpOrInToUpload', type: 'info' })
     return
   }
   if (!canEditSpace.value) {
     state.error.spaceIsReadOnly = true
-    globalStore.addNotification({ message: 'You can only upload files on spaces you can edit', type: 'info' })
+    globalStore.addNotification({ message: 'notifications.uploadNotEditable', type: 'info' })
     return
   }
   const file = event.dataTransfer.files[0]
@@ -1309,7 +1311,7 @@ const notifyPressAndHoldToDrag = () => {
   if (isDrawingConnection) { return }
   const hasNotified = globalStore.hasNotifiedPressAndHoldToDrag
   if (!hasNotified) {
-    globalStore.addNotification({ message: 'Press and hold to drag', icon: 'press-and-hold' })
+    globalStore.addNotification({ message: 'notifications.pressAndHoldToDrag', icon: 'press-and-hold' })
   }
   globalStore.hasNotifiedPressAndHoldToDrag = true
 }
@@ -1749,7 +1751,7 @@ const unlockCard = (event) => {
   event.stopPropagation()
   if (!canEditCard.value) {
     const position = utils.cursorPositionInSpace(event)
-    globalStore.addNotificationWithPosition({ message: 'Card is Read Only', position, type: 'info', layer: 'space', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.cardReadOnly', position, type: 'info', layer: 'space', icon: 'cancel' })
     return
   }
   globalStore.currentUserIsDraggingCard = false
@@ -2139,19 +2141,19 @@ const toggleVideoIsPaused = () => {
     .error-container(v-if="state.error.sizeLimit" @animationend="clearErrors")
       span.badge.danger
         img.icon.cancel(src="@/assets/add.svg")
-        span Too Big
+        span {{ t('notifications.tooBig') }}
     .error-container(v-if="state.error.unknownUploadError" @animationend="clearErrors")
       span.badge.danger
         img.icon.cancel(src="@/assets/add.svg")
-        span Error
+        span {{ t('errors.error') }}
     .error-container(v-if="state.error.signUpToUpload" @animationend="clearErrors")
       span.badge.info
         img.icon.cancel(src="@/assets/add.svg")
-        span Sign Up or In
+        span {{ t('auth.signUpOrIn') }}
     .error-container(v-if="state.error.spaceIsReadOnly" @animationend="clearErrors")
       span.badge.info
         img.icon.cancel(src="@/assets/add.svg")
-        span Space is Read Only
+        span {{ t('notifications.spaceReadOnly') }}
 
   //- Meta Info
   teleport(to="#card-meta-containers")

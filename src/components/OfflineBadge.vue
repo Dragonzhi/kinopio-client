@@ -2,8 +2,10 @@
 import { reactive, computed, onMounted, onUnmounted, watch, ref, nextTick } from 'vue'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
+const { t } = useI18n()
 
 const props = defineProps({
   isInline: Boolean,
@@ -28,9 +30,9 @@ const classes = computed(() => {
 })
 const title = computed(() => {
   if (props.isDanger) {
-    return 'Unavailable Offline'
+    return t('notifications.spaceUnavailableOffline')
   } else {
-    return 'Is Offline'
+    return t('notifications.offline')
   }
 })
 </script>
@@ -39,7 +41,7 @@ const title = computed(() => {
 .row.offline-badge(v-if="visible")
   span.badge(@click.stop="toggleOfflineIsVisible" :class="classes" :title="title")
     img.icon.offline(src="@/assets/offline.svg")
-    span(v-if="!isInline") Offline
+    span(v-if="!isInline") {{ t('notifications.offlineBadge') }}
 </template>
 
 <style lang="stylus">

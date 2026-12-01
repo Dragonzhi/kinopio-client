@@ -257,10 +257,10 @@ const touchEnd = (event) => {
   if (!multiTouchAction) { return }
   if (multiTouchAction === 'undo') {
     historyStore.undo()
-    globalStore.addNotification({ message: 'Undo', icon: 'undo' })
+    globalStore.addNotification({ message: 'notifications.undo', icon: 'undo' })
   } else if (multiTouchAction === 'redo') {
     historyStore.redo()
-    globalStore.addNotification({ message: 'Redo', icon: 'redo' })
+    globalStore.addNotification({ message: 'notifications.redo', icon: 'redo' })
   }
   multiTouchAction = null
 }

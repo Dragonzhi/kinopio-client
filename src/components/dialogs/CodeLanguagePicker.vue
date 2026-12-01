@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -8,11 +9,13 @@ import ResultsFilter from '@/components/ResultsFilter.vue'
 import codeLanguages from '@/data/codeLanguages.json'
 import utils from '@/utils.js'
 
+const { t } = useI18n()
+
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
 
 const dialog = ref(null)
-const placeholder = 'Search Languages'
+const placeholder = computed(() => t('codeLanguage.search'))
 
 onMounted(() => {
   updateDialogHeight()

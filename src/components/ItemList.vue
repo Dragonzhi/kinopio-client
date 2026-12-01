@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -13,6 +14,8 @@ import CardListItem from '@/components/CardListItem.vue'
 import ItemCheckboxButton from '@/components/ItemCheckboxButton.vue'
 import ItemVisibilityButton from '@/components/ItemVisibilityButton.vue'
 import GroupLabel from '@/components/GroupLabel.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -189,9 +192,9 @@ ul.results-list.item-list(v-if="allItems.length" :class="{ 'item-list-border': p
 
     //- complete all
     .mark-all-checked-button-wrap(v-if="isCurrentSpace && props.shouldShowMarkAllComplete")
-      button.small-button(title="Mark All Complete" @click.stop="toggleConfirmMarkAllCompleteIsVisible" :class="{ active: state.confirmMarkAllCompleteIsVisible }")
+      button.small-button(:title="t('item.markAllComplete')" @click.stop="toggleConfirmMarkAllCompleteIsVisible" :class="{ active: state.confirmMarkAllCompleteIsVisible }")
         img.icon.checkmark(src="@/assets/checkmark.svg")
-        span All
+        span {{ t('common.all') }}
 
   section.subsection(v-if="state.confirmMarkAllCompleteIsVisible" @click.stop)
     .row.confirmation-row
@@ -199,7 +202,7 @@ ul.results-list.item-list(v-if="allItems.length" :class="{ 'item-list-border': p
         img.icon.cancel(src="@/assets/add.svg")
       button.small-button.danger(@click.stop="markAllSpaceItemsChecked")
         img.icon.checkmark(src="@/assets/checkmark.svg")
-        span Mark All Complete
+        span {{ t('item.markAllComplete') }}
 
   //- items
   template(v-for="item in allItems" :key="item.id")
@@ -230,7 +233,7 @@ ul.results-list.item-list(v-if="allItems.length" :class="{ 'item-list-border': p
       CardListItem(:card="item" @selectCard="selectItem" tabindex="0" v-on:keyup.enter="selectItem(item)" :shouldHideDate="true")
 
 .badge.secondary(v-if="!allItems.length && !props.space")
-  span No items in this space yet
+  span {{ t('item.empty') }}
 </template>
 
 <style lang="stylus">

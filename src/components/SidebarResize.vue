@@ -1,11 +1,14 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
 
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -28,7 +31,7 @@ const remove = (event) => {
     @mousedown.left.stop="start"
     @touchstart.stop="start"
     @dblclick="remove"
-    title="Drag to Resize"
+    :title="t('notifications.dragToResize')"
   )
     button.inline-button(tabindex="-1" :class="{active: isResizing}")
       img.icon(src="@/assets/resize-corner.svg")

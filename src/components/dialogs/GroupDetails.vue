@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -15,6 +16,8 @@ import GroupDetailsInfo from '@/components/GroupDetailsInfo.vue'
 import ItemDetailsDebug from '@/components/ItemDetailsDebug.vue'
 
 import uniqBy from 'lodash-es/uniqBy'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -102,10 +105,10 @@ const copyInviteUrl = async (event) => {
   console.info('🍇 group invite url', inviteUrl)
   try {
     await navigator.clipboard.writeText(inviteUrl)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyInviteUrl', error, inviteUrl)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 
@@ -186,24 +189,24 @@ dialog.group-details(v-if="visible" :open="visible" @click.left.stop="closeDialo
       //- invite
       button(@click.left="copyInviteUrl")
         img.icon.copy(src="@/assets/copy.svg")
-        span Copy Group Invite Link
+        span {{ t('share.copyGroupInviteLink') }}
     //- remove confirmation
     section.subsection(v-if="state.removeGroupConfirmationIsVisible")
       p
-        span.badge.danger Permanently delete group?
+        span.badge.danger {{ t('group.deleteConfirmation') }}
       p
-        span All spaces in this group will revert back to their original owners.
+        span {{ t('group.deleteDescription') }}
       .segmented-buttons
         button(@click.left="toggleRemoveGroupConfirmationIsVisible")
           img.icon.cancel(src="@/assets/add.svg")
-          span Cancel
+          span {{ t('common.cancel') }}
         button.danger(@click.left="deleteGroupPermanent")
           img.icon(src="@/assets/remove.svg")
-          span Delete Group
+          span {{ t('group.deleteGroup') }}
       p(v-if="state.loading.deleteGroupPermanent")
         Loader(:visible="true")
       .row(v-if="state.unknownServerError")
-        .badge.danger (シ_ _)シ Something went wrong, Please try again or contact support
+        .badge.danger {{ t('errors.tryAgainOrSupport') }}
     //- debug
     ItemDetailsDebug(:item="props.group")
   //- members

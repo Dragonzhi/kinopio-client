@@ -12,11 +12,13 @@ import utils from '@/utils.js'
 
 import uniq from 'lodash-es/uniq'
 import uniqBy from 'lodash-es/uniqBy'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const connectionStore = useConnectionStore()
 const userStore = useUserStore()
 const themeStore = useThemeStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -147,7 +149,7 @@ section.subsection.connection-actions(
     .subsection-horizontal-label(@click="toggleShouldShowMultipleSelectedLineActions")
       span {{ props.label }}
   //- collapse/expand button
-  .collapse-expand-button-wrap.inline-button-wrap(v-if="props.collapseExpandIsVisible" @click="toggleShouldShowMultipleSelectedLineActions" title="Toggle Connection Line Options")
+  .collapse-expand-button-wrap.inline-button-wrap(v-if="props.collapseExpandIsVisible" @click="toggleShouldShowMultipleSelectedLineActions" :title="t('connection.toggleLineOptions')")
     button.small-button.inline-button(:class="{active: shouldShowMultipleSelectedLineActions || isHoverVisible}")
       img.icon.down-arrow(src="@/assets/down-arrow.svg")
 </template>

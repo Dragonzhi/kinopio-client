@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -15,6 +16,8 @@ import throttle from 'lodash-es/throttle'
 import { colord, extend } from 'colord'
 import labPlugin from 'colord/plugins/lab'
 extend([labPlugin])
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -253,7 +256,7 @@ dialog.narrow.color-picker(v-if="props.visible" :open="props.visible" ref="dialo
   section(:style="{backgroundColor: props.currentColor}")
     .row
       input(v-model="color" @blur="triggerUpdateHeaderAndFooterPosition" @keyup.stop.backspace :class="{ 'is-dark': isDark }" @mouseup.stop)
-      button.small-button.remove-button(v-if="props.removeIsVisible" title="remove" @click="removeColor")
+      button.small-button.remove-button(v-if="props.removeIsVisible" :title="t('colorPicker.remove')" @click="removeColor")
         img.icon.cancel(src="@/assets/add.svg")
   section
     //- recent colors
@@ -278,19 +281,19 @@ dialog.narrow.color-picker(v-if="props.visible" :open="props.visible" ref="dialo
       )
     .row
       //- shuffle
-      button(title="shuffle colors" @click.left="shuffleColors")
+      button(:title="t('colorPicker.shuffleColors')" @click.left="shuffleColors")
         img.refresh.icon(src="@/assets/refresh.svg")
       //- luminosity
       .segmented-buttons.luminosity-picker
-        button(title="light colors" :class="{active: state.luminosity === 'light'}" @click="updateLuminosity('light')")
+        button(:title="t('colorPicker.lightColors')" :class="{active: state.luminosity === 'light'}" @click="updateLuminosity('light')")
           img.icon(src="@/assets/light.svg")
-        button(title="dark colors" :class="{active: state.luminosity === 'dark'}" @click="updateLuminosity('dark')")
+        button(:title="t('colorPicker.darkColors')" :class="{active: state.luminosity === 'dark'}" @click="updateLuminosity('dark')")
           img.icon(src="@/assets/dark.svg")
     .row
       //- hue
       .segmented-buttons
         button(@click="resetHue" :class="{active: hueIsAll}")
-          span All
+          span {{ t('common.all') }}
         button(@click="updateHue('red')" :class="{active: hueIsRed}")
           span R
         button(@click="updateHue('green')" :class="{active: hueIsGreen}")

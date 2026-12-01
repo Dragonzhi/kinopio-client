@@ -9,10 +9,12 @@ import Slider from '@/components/Slider.vue'
 import utils from '@/utils.js'
 import consts from '@/consts.js'
 import privacy from '@/data/privacy.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 // let unsubscribes
 
@@ -96,10 +98,10 @@ const copy = async (event) => {
   const position = utils.cursorPositionInPage(event)
   try {
     await navigator.clipboard.writeText(value)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copy', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 const triggerSignUpOrInIsVisible = () => {
@@ -116,20 +118,20 @@ const privacyName = (number) => {
 <template lang="pug">
 dialog.narrow.embed(v-if="props.visible" :open="props.visible" @click.left.stop ref="dialogElement" :style="{'max-height': state.dialogHeight + 'px'}")
   section.title-section
-    p Embed
+    p {{ t('share.embed') }}
   section
 
     template(v-if="!currentUserIsSignedIn")
       p
-        span Sign Up or In to embed this space anywhere
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+        span {{ t('share.signUpRequiredToEmbed') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
     template(v-else-if="!spaceIsPublic")
-      p To embed this space, set the privacy to
+      p {{ t('share.embedPrivacyPrefix') }}
       p
         span.badge.info
           img.icon.closed(src="@/assets/unlock.svg")
           span {{privacyName(1)}}
-        span or
+        span {{ t('share.or') }}
         span.badge.success.last-child
           img.icon.open(src="@/assets/open.svg")
           span {{privacyName(0)}}
@@ -167,8 +169,8 @@ dialog.narrow.embed(v-if="props.visible" :open="props.visible" @click.left.stop 
       .row
         button(@click.left="copy")
           img.icon.copy(src="@/assets/copy.svg")
-          span(v-if="state.iframeIsVisible") Copy Embed Code
-          span(v-else) Copy Embed URL
+          span(v-if="state.iframeIsVisible") {{ t('embed.copyCode') }}
+          span(v-else) {{ t('embed.copyUrl') }}
 
 </template>
 

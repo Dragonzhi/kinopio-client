@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -14,6 +15,8 @@ import utils from '@/utils.js'
 import FrameBadge from '@/components/FrameBadge.vue'
 
 import uniq from 'lodash-es/uniq'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -238,7 +241,7 @@ dialog.more-search-filters.narrow(v-if="props.visible" :open="props.visible" ref
     //- Clear
     button(@click.left="clearAllFilters")
       img.icon.cancel(src="@/assets/add.svg")
-      span Clear All Filters
+      span {{ t('search.clearAllFilters') }}
       span.badge.info.total-filters-active(v-if="totalFiltersActive") {{totalFiltersActive}}
 
   section.results-section(ref="resultsElement" :style="{'max-height': state.resultsSectionHeight + 'px'}")
@@ -264,7 +267,7 @@ dialog.more-search-filters.narrow(v-if="props.visible" :open="props.visible" ref
     //- Connection Colors
     ul.results-list.results-grid(v-if="items.connectionColors.length")
       template(v-for="color in items.connectionColors" :key="color")
-        li(:class="{ active: connectionColorIsActive(color) }" @click.left="toggleFilteredConnectionColor(color)" tabindex="0" v-on:keyup.enter="toggleFilteredConnectionColor(color)" title="Connection Color" :data-color="color")
+        li(:class="{ active: connectionColorIsActive(color) }" @click.left="toggleFilteredConnectionColor(color)" tabindex="0" v-on:keyup.enter="toggleFilteredConnectionColor(color)" :title="t('search.connectionColor')" :data-color="color")
           .badge(:style="{backgroundColor: color}")
 </template>
 

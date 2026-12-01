@@ -1,11 +1,14 @@
 <script setup>
 import { reactive, computed, onMounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const spaceStore = useSpaceStore()
@@ -57,10 +60,10 @@ const copyUrl = async (event) => {
   const url = itemUrl()
   try {
     await navigator.clipboard.writeText(url)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 </script>
@@ -69,28 +72,28 @@ const copyUrl = async (event) => {
 dialog.narrow.share-item(v-if="visible" :open="visible" @click.left.stop ref="dialog" :class="{ 'read-only': props.isReadOnly }")
   template(v-if="canShare")
     section.title-section
-      p Share {{capitalType}}
+      p {{ t('shareItem.shareType', { type: capitalType }) }}
     section
       .row
         .segmented-buttons
           button(@click.left="copyUrl")
             img.icon.copy(src="@/assets/copy.svg")
-            span Copy {{capitalType}} Link
+            span {{ t('shareItem.copyTypeLink', { type: capitalType }) }}
       p(v-if="props.type === 'card'")
-        span Share this card publically, or paste in another space
+        span {{ t('shareItem.shareCardDescription') }}
       p(v-else)
-        span Share this {{capitalType}} publically
+        span {{ t('shareItem.shareTypeDescription', { type: capitalType }) }}
       .row(v-if="spaceIsPrivate")
         .badge.danger
           img.icon.lock-icon(src="@/assets/lock.svg")
-          span {{capitalType}} links from private spaces can only be viewed by collaborators
+          span {{ t('shareItem.privateSpaceWarning', { type: capitalType }) }}
 
   template(v-if="!canShare")
     section
-      p For your items and spaces to have URLs, you'll need to sign up or in
+      p {{ t('shareItem.signUpPrompt') }}
       .button-wrap
         button(@click.left="triggerSignUpOrInIsVisible")
-          span Sign Up or In
+          span {{ t('auth.signUpOrIn') }}
 
 </template>
 

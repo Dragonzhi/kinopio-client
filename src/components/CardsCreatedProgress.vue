@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -7,6 +8,8 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import FreeLimitFAQ from '@/components/dialogs/FreeLimitFAQ.vue'
 import consts from '@/consts.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -62,16 +65,16 @@ section.subsection.cards-created-progress(@click="closeChildDialogs")
   .row
     p
       img.icon.card(src="@/assets/card.svg")
-      span {{cardsCreatedCount}}/{{freeCardsCreatedLimit}} free cards created
+      span {{ t('cardsCreated.progress', { count: cardsCreatedCount, limit: freeCardsCreatedLimit }) }}
     .button-wrap
       button.small-button(@click.stop="toggleFreeLimitFAQIsVisible" :class="{active: state.freeLimitFAQIsVisible}")
-        span(title="Free Limit FAQ") ?
+        span(:title="t('cardsCreated.freeLimitFAQ')") ?
       FreeLimitFAQ(:visible="state.freeLimitFAQIsVisible")
   progress(:value="cardsCreatedCount" :max="freeCardsCreatedLimit")
   .row
     .button-wrap
       button(@click="triggerUpgradeUserIsVisible")
-        span Upgrade for Unlimited
+        span {{ t('notifications.upgradeForUnlimited') }}
 </template>
 
 <style lang="stylus">

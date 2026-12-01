@@ -1,10 +1,13 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import Audio from '@/components/Audio.vue'
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
@@ -38,7 +41,7 @@ const download = async () => {
 <template lang="pug">
 .media-preview.row(v-if="props.visible")
   //- download
-  button.small-button.download-button.inline-button(@click.stop="download" title="Download" :class="{'is-file': props.formats.file}")
+  button.small-button.download-button.inline-button(@click.stop="download" :title="t('file.download')" :class="{'is-file': props.formats.file}")
     img.icon.download(src="@/assets/download.svg")
   //- Image
   .image-preview.row(v-if="props.formats.image")

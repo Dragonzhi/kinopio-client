@@ -1,7 +1,10 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import privacyData from '@/data/privacy.js'
+
+const { t } = useI18n()
 
 const props = defineProps({
   privacy: String,
@@ -16,7 +19,7 @@ const privacyState = computed(() => {
 const isOpen = computed(() => privacyState.value.name === 'open')
 const isClosed = computed(() => privacyState.value.name === 'closed' && !props.closedIsNotVisible)
 const isPrivate = computed(() => privacyState.value.name === 'private')
-const friendlyName = computed(() => privacyState.value.friendlyName)
+const friendlyName = computed(() => t(`privacy.${props.privacy}`))
 </script>
 
 <template lang="pug">

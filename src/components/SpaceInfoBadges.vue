@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, watch, onBeforeUnmount } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -8,6 +9,8 @@ import { useGroupStore } from '@/stores/useGroupStore'
 
 import GroupLabel from '@/components/GroupLabel.vue'
 import GroupDetails from '@/components/dialogs/GroupDetails.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -68,16 +71,16 @@ const groupDetailsIsVisible = (group) => {
 .row.align-items-top.space-info-badges(v-if="isVisible")
   template(v-if="!isSpaceMember")
     .badge.info(v-if="!spacePrivacyIsOpen")
-      span Read Only
+      span {{ t('common.readOnly') }}
     .badge.success(v-if="spacePrivacyIsOpen")
       img.icon.comment(src="@/assets/comment.svg")
-      span Open to Comments
+      span {{ t('spaceInfo.openToComments') }}
   .badge.status(v-if="showInExplore")
     img.icon.sunglasses(src="@/assets/sunglasses.svg")
-    span In Explore
+    span {{ t('spaceInfo.inExplore') }}
   .badge.secondary(v-if="isTemplate")
     img.icon.templates(src="@/assets/templates.svg")
-    span Template
+    span {{ t('space.template') }}
 
   .button-wrap(v-for="group in spaceGroups" :key="group.id" @click.stop)
     GroupLabel(

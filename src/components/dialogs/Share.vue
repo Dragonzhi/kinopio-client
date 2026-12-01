@@ -16,11 +16,13 @@ import ImportExportButton from '@/components/ImportExportButton.vue'
 import consts from '@/consts.js'
 import AddToGroup from '@/components/dialogs/AddToGroup.vue'
 import GroupLabel from '@/components/GroupLabel.vue'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const groupStore = useGroupStore()
+const { t } = useI18n()
 
 const dialog = ref(null)
 
@@ -159,7 +161,7 @@ const addSpaceToGroup = async (group) => {
     await groupStore.addSpaceToGroup(group)
   } else {
     globalStore.addNotification({
-      message: 'Only space creator can assign to group',
+      message: 'space.onlyCreatorCanAssignToGroup',
       type: 'danger'
     })
   }
@@ -171,7 +173,7 @@ const removeSpaceGroup = async (group) => {
     await groupStore.removeSpaceFromGroup(group)
   } else {
     globalStore.addNotification({
-      message: 'Only space creator, or group admin, can remove from group',
+      message: 'space.onlyCreatorOrAdminCanRemoveFromGroup',
       type: 'danger'
     })
   }
@@ -183,18 +185,18 @@ const removeSpaceGroup = async (group) => {
 dialog.share.wide(v-if="props.visible" :open="props.visible" @click.left.stop="closeDialogs" ref="dialog" :style="{'max-height': state.dialogHeight + 'px'}" :class="{overflow: !dialogIsVisible}")
   section.title-section
     .row.title-row
-      p Share
+      p {{ t('share.title') }}
       .row
         //- privacy picker
         PrivacyButton(:privacyPickerIsVisible="state.privacyPickerIsVisible" :showShortName="true" :isSmallButton="true" @togglePrivacyPickerIsVisible="togglePrivacyPickerIsVisible" @closeDialogs="closeDialogs")
         //- users
         .button-wrap
           button.small-button(@click.stop="toggleSpaceUsersIsVisible" :class="{active: state.spaceUsersIsVisible}")
-            span Users
+            span {{ t('share.users') }}
           SpaceUsers(:visible="state.spaceUsersIsVisible")
         //- rss
         .button-wrap(v-if="spaceIsRemote")
-          button.small-button(@click.left.stop="toggleRssFeedsIsVisible" :class="{ active: state.rssFeedsIsVisible }" title="RSS Feeds")
+          button.small-button(@click.left.stop="toggleRssFeedsIsVisible" :class="{ active: state.rssFeedsIsVisible }" :title="t('share.rssFeeds')")
             span RSS
           RssFeeds(:visible="state.rssFeedsIsVisible")
 
@@ -202,12 +204,12 @@ dialog.share.wide(v-if="props.visible" :open="props.visible" @click.left.stop="c
     section
       //- Group Picker
       .row.button-wrap(v-if="isSpaceMember")
-        button.group-button(title="Add to Group" :class="{active: state.addToGroupIsVisible}" @click.left.prevent.stop="toggleAddToGroupIsVisible" @keydown.stop.enter="toggleAddToGroupIsVisible")
+        button.group-button(:title="t('space.addToGroup')" :class="{active: state.addToGroupIsVisible}" @click.left.prevent.stop="toggleAddToGroupIsVisible" @keydown.stop.enter="toggleAddToGroupIsVisible")
           img.icon.group(src="@/assets/group.svg")
           template(v-if="spaceGroups.length")
             GroupLabel(v-for="spaceGroup in spaceGroups" :key="spaceGroup.id" :group="spaceGroup" :showName="true")
           template(v-else)
-            span Add to Group
+            span {{ t('space.addToGroup') }}
         AddToGroup(:visible="state.addToGroupIsVisible" @selectGroup="toggleSpaceGroup" :groups="userGroups" :selectedGroups="spaceGroups" @closeDialogs="closeDialogs")
 
       //- Invite
@@ -220,12 +222,12 @@ dialog.share.wide(v-if="props.visible" :open="props.visible" @click.left.stop="c
         //- Embed
         .button-wrap
           button(@click.left.stop="toggleEmbedIsVisible" :class="{ active: state.embedIsVisible }")
-            span Embed
+            span {{ t('share.embed') }}
           Embed(:visible="state.embedIsVisible")
       details(@toggle="updateDialogHeight")
-        summary Spread the Word
+        summary {{ t('share.spreadWord') }}
         section.subsection
-          p I don't have the resources of a VC backed company, so when you tell a friend about Kinopio, or share spaces at work, it really helps.
+          p {{ t('share.helpDescription') }}
           //- p Your voice is the water that grows this seedling.
           p – Piri
           p
@@ -236,10 +238,10 @@ dialog.share.wide(v-if="props.visible" :open="props.visible" @click.left.stop="c
   template(v-else)
     section
       p
-        span To share or invite collaborators,
-        span.badge.info you need to Sign Up or In
-        span for your spaces to be synced and accessible anywhere.
-      button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+        span {{ t('share.signUpPrefix') }}
+        span.badge.info {{ t('share.signUpRequired') }}
+        span {{ t('share.signUpSuffix') }}
+      button(@click.left="triggerSignUpOrInIsVisible") {{ t('share.signUpOrIn') }}
 
 </template>
 

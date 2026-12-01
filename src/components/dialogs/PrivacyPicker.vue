@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -9,6 +10,8 @@ import { useGroupStore } from '@/stores/useGroupStore'
 import PrivacyIcon from '@/components/PrivacyIcon.vue'
 import privacy from '@/data/privacy.js'
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -58,15 +61,11 @@ const privacyStates = computed(() => {
   }
 })
 const privacyStateName = (privacyState) => {
-  const name = privacyState.friendlyName || privacyState.name
-  return utils.capitalizeFirstLetter(name)
+  return t(`privacy.${privacyState.name}`)
 }
 const privacyStateDescription = (privacyState) => {
-  let description = privacyState.description
-  if (currentSpaceIsInGroup.value) {
-    description = privacyState.descriptionGroup
-  }
-  return utils.capitalizeFirstLetter(description)
+  const suffix = currentSpaceIsInGroup.value ? 'GroupDescription' : 'Description'
+  return t(`privacy.${privacyState.name}${suffix}`)
 }
 const privacyStateIsActive = (privacyState) => {
   const currentPrivacy = spaceStore.privacy
@@ -97,8 +96,8 @@ dialog.narrow.privacy-picker(v-if="props.visible" :open="props.visible" @click.l
           p.description {{ privacyStateDescription(privacyState) }}
   section(v-if="!currentUserIsSignedIn")
     p.badge.info
-      span Sign Up or In to make your spaces public
-    button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+      span {{ t('privacy.signUpPrompt') }}
+    button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
 </template>
 
 <style lang="stylus" scoped>

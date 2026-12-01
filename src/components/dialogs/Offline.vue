@@ -1,11 +1,14 @@
 <script setup>
 import { reactive, computed, onMounted, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import cache from '@/cache.js'
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
@@ -33,8 +36,7 @@ const currentUserIsSignedIn = computed(() => {
   return Boolean(userStore.getUserIsSignedIn)
 })
 const pluralChanges = computed(() => {
-  const condition = state.queue.length !== 1
-  return utils.pluralize('change', condition)
+  return t('offline.changesToSync', { count: state.queue.length })
 })
 const refreshBrowser = () => {
   window.location.reload()
@@ -45,21 +47,21 @@ const refreshBrowser = () => {
 dialog.narrow.offline(v-if="visible" :open="visible" ref="dialogElement")
   section.title-section
     .row.title-row
-      p Offline
+      p {{ t('offline.title') }}
       span
-        button.small-button(@click.left="refreshBrowser" title="Refresh")
+        button.small-button(@click.left="refreshBrowser" :title="t('notifications.refresh')")
           img.refresh.icon(src="@/assets/refresh.svg")
   section
     .row
-      p Kinopio works offline
+      p {{ t('offline.worksOffline') }}
     section.subsection(v-if="currentUserIsSignedIn")
-      p Your changes are saved locally, and will sync up when you're back online
+      p {{ t('offline.changesSyncDescription') }}
       p
         span.badge.info
           img.icon.offline(src="@/assets/offline.svg")
           span {{state.queue.length}} {{pluralChanges}} to sync
     section.subsection(v-else)
-      p Your changes are saved locally
+      p {{ t('offline.changesSavedLocally') }}
 </template>
 
 <style lang="stylus" scoped>

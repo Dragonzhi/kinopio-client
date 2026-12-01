@@ -397,7 +397,7 @@ const lockingAnimationFrame = (timestamp) => {
 const notifyPressAndHoldToDrag = () => {
   const hasNotified = globalStore.hasNotifiedPressAndHoldToDrag
   if (!hasNotified) {
-    globalStore.addNotification({ message: 'Press and hold to drag', icon: 'press-and-hold' })
+    globalStore.addNotification({ message: 'notifications.pressAndHoldToDrag', icon: 'press-and-hold' })
   }
   globalStore.hasNotifiedPressAndHoldToDrag = true
 }

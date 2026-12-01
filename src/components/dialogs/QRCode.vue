@@ -1,11 +1,14 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 
 import utils from '@/utils.js'
 
 import { generate } from 'lean-qr/nano'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 
@@ -36,7 +39,7 @@ const updateQR = async () => {
 <template lang="pug">
 dialog.narrow.qr-code(v-if="props.visible" :open="props.visible" @click.left.stop ref="dialogElement")
   section.title-section
-    p Scan QR Code
+    p {{ t('share.scanQrCode') }}
   section
     canvas#qr(ref="qrElement")
     section.subsection

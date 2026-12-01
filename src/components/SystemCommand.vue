@@ -30,7 +30,7 @@ const clickCommand = async () => {
     globalStore.triggerTemplatesIsVisible()
   } else if (newSpace) {
     spaceStore.createSpace()
-    globalStore.addNotification({ message: 'New space created (N)', icon: 'add', type: 'success' })
+    globalStore.addNotification({ message: 'notifications.newSpaceCreated', icon: 'add', type: 'success' })
     globalStore.triggerSpaceDetailsInfoIsVisible()
   } else if (apps) {
     globalStore.triggerAppsAndExtensionsIsVisible()
