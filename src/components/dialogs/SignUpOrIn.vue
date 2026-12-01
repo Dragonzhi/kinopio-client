@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
@@ -24,6 +25,7 @@ const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
 const broadcastStore = useBroadcastStore()
 const themeStore = useThemeStore()
+const { t } = useI18n()
 
 let shouldLoadLastSpace
 let sessionToken
@@ -242,7 +244,7 @@ const signIn = async (event) => {
   state.loading.signUpOrIn = false
   if (isSuccess(response)) {
     globalStore.isLoadingSpace = true
-    globalStore.addNotification({ message: 'Signing In…' })
+    globalStore.addNotification({ message: 'auth.signingIn' })
     userStore.initializeUserState(result)
     // update edited local spaces to remote user
     await removeUneditedSpace('Hello Kinopio')
@@ -282,8 +284,8 @@ const isSuccess = (response) => {
 const notifySignedIn = () => {
   state.loading.signUpOrIn = false
   globalStore.closeAllDialogs()
-  globalStore.removeNotificationByMessage('Signing In…')
-  globalStore.addNotification({ message: 'Signed In', type: 'success' })
+  globalStore.removeNotificationByMessage('auth.signingIn')
+  globalStore.addNotification({ message: 'auth.signedIn', type: 'success' })
   globalStore.currentUserIsInvitedButCannotEditCurrentSpace = false
 }
 const notifyIsJoiningGroup = () => {
@@ -382,42 +384,42 @@ const addCollaboratorToInvitedSpaces = async () => {
 dialog.narrow.sign-up-or-in(v-if="props.visible" :open="props.visible")
   section.title-section
     .segmented-buttons
-      button(@click.left="showSignUpVisible" :class="{active : state.signUpVisible}") Sign Up
-      button(@click.left="hideSignUpVisible" :class="{active : !state.signUpVisible}") Sign In
+      button(@click.left="showSignUpVisible" :class="{active : state.signUpVisible}") {{ t('auth.signUp') }}
+      button(@click.left="hideSignUpVisible" :class="{active : !state.signUpVisible}") {{ t('auth.signIn') }}
 
   //- Sign Up
   section(v-if="state.signUpVisible")
-    p Create an account to share your spaces and access them anywhere
+    p {{ t('auth.description') }}
     p(v-if="groupToJoinOnLoad")
-      span.badge.info Sign up to join group
+      span.badge.info {{ t('auth.signUpToJoinGroup') }}
     form(@submit.prevent="signUp")
-      input(ref="emailElement" name="email" type="email" autocomplete="email" placeholder="Email" required v-model="state.email" @input="clearErrors")
-      .badge.info(v-if="state.error.accountAlreadyExists") An account with this email already exists, Sign In instead
-      input(type="password" name="password" placeholder="Password" required @input="clearErrors" v-model="state.password")
-      input(type="password" name="password" placeholder="Confirm Password" required @input="clearErrors")
-      .badge.danger(v-if="state.error.passwordMatch") Passwords must match
-      .badge.danger(v-if="state.error.passwordMatchesEmail") Password can't be from your email
-      .badge.danger(v-if="state.error.passwordTooShort") Password must be longer than 4 characters
-      .badge.danger(v-if="state.error.tooManyAttempts") Too many attempts, try again in 10 minutes
-      .badge.danger(v-if="state.error.unknownServerError") (シ_ _)シ Something went wrong, Please try again or contact support
-      .badge.danger(v-if="state.error.passwordIsExposed") Password has been exposed in another company's data breach, try a different password
+      input(ref="emailElement" name="email" type="email" autocomplete="email" :placeholder="t('auth.email')" required v-model="state.email" @input="clearErrors")
+      .badge.info(v-if="state.error.accountAlreadyExists") {{ t('errors.accountAlreadyExists') }}
+      input(type="password" name="password" :placeholder="t('auth.password')" required @input="clearErrors" v-model="state.password")
+      input(type="password" name="password" :placeholder="t('auth.confirmPassword')" required @input="clearErrors")
+      .badge.danger(v-if="state.error.passwordMatch") {{ t('errors.passwordMatch') }}
+      .badge.danger(v-if="state.error.passwordMatchesEmail") {{ t('errors.passwordMatchesEmail') }}
+      .badge.danger(v-if="state.error.passwordTooShort") {{ t('errors.passwordTooShort') }}
+      .badge.danger(v-if="state.error.tooManyAttempts") {{ t('errors.tooManyAttempts') }}
+      .badge.danger(v-if="state.error.unknownServerError") {{ t('errors.somethingWentWrong') }}
+      .badge.danger(v-if="state.error.passwordIsExposed") {{ t('errors.passwordExposed') }}
       button(name="signUp" type="submit" :class="{active : state.loading.signUpOrIn}" tabindex="0")
-        span Sign Up
+        span {{ t('auth.signUp') }}
         Loader(:visible="state.loading.signUpOrIn")
 
   //- Sign In
   section(v-else)
-    p Welcome back
+    p {{ t('auth.welcomeBack') }}
     p(v-if="groupToJoinOnLoad")
-      span.badge.info Sign in to join group
+      span.badge.info {{ t('auth.signInToJoinGroup') }}
     form(@submit.prevent="signIn")
-      input.email(ref="emailElement" name="email" type="email" autocomplete="email" placeholder="Email" required v-model="state.email" @input="clearErrors")
-      input(type="password" name="password" placeholder="Password" required v-model="state.password" @input="clearErrors")
-      .badge.danger(v-if="state.error.unknownServerError") (シ_ _)シ Something went wrong, Please try again or contact support
-      .badge.danger(v-if="state.error.signInCredentials") Incorrect email or password
-      .badge.danger(v-if="state.error.tooManyAttempts") Too many attempts, try again in 10 minutes
+      input.email(ref="emailElement" name="email" type="email" autocomplete="email" :placeholder="t('auth.email')" required v-model="state.email" @input="clearErrors")
+      input(type="password" name="password" :placeholder="t('auth.password')" required v-model="state.password" @input="clearErrors")
+      .badge.danger(v-if="state.error.unknownServerError") {{ t('errors.somethingWentWrong') }}
+      .badge.danger(v-if="state.error.signInCredentials") {{ t('errors.incorrectEmailOrPassword') }}
+      .badge.danger(v-if="state.error.tooManyAttempts") {{ t('errors.tooManyAttempts') }}
       button(name="signIn" type="submit" :class="{active : state.loading.signUpOrIn}" tabindex="0")
-        span Sign In
+        span {{ t('auth.signIn') }}
         Loader(:visible="state.loading.signUpOrIn")
 
   //- Privacy Policy
@@ -425,24 +427,24 @@ dialog.narrow.sign-up-or-in(v-if="props.visible" :open="props.visible")
     .button-wrap
       a(href="https://kinopio.club/help/privacy-policy")
         button
-          span Privacy Policy and TOS{{' '}}
+          span {{ t('auth.privacyPolicyAndTos') }}{{' '}}
           img.icon.visit(src="@/assets/visit.svg")
 
   //- Forgot Password
   section.forgot-password(v-else)
     button(@click.left="toggleResetVisible" :class="{active : state.resetVisible}")
-      span Forgot Password?
+      span {{ t('auth.forgotPassword') }}
     div(v-show="state.resetVisible")
       form.reset-form(@submit.prevent="resetPassword")
-        input(type="email" placeholder="Email" required @input="clearErrors")
+        input(type="email" :placeholder="t('auth.email')" required @input="clearErrors")
         button(type="submit" :class="{active : state.loading.resetPassword || state.resetSuccess}")
-          span Reset Password
+          span {{ t('auth.resetPassword') }}
           Loader(:visible="state.loading.resetPassword")
-      .badge.danger(v-if="state.error.resetUserEmailNotFound") A user with that that email address wasn't found. Try another?
-      .badge.danger(v-if="state.error.tooManyAttempts") Too many attempts, try again in 10 minutes
+      .badge.danger(v-if="state.error.resetUserEmailNotFound") {{ t('errors.resetEmailNotFound') }}
+      .badge.danger(v-if="state.error.tooManyAttempts") {{ t('errors.tooManyAttempts') }}
       //- sucesss
-      .badge.success(v-if="state.resetSuccess") Password Reset Email Sent
-      p.success-message(v-if="state.resetSuccess") If you don't see the email, please check your spam folder, or contact support
+      .badge.success(v-if="state.resetSuccess") {{ t('auth.passwordResetEmailSent') }}
+      p.success-message(v-if="state.resetSuccess") {{ t('auth.passwordResetEmailHelp') }}
 </template>
 
 <style lang="stylus">

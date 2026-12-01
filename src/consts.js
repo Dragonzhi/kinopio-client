@@ -55,7 +55,7 @@ export default {
   moderatorUserId: 'euGhpBrR9eBcjKnK16C_g',
   uploadPlaceholder: '⬬⬭',
   itemTypesWithPositions: ['boxes', 'cards', 'lists', 'lines'],
-  nameDateFormat: 'MMMM D, YYYY', // August 16, 2025
+  nameDateFormat: 'll', // localized date, e.g. August 16, 2025
   isStaticPrerenderingPage: env.SSR,
   lineInfoOffset: 11,
   listPadding: 8,

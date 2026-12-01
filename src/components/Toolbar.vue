@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -7,6 +8,8 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import DrawingToolbar from '@/components/DrawingToolbar.vue'
 import ToolbarTooltip from '@/components/dialogs/ToolbarTooltip.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -63,9 +66,9 @@ const toggleToolbar = (value) => {
 }
 const DrawingLabel = computed(() => {
   if (globalStore.drawingEraserIsActive) {
-    return 'Eraser (E)'
+    return t('toolbar.eraserWithShortcut', { shortcut: 'E' })
   } else {
-    return 'Drawing (D)'
+    return t('toolbar.drawingWithShortcut', { shortcut: 'D' })
   }
 })
 
@@ -102,13 +105,13 @@ nav#toolbar.toolbar(v-if="visible")
         @mouseleave="cancelTooltip"
       )
         button(
-          aria-label="Draw Box (B)"
+          :aria-label="t('toolbar.drawBoxWithShortcut', { shortcut: 'B' })"
           :class="{ active: toolbarIsBox, 'translucent-button': !shouldIncreaseUIContrast }"
           @click="toggleToolbar('box')"
         )
           img.icon.box-icon(src="@/assets/box.svg")
         .label-badge.toolbar-badge-wrap.jiggle.label-badge-box(v-if="toolbarIsBox")
-          span Draw Box (B)
+          span {{ t('toolbar.drawBoxWithShortcut', { shortcut: 'B' }) }}
         ToolbarTooltip(:visible="state.tooltipIsVisible.box" tool="box")
 
       //- List
@@ -117,13 +120,13 @@ nav#toolbar.toolbar(v-if="visible")
         @mouseleave="cancelTooltip"
       )
         button(
-          aria-label="Draw List (L)"
+          :aria-label="t('toolbar.drawListWithShortcut', { shortcut: 'L' })"
           :class="{ active: toolbarIsList, 'translucent-button': !shouldIncreaseUIContrast }"
           @click="toggleToolbar('list')"
         )
           img.icon.list-icon(src="@/assets/list.svg")
         .label-badge.toolbar-badge-wrap.jiggle.label-badge-box(v-if="toolbarIsList")
-          span Draw List (L)
+          span {{ t('toolbar.drawListWithShortcut', { shortcut: 'L' }) }}
         ToolbarTooltip(:visible="state.tooltipIsVisible.list" tool="list")
 
       //- Line
@@ -132,13 +135,13 @@ nav#toolbar.toolbar(v-if="visible")
         @mouseleave="cancelTooltip"
       )
         button(
-          aria-label="Add Line Divider (-)"
+          :aria-label="t('toolbar.addLineDividerWithShortcut', { shortcut: '-' })"
           :class="{ active: toolbarIsLine, 'translucent-button': !shouldIncreaseUIContrast }"
           @click="toggleToolbar('line')"
         )
           img.icon.line-icon(src="@/assets/line.svg")
         .label-badge.toolbar-badge-wrap.jiggle.label-badge-box(v-if="toolbarIsLine")
-          span Add Line Divider (-)
+          span {{ t('toolbar.addLineDividerWithShortcut', { shortcut: '-' }) }}
         ToolbarTooltip(:visible="state.tooltipIsVisible.line" tool="line")
 
       //- Drawing
@@ -147,7 +150,7 @@ nav#toolbar.toolbar(v-if="visible")
         @mouseleave="cancelTooltip"
       )
         button.drawing-button(
-          aria-label="Drawing (D)"
+          :aria-label="t('toolbar.drawingWithShortcut', { shortcut: 'D' })"
           :class="{ active: toolbarIsDrawing, 'translucent-button': !shouldIncreaseUIContrast }"
           @click="toggleToolbar('drawing')"
         )

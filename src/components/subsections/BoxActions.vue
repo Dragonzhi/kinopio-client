@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useBoxStore } from '@/stores/useBoxStore'
@@ -13,6 +14,8 @@ import FontPicker from '@/components/dialogs/FontPicker.vue'
 import utils from '@/utils.js'
 
 import uniq from 'lodash-es/uniq'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const boxStore = useBoxStore()
@@ -107,7 +110,7 @@ const toggleShouldShowMultipleSelectedBoxActions = async () => {
 // items (boxes only)
 
 const items = computed(() => props.boxes.map(box => ({ ...box, isBox: true })))
-const label = 'BOX'
+const label = computed(() => t('box.label'))
 
 // update name (headers)
 
@@ -263,9 +266,9 @@ section.subsection.style-actions(
       //- h1/h2
       .button-wrap.header-buttons-wrap(:class="{ 'header-is-active': isHeaderSelected }")
         .segmented-buttons
-          button(:disabled="!canEditAll" @click="toggleHeader('h1Pattern')" :class="{ active: isH1 }" title="Header 1")
+          button(:disabled="!canEditAll" @click="toggleHeader('h1Pattern')" :class="{ active: isH1 }" :title="t('common.header1')")
             span h1
-          button(:disabled="!canEditAll" @click="toggleHeader('h2Pattern')" :class="{ active: isH2 }" title="Header 2")
+          button(:disabled="!canEditAll" @click="toggleHeader('h2Pattern')" :class="{ active: isH2 }" :title="t('common.header2')")
             span h2
         //- Fonts
         button.toggle-fonts-button.small-button(:disabled="!canEditAll" v-if="isHeaderSelected" @click.stop="toggleFontPickerIsVisible" :class="{ active: state.fontPickerIsVisible }")
@@ -273,7 +276,7 @@ section.subsection.style-actions(
         FontPicker(:visible="state.fontPickerIsVisible" :boxes="boxes" @selectFont="updateHeaderFont" @selectFontSize="udpateHeaderFontSize")
       //- Color
       .button-wrap(v-if="!colorIsHidden" @click.left.stop="toggleColorPickerIsVisible")
-        button.change-color(:disabled="!canEditAll" :class="{active: state.colorPickerIsVisible}" title="Color")
+        button.change-color(:disabled="!canEditAll" :class="{active: state.colorPickerIsVisible}" :title="t('common.color')")
           .current-color(:style="{ background: color }")
         ColorPicker(
           :currentColor="color"
@@ -284,20 +287,20 @@ section.subsection.style-actions(
         )
       //- Box Fill
       .segmented-buttons
-        button(:class="{active: boxFillIsFilled}" @click="updateBoxFill('filled')" title="Solid Fill Box")
+        button(:class="{active: boxFillIsFilled}" @click="updateBoxFill('filled')" :title="t('box.solidFill')")
           img.icon.box-icon(src="@/assets/box-filled.svg")
-        button(:class="{active: boxFillIsEmpty}" @click="updateBoxFill('empty')" title="No Fill Box")
+        button(:class="{active: boxFillIsEmpty}" @click="updateBoxFill('empty')" :title="t('box.noFill')")
           img.icon.box-icon(src="@/assets/box-empty.svg")
       //- Lock
       .button-wrap
-        button(:disabled="!canEditAll || lockedIsDisabled" @click="toggleIsLocked" :class="{active: isLocked}" title="Lock to Background")
+        button(:disabled="!canEditAll || lockedIsDisabled" @click="toggleIsLocked" :class="{active: isLocked}" :title="t('common.lockToBackground')")
           img.icon(src="@/assets/lock.svg")
 
   template(v-else)
     .subsection-horizontal-label(@click="toggleShouldShowMultipleSelectedBoxActions")
       span {{ label }}
 
-  .collapse-expand-button-wrap.inline-button-wrap(v-if="props.collapseExpandIsVisible" @click="toggleShouldShowMultipleSelectedBoxActions" title="Toggle Box Options")
+  .collapse-expand-button-wrap.inline-button-wrap(v-if="props.collapseExpandIsVisible" @click="toggleShouldShowMultipleSelectedBoxActions" :title="t('box.toggleOptions')")
     button.small-button.inline-button(:class="{active: shouldShowMultipleSelectedBoxActions || isHoverVisible}")
       img.icon.down-arrow(src="@/assets/down-arrow.svg")
 </template>

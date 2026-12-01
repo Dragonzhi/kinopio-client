@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -10,6 +11,8 @@ import { useUserStore } from '@/stores/useUserStore'
 
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -473,41 +476,41 @@ const yDistancesBetween = (items) => {
 .align-and-distribute(v-if="visible")
   .segmented-buttons(v-if="shouldHideMoreOptions")
     //- |o
-    button(title="Align Left and Distribute" :disabled="!canEdit" @click.left="alignLeft" :class="{active: isLeftAligned}")
+    button(:title="t('align.leftAndDistribute')" :disabled="!canEdit" @click.left="alignLeft" :class="{active: isLeftAligned}")
       img.icon(src="@/assets/align-left-distributed.svg")
     //- ⎺o
-    button(title="Align Top and Distribute" :disabled="!canEdit" @click.left="alignTop" :class="{active: isTopAligned}")
+    button(:title="t('align.topAndDistribute')" :disabled="!canEdit" @click.left="alignTop" :class="{active: isTopAligned}")
       img.icon.align-top(src="@/assets/align-left-distributed.svg")
-    button(title="More Options" :disabled="!canEdit" @click.left="toggleMoreOptionsIsVisible" :class="{active: moreOptionsIsVisible}")
+    button(:title="t('common.moreOptions')" :disabled="!canEdit" @click.left="toggleMoreOptionsIsVisible" :class="{active: moreOptionsIsVisible}")
       img.icon.down-arrow(src="@/assets/down-arrow.svg")
 
   //- More Options
   .more-options(v-if="visible && !shouldHideMoreOptions")
     .segmented-buttons.first-row
       //- |o
-      button(title="Align Left" :disabled="!canEdit" @click.left="alignLeft" :class="{active: isLeftAligned}")
+      button(:title="t('align.left')" :disabled="!canEdit" @click.left="alignLeft" :class="{active: isLeftAligned}")
         img.icon(src="@/assets/align-left.svg")
       //- o|o
-      button(title="Center Horizontally" :disabled="!canEdit" @click.left="centerHorizontally" :class="{active: isCenteredHorizontally}")
+      button(:title="t('align.centerHorizontally')" :disabled="!canEdit" @click.left="centerHorizontally" :class="{active: isCenteredHorizontally}")
         img.icon(src="@/assets/center-horizontally.svg")
       //- o|
-      button(title="Align Right" :disabled="!canEdit" @click.left="alignRight" :class="{active: isRightAligned}")
+      button(:title="t('align.right')" :disabled="!canEdit" @click.left="alignRight" :class="{active: isRightAligned}")
         img.icon.align-right(src="@/assets/align-left.svg")
       //- | o |
-      button(title="Distribute Horizontally" :disabled="isDistributeDisabled" @click.left="distributeHorizontally" :class="{active: isDistributedHorizontally}")
+      button(:title="t('align.distributeHorizontally')" :disabled="isDistributeDisabled" @click.left="distributeHorizontally" :class="{active: isDistributedHorizontally}")
         img.icon(src="@/assets/distribute-horizontally.svg")
     .segmented-buttons.last-row
       //- ⎺o
-      button(title="Align Top" :disabled="!canEdit" @click.left="alignTop" :class="{active: isTopAligned}")
+      button(:title="t('align.top')" :disabled="!canEdit" @click.left="alignTop" :class="{active: isTopAligned}")
         img.icon.align-top(src="@/assets/align-left.svg")
       //- o-o
-      button(title="Center Vertically" :disabled="!canEdit" @click.left="centerVertically" :class="{active: isCenteredVertically}")
+      button(:title="t('align.centerVertically')" :disabled="!canEdit" @click.left="centerVertically" :class="{active: isCenteredVertically}")
         img.icon.center-vertically(src="@/assets/center-horizontally.svg")
       //- _o
-      button(title="Align Bottom" :disabled="!canEdit" @click.left="alignBottom" :class="{active: isBottomAligned}")
+      button(:title="t('align.bottom')" :disabled="!canEdit" @click.left="alignBottom" :class="{active: isBottomAligned}")
         img.icon.align-bottom(src="@/assets/align-left.svg")
       //- ⎺ o _
-      button(title="Distribute Vertically" :disabled="isDistributeDisabled" @click.left="distributeVertically" :class="{active: isDistributedVertically}")
+      button(:title="t('align.distributeVertically')" :disabled="isDistributeDisabled" @click.left="distributeVertically" :class="{active: isDistributedVertically}")
         img.icon.distribute-vertically(src="@/assets/distribute-horizontally.svg")
 </template>
 

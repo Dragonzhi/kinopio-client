@@ -11,6 +11,7 @@ import { useApiStore } from '@/stores/useApiStore'
 
 import consts from './consts.js'
 import utils from './utils.js'
+import i18n from './i18n'
 
 // ensures space will load properly after
 const resetStoresForStaticPage = () => {
@@ -42,7 +43,7 @@ const router = {
       component: () => import('./views/Add.vue'),
       beforeEnter: (to, from, next) => {
         const globalStore = useGlobalStore()
-        window.document.title = 'Add Card'
+        window.document.title = i18n.global.t('add.pageTitle')
         globalStore.isAddPage = true
         next()
       }
@@ -244,7 +245,7 @@ const router = {
         }
         globalStore.isLoadingSpace = true
         if (!spaceId) {
-          globalStore.addNotification({ message: 'Invalid invite URL', type: 'danger' })
+          globalStore.addNotification({ message: 'errors.invalidInviteUrl', type: 'danger' })
           next()
           return
         }
@@ -259,7 +260,7 @@ const router = {
           inviteToReadOnly({ spaceId, readOnlyKey })
         // error
         } else {
-          globalStore.addNotification({ message: 'Invalid invite URL', type: 'danger' })
+          globalStore.addNotification({ message: 'errors.invalidInviteUrl', type: 'danger' })
         }
         // load space
         next()
@@ -304,14 +305,14 @@ const inviteToEdit = async ({ spaceId, collaboratorKey }) => {
   try {
     await apiStore.addSpaceCollaborator({ spaceId, collaboratorKey })
     globalStore.spaceUrlToLoad = `${consts.kinopioDomain()}/${spaceId}`
-    globalStore.addNotification({ message: 'You can now edit this space', type: 'success' })
+    globalStore.addNotification({ message: 'notifications.canNowEditSpace', type: 'success' })
     globalStore.addToSpaceCollaboratorKeys({ spaceId, collaboratorKey })
   } catch (error) {
     console.error('🚒 inviteToEdit', error)
     if (error.status === 401) {
-      globalStore.addNotification({ message: 'Space could not be found, or your invite was invalid', type: 'danger' })
+      globalStore.addNotification({ message: 'notifications.spaceNotFoundOrInvalidInvite', type: 'danger' })
     } else {
-      globalStore.addNotification({ message: '(シ_ _)シ Something went wrong, Please try again or contact support', type: 'danger' })
+      globalStore.addNotification({ message: 'errors.somethingWentWrong', type: 'danger' })
     }
   }
 }

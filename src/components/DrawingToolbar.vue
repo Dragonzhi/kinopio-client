@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -9,6 +10,8 @@ import { useApiStore } from '@/stores/useApiStore'
 import ColorPicker from '@/components/dialogs/ColorPicker.vue'
 import BrushSizePicker from '@/components/dialogs/BrushSizePicker.vue'
 import ClearDrawingConfirmation from '@/components/dialogs/ClearDrawingConfirmation.vue'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -110,14 +113,14 @@ const clearDrawing = () => {
   .segmented-buttons
     //- color
     button.change-color(
-      title="Color (C)"
+      :title="t('toolbar.colorWithShortcut', { shortcut: 'C' })"
       :class="{ active: state.colorPickerIsVisible, 'translucent-button': !shouldIncreaseUIContrast }"
       @click.left="toggleColorPickerIsVisible"
     )
       .current-color(:style="{backgroundColor: drawingColor}")
     //- size
     button.size-button(
-      title="Size (S)"
+      :title="t('toolbar.sizeWithShortcut', { shortcut: 'S' })"
       :class="{ active: state.brushSizePickerIsVisible, 'translucent-button': !shouldIncreaseUIContrast }"
       @click.left="toggleBrushSizePickerIsVisible"
     )
@@ -125,7 +128,7 @@ const clearDrawing = () => {
       span {{currentBrushSizeUppercase}}
     //- eraser
     button(
-      title="Eraser (E)"
+      :title="t('toolbar.eraserWithShortcut', { shortcut: 'E' })"
       :class="{ active: drawingEraserIsActive, 'translucent-button': !shouldIncreaseUIContrast }"
       @click.left="toggleEraser"
     )
@@ -133,7 +136,7 @@ const clearDrawing = () => {
     //- clear drawing
     button(
       :class="{ active: state.clearDrawingConfirmationIsVisible, 'translucent-button': !shouldIncreaseUIContrast }"
-      title="Clear Drawing"
+      :title="t('toolbar.clearDrawing')"
       @click.left.stop="toggleClearDrawingConfirmationIsVisible"
     )
       img.icon.remove(src="@/assets/remove.svg")

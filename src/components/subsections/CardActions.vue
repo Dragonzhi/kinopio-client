@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -21,6 +22,8 @@ import consts from '@/consts.js'
 
 import uniq from 'lodash-es/uniq'
 import { nanoid } from 'nanoid'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -120,7 +123,7 @@ const items = computed(() => {
   return props.cards.map(card => ({ ...card, isCard: true }))
 })
 
-const label = 'CARD'
+const label = computed(() => t('card.label'))
 
 // update name
 
@@ -417,9 +420,9 @@ section.subsection.style-actions(
     //- h1/h2
     .button-wrap.header-buttons-wrap(:class="{ 'header-is-active': isHeaderSelected, 'is-box-details': isBoxDetails }")
       .segmented-buttons
-        button(:disabled="!canEditAll" @click="toggleHeader('h1Pattern')" :class="{ active: isH1 }" title="Header 1")
+        button(:disabled="!canEditAll" @click="toggleHeader('h1Pattern')" :class="{ active: isH1 }" :title="t('common.header1')")
           span h1
-        button(:disabled="!canEditAll" @click="toggleHeader('h2Pattern')" :class="{ active: isH2 }" title="Header 2")
+        button(:disabled="!canEditAll" @click="toggleHeader('h2Pattern')" :class="{ active: isH2 }" :title="t('common.header2')")
           span h2
       //- Fonts
       button.toggle-fonts-button.small-button(:disabled="!canEditAll" v-if="isHeaderSelected" @click.stop="toggleFontPickerIsVisible" :class="{ active: state.fontPickerIsVisible }")
@@ -428,16 +431,16 @@ section.subsection.style-actions(
     //- Tag
     .button-wrap
       button(:disabled="!canEditAll" @click.left.stop="toggleTagPickerIsVisible" :class="{ active: state.tagPickerIsVisible }")
-        span Tag
+        span {{ t('tag.label') }}
       TagPickerStyleActions(:visible="state.tagPickerIsVisible" :cards="props.cards" :tagNamesInCard="tagNamesInCard")
     //- Frame
     .button-wrap
       button(:disabled="!canEditAll" @click.left.stop="toggleFramePickerIsVisible" :class="{ active: state.framePickerIsVisible || isFrames }")
-        span Frame
+        span {{ t('card.frame') }}
       FramePicker(:visible="state.framePickerIsVisible" :cards="props.cards")
     //- Color
     .button-wrap(@click.left.stop="toggleColorPickerIsVisible")
-      button.change-color(:disabled="!canEditAll" :class="{active: state.colorPickerIsVisible}" title="Color")
+      button.change-color(:disabled="!canEditAll" :class="{active: state.colorPickerIsVisible}" :title="t('common.color')")
         .current-color(:style="{ background: color }")
       ColorPicker(
         :currentColor="color"
@@ -449,14 +452,14 @@ section.subsection.style-actions(
       )
     //- Lock
     .button-wrap
-      button(:disabled="!canEditAll || lockedIsDisabled" @click="toggleIsLocked" :class="{active: isLocked}" title="Lock to Background")
+      button(:disabled="!canEditAll || lockedIsDisabled" @click="toggleIsLocked" :class="{active: isLocked}" :title="t('common.lockToBackground')")
         img.icon(src="@/assets/lock.svg")
     //- Comment
-    .button-wrap(title="Turn into Comment")
+    .button-wrap(:title="t('card.turnIntoComment')")
       button(:disabled="isNotCollaborator" @click="toggleIsComment" :class="{active: isComment}")
         img.icon.comment(src="@/assets/comment.svg")
     .button-wrap
-      button(title="Add @User or @Date" @click.stop="toggleAtMentionPickerIsVisible" :class="{active: state.atMentionPickerIsVisible}")
+      button(:title="t('card.addUserOrDateMention')" @click.stop="toggleAtMentionPickerIsVisible" :class="{active: state.atMentionPickerIsVisible}")
         span @
       AtMentionPicker(
         :visible="state.atMentionPickerIsVisible"
@@ -469,8 +472,8 @@ section.subsection.style-actions(
 
     //- Counter
     .button-wrap
-      button(:class="{active: countersIsVisible}" :disabled="!canEditSpace" @click="toggleCounterIsVisible" title="Counter")
-        span Vote
+      button(:class="{active: countersIsVisible}" :disabled="!canEditSpace" @click="toggleCounterIsVisible" :title="t('card.counter')")
+        span {{ t('card.vote') }}
 </template>
 
 <style lang="stylus" scoped>

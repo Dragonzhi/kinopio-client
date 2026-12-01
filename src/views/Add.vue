@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onUnmounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -21,6 +22,7 @@ const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 if (consts.isDevelopment()) {
   window.userStore = useUserStore()
@@ -75,7 +77,7 @@ const currentUser = computed(() => userStore.getUserAllState)
 const isAddPage = computed(() => globalStore.isAddPage)
 const inboxUrl = computed(() => `${consts.kinopioDomain()}/inbox`)
 // const selectedSpaceUrl = computed(() => `${consts.kinopioDomain()}/${state.selectedSpaceId}`)
-const textareaPlaceholder = computed(() => 'Add cards to Inbox by typing here, or paste a URL')
+const textareaPlaceholder = computed(() => t('add.placeholder'))
 const name = computed({
   get () {
     return state.newName
@@ -279,13 +281,13 @@ main.add-page
         template(v-if="cardsCreatedIsOverLimit")
           a(:href="kinopioDomain" v-if="isAddPage")
             .badge.danger.button-badge
-              span Upgrade for more{{' '}}
+              span {{ t('add.upgradeForMore') }}{{' '}}
               img.icon.visit(src="@/assets/visit.svg")
           .badge.danger(v-else)
-            span Upgrade for more cards
+            span {{ t('add.upgradeForMoreCards') }}
         //- error: connection
-        .badge.danger(v-if="state.error.unknownServerError || state.error.maxLength") (シ_ _)シ Server error
-        .badge.danger(v-if="state.error.isMissingInboxSpace") Could not find space named Inbox
+        .badge.danger(v-if="state.error.unknownServerError || state.error.maxLength") {{ t('errors.server') }}
+        .badge.danger(v-if="state.error.isMissingInboxSpace") {{ t('add.inboxSpaceNotFound') }}
       //- textarea
       .row
         User(:user="currentUser" :isClickable="false" :hideYouLabel="true")
@@ -311,35 +313,35 @@ main.add-page
         .button-wrap
           button.success(@pointerup="addCard" :disabled="state.error.maxLength || state.error.isMissingInboxSpace")
             img.icon.add-icon(src="@/assets/add.svg")
-            span Add to Inbox
+            span {{ t('add.addToInbox') }}
           .badge.label-badge.enter-badge(v-if="state.keyboardShortcutTipIsVisible")
             span Enter
         img.preview-image(v-if="nameImageUrl" :src="nameImageUrl")
       Transition(name="fadeIn")
         .row(v-if="state.success")
           .badge.success
-            span Added to space
+            span {{ t('add.added') }}
       .row(v-if="isOffline")
         .badge.info
           img.icon.offline(src="@/assets/offline.svg")
-          span Offline
-        span New cards will be saved locally, and sync-ed up once you're back online
+          span {{ t('errors.offline') }}
+        span {{ t('add.offlineSaved') }}
 
   //- sign in
   section(v-if="!currentUserIsSignedIn")
     .row
-      p Sign In to Use Kinopio
+      p {{ t('auth.signInToUse') }}
     form(@submit.prevent="signIn")
-      input(name="email" type="email" placeholder="Email" required v-model="state.email" @input="clearErrors")
-      input(name="password" type="password" placeholder="Password" required v-model="state.password" @input="clearErrors")
+      input(name="email" type="email" :placeholder="t('auth.email')" required v-model="state.email" @input="clearErrors")
+      input(name="password" type="password" :placeholder="t('auth.password')" required v-model="state.password" @input="clearErrors")
       .row
         button(type="submit" :class="{active : state.loading.signIn}")
-          span Sign In
+          span {{ t('auth.signIn') }}
           Loader(:visible="state.loading.signIn")
       .row
-        .badge.danger(v-if="state.error.unknownServerError") (シ_ _)シ Server error
-        .badge.danger(v-if="state.error.signInCredentials") Incorrect email or password
-        .badge.danger(v-if="state.error.tooManyAttempts") Too many attempts, try again in 10 minutes
+        .badge.danger(v-if="state.error.unknownServerError") {{ t('errors.server') }}
+        .badge.danger(v-if="state.error.signInCredentials") {{ t('errors.incorrectEmailOrPassword') }}
+        .badge.danger(v-if="state.error.tooManyAttempts") {{ t('errors.tooManyAttempts') }}
 </template>
 
 <style lang="stylus">

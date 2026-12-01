@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -23,6 +24,7 @@ const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
 const groupStore = useGroupStore()
+const { t } = useI18n()
 
 const maxIterations = 30
 let currentIteration, updatePositionTimer
@@ -196,9 +198,9 @@ const isSpaceMember = computed(() => {
 const removeLabel = computed(() => {
   const isSpaceCollaborator = userStore.getUserIsSpaceCollaborator
   if (isSpaceCollaborator) {
-    return 'Leave'
+    return t('space.leave')
   } else {
-    return 'Remove'
+    return t('space.remove')
   }
 })
 const clearAllFilters = () => {
@@ -407,9 +409,9 @@ dialog.space-details.is-pinnable.wide(v-if="props.visible" :open="props.visible"
         //- New Space
         AddSpaceButton(:parentIsInDialog="true" @closeDialogs="closeDialogs" @addSpace="addSpace" :isSmall="true")
         //- Templates
-        button.small-button(@click="showTemplatesDialog" title="Templates")
+        button.small-button(@click="showTemplatesDialog" :title="t('space.templates')")
           img.icon.templates(src="@/assets/templates.svg")
-          span Templates
+          span {{ t('space.templates') }}
       //- Filters
       .button-wrap
         // no filters

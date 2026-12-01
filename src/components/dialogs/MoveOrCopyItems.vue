@@ -16,6 +16,7 @@ import utils from '@/utils.js'
 import SpacePicker from '@/components/dialogs/SpacePicker.vue'
 import Loader from '@/components/Loader.vue'
 import MinimapCanvas from '@/components/MinimapCanvas.vue'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -26,6 +27,7 @@ const lineStore = useLineStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 
@@ -248,22 +250,12 @@ const text = computed(() => {
 
 // labels
 
-const actionLabel = computed(() => {
-  if (props.actionIsMove) {
-    return 'move'
-  } else {
-    return 'copy'
-  }
-})
-const pluralItem = computed(() => {
-  const condition = itemsCount.value !== 1
-  return utils.pluralize('item', condition)
-})
-const actionLabelCapitalized = computed(() => utils.capitalizeFirstLetter(actionLabel.value))
+const actionLabelCapitalized = computed(() => props.actionIsMove ? t('selection.move') : t('selection.copy'))
 const buttonLabel = computed(() => {
-  const action = utils.capitalizeFirstLetter(actionLabel.value) // copy, move
-  const item = utils.capitalizeFirstLetter(pluralItem.value) // item, items
-  return `${action} ${item} to Space`
+  if (props.actionIsMove) {
+    return t('selection.moveItemsToSpace', { count: itemsCount.value })
+  }
+  return t('selection.copyItemsToSpace', { count: itemsCount.value })
 })
 
 // copy text
@@ -273,10 +265,10 @@ const copyText = async (event) => {
   const position = utils.cursorPositionInPage(event)
   try {
     await navigator.clipboard.writeText(text.value)
-    globalStore.addNotificationWithPosition({ message: 'Copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copied', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 
@@ -385,15 +377,25 @@ const isCardsCreatedIsOverLimit = () => {
 // notify
 
 const notifySuccess = () => {
-  const action = utils.pastTense(actionLabel.value)
-  const message = `${itemsCount.value} ${pluralItem.value} ${action} to ${state.selectedSpace.name}` // 3 cards copied to SpacePalace
-  globalStore.notifyMoveOrCopyToSpaceDetails = { id: state.selectedSpace.id, name: state.selectedSpace.name, message, items: newItems }
+  const message = props.actionIsMove ? 'selection.itemsMovedToSpace' : 'selection.itemsCopiedToSpace'
+  globalStore.notifyMoveOrCopyToSpaceDetails = {
+    id: state.selectedSpace.id,
+    name: state.selectedSpace.name,
+    message,
+    params: { count: itemsCount.value, name: state.selectedSpace.name },
+    items: newItems
+  }
   globalStore.notifyMoveOrCopyToSpace = true
 }
 const notifyNewSpaceSuccess = (newSpace) => {
-  const action = utils.pastTense(actionLabel.value)
-  const message = `${newSpace.name} added with ${itemsCount.value} ${pluralItem.value} ${action} ` // SpacePalace added with 3 cards copied
-  globalStore.notifyMoveOrCopyToSpaceDetails = { id: newSpace.id, name: newSpace.name, message, items: newItems }
+  const message = props.actionIsMove ? 'selection.spaceAddedWithMovedItems' : 'selection.spaceAddedWithCopiedItems'
+  globalStore.notifyMoveOrCopyToSpaceDetails = {
+    id: newSpace.id,
+    name: newSpace.name,
+    message,
+    params: { count: itemsCount.value, name: newSpace.name },
+    items: newItems
+  }
   globalStore.notifyMoveOrCopyToSpace = true
 }
 </script>
@@ -402,22 +404,22 @@ const notifyNewSpaceSuccess = (newSpace) => {
 dialog.narrow.more-or-copy-items(v-if="visible" :open="visible" ref="dialogElement" @click.left.stop="closeDialogs")
   section.title-section
     .row.title-row
-      span {{actionLabelCapitalized}} to
+      span {{actionLabelCapitalized}} {{ t('selection.to') }}
       div
         //- copy to note
         .button-wrap(v-if="!actionIsMove && text && canEditSpace")
-          button.small-button(@click.left="copyToNote" title="Copy to Sidebar Note")
+          button.small-button(@click.left="copyToNote" :title="t('selection.copyToSidebarNote')")
             img.icon.note(src="@/assets/note.svg")
         //- copy to clipboard
         .button-wrap(v-if="!actionIsMove && text")
-          button.small-button(@click.left="copyText" title="Copy to Clipboard")
+          button.small-button(@click.left="copyText" :title="t('selection.copyToClipboard')")
             img.icon.copy(src="@/assets/copy.svg")
-            span Clipboard
+            span {{ t('selection.clipboard') }}
     .row.badge.success.copied-to-note(v-if="state.isCopiedToNote")
-      p Copied to Note
-      button.small-button(title="Open Sidebar Note" @click="openNote")
+      p {{ t('selection.copiedToNote') }}
+      button.small-button(:title="t('selection.openSidebarNote')" @click="openNote")
         img.icon.note(src="@/assets/note.svg")
-        span Open
+        span {{ t('selection.open') }}
   section
     //- space picker
     .row
@@ -448,8 +450,8 @@ dialog.narrow.more-or-copy-items(v-if="visible" :open="visible" ref="dialogEleme
 
   //- error
   section.error-card-limit(v-if="state.cardsCreatedIsOverLimit")
-    .badge.danger Out of Cards
-    p To add more cards you'll need to upgrade
+    .badge.danger {{ t('selection.outOfCards') }}
+    p {{ t('notifications.upgradeToAddCards') }}
     button(@click.left.stop="triggerUpgradeUserIsVisible") Upgrade for Unlimited
 </template>
 

@@ -389,7 +389,7 @@ const addOrCloseCard = (event) => {
     // prevent addCard if position is outside space
     if (utils.isPositionOutsideOfSpace(position)) {
       position = utils.cursorPositionInPage(event)
-      globalStore.addNotificationWithPosition({ message: 'Outside Space', position, type: 'info', icon: 'cancel', layer: 'app' })
+      globalStore.addNotificationWithPosition({ message: 'canvas.outsideSpace', position, type: 'info', icon: 'cancel', layer: 'app' })
       return
     }
     // add card
@@ -466,7 +466,7 @@ const addBox = (event) => {
   let position = utils.cursorPositionInSpace(event)
   if (utils.isPositionOutsideOfSpace(position)) {
     position = utils.cursorPositionInPage(event)
-    globalStore.addNotificationWithPosition({ message: 'Outside Space', position, type: 'info', icon: 'cancel', layer: 'app' })
+    globalStore.addNotificationWithPosition({ message: 'canvas.outsideSpace', position, type: 'info', icon: 'cancel', layer: 'app' })
     return
   }
   userStore.notifyReadOnly(position)
@@ -556,7 +556,7 @@ const addList = (event) => {
   let position = utils.cursorPositionInSpace(event)
   if (utils.isPositionOutsideOfSpace(position)) {
     position = utils.cursorPositionInPage(event)
-    globalStore.addNotificationWithPosition({ message: 'Outside Space', position, type: 'info', icon: 'cancel', layer: 'app' })
+    globalStore.addNotificationWithPosition({ message: 'canvas.outsideSpace', position, type: 'info', icon: 'cancel', layer: 'app' })
     return
   }
   userStore.notifyReadOnly(position)

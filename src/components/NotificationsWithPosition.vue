@@ -4,8 +4,11 @@ import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 
 import utils from '@/utils.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
+const { t, te } = useI18n()
+const messageText = (message) => te(message) ? t(message) : message
 
 const props = defineProps({
   layer: String // app, space
@@ -44,7 +47,7 @@ aside.notifications-with-position
     img.icon.checkmark(v-if="item.icon === 'checkmark'" src="@/assets/checkmark.svg")
     img.icon.cut(v-if="item.icon === 'cut'" src="@/assets/cut.svg")
     img.icon.offline(v-if="item.icon === 'offline'" src="@/assets/offline.svg")
-    span {{item.message}}
+    span {{ messageText(item.message) }}
 </template>
 
 <style lang="stylus">

@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -24,6 +25,8 @@ import { nanoid } from 'nanoid'
 import last from 'lodash-es/last'
 import { colord, extend } from 'colord'
 import mixPlugin from 'colord/plugins/mix'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -332,7 +335,7 @@ const containItemsInNewBox = async () => {
 
 // connections
 
-const moreLineOptionsLabel = computed(() => 'LINE')
+const moreLineOptionsLabel = computed(() => t('connection.lineLabel'))
 const onlyConnectionsIsSelected = computed(() => connectionsIsSelected.value && !cardsIsSelected.value && !boxesIsSelected.value && !listsIsSelected.value)
 const connectionsIsSelected = computed(() => Boolean(multipleConnectionsSelectedIds.value.length))
 const connections = computed(() => {
@@ -604,14 +607,14 @@ dialog.narrow.multiple-selected-actions(
       ItemDetailsCheckboxButton(:boxes="boxes" :cards="cards" :isDisabled="!canEditAll.all")
       .segmented-buttons
         //- Connect
-        button(v-if="multipleItemsIsSelected" title="Connect/Disconnect Cards" :class="{active: itemsIsConnectedTogether}" @click.left.prevent="toggleConnectItems" @keydown.stop.enter="toggleConnectItems" :disabled="!canEditAll.all")
+        button(v-if="multipleItemsIsSelected" :title="t('selection.connectDisconnectCards')" :class="{active: itemsIsConnectedTogether}" @click.left.prevent="toggleConnectItems" @keydown.stop.enter="toggleConnectItems" :disabled="!canEditAll.all")
           img.connect.icon(src="@/assets/connect.svg")
         //- Surround with Box
-        button(v-if="cardsIsSelected" title="Surround with Box (B)" @click.left.prevent="containItemsInNewBox" @keydown.stop.enter="containItemsInNewBox" :disabled="!canEditAll.all")
+        button(v-if="cardsIsSelected" :title="t('selection.surroundWithBoxWithShortcut', { shortcut: 'B' })" @click.left.prevent="containItemsInNewBox" @keydown.stop.enter="containItemsInNewBox" :disabled="!canEditAll.all")
           //- itemsisselected
           img.icon.box-icon(src="@/assets/box.svg")
         //- List
-        button(v-if="cardsIsSelected" title="Merge/Split Cards into List (L)" :class="{active: cardsIsInListTogether}" @click.left.prevent="toggleListCards" @keydown.stop.enter="toggleListCards" :disabled="!canEditAll.all")
+        button(v-if="cardsIsSelected" :title="t('selection.mergeSplitCardsIntoListWithShortcut', { shortcut: 'L' })" :class="{active: cardsIsInListTogether}" @click.left.prevent="toggleListCards" @keydown.stop.enter="toggleListCards" :disabled="!canEditAll.all")
           img.icon.list-icon(src="@/assets/list.svg")
     //- card options
     CardActions(
@@ -648,7 +651,7 @@ dialog.narrow.multiple-selected-actions(
       :lists="lists"
       @closeDialogs="closeDialogs"
       :backgroundColor="backgroundColor"
-      label="LIST"
+      :label="t('selection.listLabel')"
       :collapseExpandIsVisible="listCollapseExpandIsVisible"
       @scrollIntoView="scrollIntoView"
     )
@@ -671,10 +674,10 @@ dialog.narrow.multiple-selected-actions(
       //- Move/Copy
       .segmented-buttons.move-or-copy-wrap
         button(@click.left.stop="toggleCopyItemsIsVisible" :class="{ active: state.copyItemsIsVisible }")
-          span Copy
+          span {{ t('selection.copy') }}
           MoveOrCopyItems(:visible="state.copyItemsIsVisible" :actionIsMove="false")
         button(@click.left.stop="toggleMoveItemsIsVisible" :class="{ active: state.moveItemsIsVisible }" :disabled="!canEditAll.all")
-          span Move
+          span {{ t('selection.move') }}
           MoveOrCopyItems(:visible="state.moveItemsIsVisible" :actionIsMove="true")
     //- More Options
     AlignAndDistribute(
@@ -696,15 +699,15 @@ dialog.narrow.multiple-selected-actions(
         //- Merge
         button(@click="mergeSelectedCards" :disabled="!canEditAll.cards")
           img.icon(src="@/assets/merge.svg")
-          span Merge
+          span {{ t('selection.merge') }}
         //- Split
         button(v-if="cardCanBeSplit" @click="splitCard" :disabled="!canEditAll.cards")
           img.icon(src="@/assets/split.svg")
-          span Split
+          span {{ t('selection.split') }}
 
     p.badge.info(v-if="canEditAsNonMember && !selectedItemsIsEditableByCurrentUser")
       img.icon.open(src="@/assets/open.svg")
-      span In open spaces, you can only edit items you created
+      span {{ t('selection.openSpaceEditPermission') }}
 </template>
 
 <style lang="stylus">

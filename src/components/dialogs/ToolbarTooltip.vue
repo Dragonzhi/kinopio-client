@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -7,6 +8,8 @@ import { useUserStore } from '@/stores/useUserStore'
 import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import utils from '@/utils.js'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -26,31 +29,31 @@ const state = reactive({
 
 const data = {
   line: {
-    title: 'Add Line Divider',
+    title: 'toolbar.addLineDivider',
     keyboardShortcut: '–',
     helpUrl: 'https://kinopio.club/help/lines/',
-    description: 'Add a horizontal dividing line between pages, sections, or slides.',
+    description: 'toolbar.lineDividerDescription',
     videoUrl: 'https://files.kinopio.club/tooltips/tooltip-line.gif'
   },
   box: {
-    title: 'Draw Box',
+    title: 'toolbar.drawBox',
     keyboardShortcut: 'B',
     helpUrl: 'https://kinopio.club/help/boxes/',
-    description: 'Drag to create a box to define regions and group everything inside.',
+    description: 'toolbar.boxDescription',
     videoUrl: 'https://files.kinopio.club/tooltips/tooltip-box.gif'
   },
   list: {
-    title: 'Draw List',
+    title: 'toolbar.drawList',
     keyboardShortcut: 'L',
     helpUrl: 'https://kinopio.club/help/lists/',
-    description: 'Drag to create a list to vertically group and sort cards.',
+    description: 'toolbar.listDescription',
     videoUrl: 'https://files.kinopio.club/tooltips/tooltip-list.gif'
   },
   drawing: {
-    title: 'Drawing',
+    title: 'toolbar.drawing',
     keyboardShortcut: 'D',
     helpUrl: 'https://kinopio.club/help/drawing/',
-    description: 'Draw freehand strokes. You can change color, stroke size, and toggle eraser mode.',
+    description: 'toolbar.drawingDescription',
     videoUrl: 'https://files.kinopio.club/tooltips/tooltip-drawing.gif'
   }
 }
@@ -69,7 +72,12 @@ const updateDialogHeight = async () => {
 }
 
 const tooltip = computed(() => {
-  return data[props.tool]
+  const tooltip = data[props.tool]
+  return {
+    ...tooltip,
+    title: t(tooltip.title),
+    description: t(tooltip.description)
+  }
 })
 </script>
 
@@ -85,9 +93,9 @@ dialog.narrow.toolbar-tooltip#toolbar-tooltip(
     .row.title-row
       div {{ tooltip.title }}
       div
-        .badge.keyboard-shortcut(title="keyboard Shortcut") {{ tooltip.keyboardShortcut }}
+        .badge.keyboard-shortcut(:title="t('toolbar.keyboardShortcut')") {{ tooltip.keyboardShortcut }}
   section
-    img(:src="tooltip.videoUrl" aria-label="tooltip line")
+    img(:src="tooltip.videoUrl" :aria-label="tooltip.title")
     p {{ tooltip.description }}
     //- p
     //-   a(:href="tooltip.helpUrl" target="_blank")

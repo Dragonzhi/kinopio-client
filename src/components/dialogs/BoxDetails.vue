@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useBoxStore } from '@/stores/useBoxStore'
@@ -18,6 +19,8 @@ import { useOnscreenKeyboard } from '@/composables/useOnscreenKeyboard.js'
 import utils from '@/utils.js'
 
 import { colord } from 'colord'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const boxStore = useBoxStore()
@@ -317,7 +320,7 @@ dialog.narrow.box-details(v-if="visible" :open="visible" @click.left.stop="close
           :disabled="!canEditBox"
           ref="nameElement"
           rows="1"
-          placeholder="Box Name"
+          :placeholder="t('box.namePlaceholder')"
           v-model="name"
           @keydown.enter.stop="handleEnterKey"
           maxLength="600"
@@ -335,14 +338,14 @@ dialog.narrow.box-details(v-if="visible" :open="visible" @click.left.stop="close
           span ?
         ItemTips(:visible="state.itemTipsIsVisible")
       //- Filter
-      .button-wrap.inline-button-wrap(title="Toggle focus filter")
+      .button-wrap.inline-button-wrap(:title="t('box.toggleFocusFilter')")
         button.small-button(@click.left.prevent="toggleFilteredInSpace" @keydown.stop.enter="toggleFilteredInSpace" :class="{active: isFilteredInSpace}")
           img.icon(src="@/assets/filter.svg")
 
     .row(v-if="canEditBox")
       //- remove
       .button-wrap
-        button.danger(@click.left="removeBox" title="Remove Box")
+        button.danger(@click.left="removeBox" :title="t('box.remove')")
           img.icon(src="@/assets/remove.svg")
       //- [·]
       ItemDetailsCheckboxButton(:boxes="[currentBox]" :isDisabled="!canEditBox")
@@ -355,10 +358,10 @@ dialog.narrow.box-details(v-if="visible" :open="visible" @click.left.stop="close
     .row(v-if="!canEditBox")
       span.badge.info
         img.icon(src="@/assets/unlock.svg")
-        span Read Only
+        span {{ t('common.readOnly') }}
 
     p.badge.info(v-if="warningBackgroundFillIsEmptyIsVisible")
-      span Background image won't be drawn because fill mode is set to empty{{' '}}
+      span {{ t('box.backgroundWithoutFill') }}{{' '}}
       img.icon.box-icon(src="@/assets/box-empty.svg")
 
     ItemDetailsDebug(:item="currentBox" :keys="['x', 'y']")

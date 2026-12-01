@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -26,6 +27,7 @@ const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const groupStore = useGroupStore()
+const { t } = useI18n()
 
 let unsubscribes
 
@@ -294,7 +296,7 @@ const itemsRendered = computed(() => {
 
 const placeholder = computed(() => {
   if (!props.parentIsSpaceDetails) { return }
-  let placeholder = 'Search Spaces'
+  let placeholder = t('space.searchSpaces')
   if (!utils.isMobile()) {
     placeholder = placeholder + ` (${utils.metaKey()}-K)`
   }
@@ -490,12 +492,12 @@ span.space-list-wrap
                 span {{space.name}}
               //- template
               template(v-if="space.isTemplate && !props.hideTemplatesIcon")
-                img.icon.templates(src="@/assets/templates.svg" title="Template")
+                img.icon.templates(src="@/assets/templates.svg" :title="t('space.template')")
               //- privacy
               template(v-if='space.privacy')
                 PrivacyIcon(:privacy="space.privacy" :closedIsNotVisible="true")
               //- explore
-              img.icon.sunglasses(src="@/assets/sunglasses.svg" v-if="showInExplore(space)" title="Shown in Explore")
+              img.icon.sunglasses(src="@/assets/sunglasses.svg" v-if="showInExplore(space)" :title="t('space.shownInExplore')")
             //- new
             .badge.info.inline-badge.new-unread-badge(v-if="isNew(space)")
 </template>

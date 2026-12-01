@@ -13,10 +13,12 @@ import SpaceSettingsButtons from '@/components/SpaceSettingsButtons.vue'
 import Toc from '@/components/dialogs/Toc.vue'
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
+const { t } = useI18n()
 
 let unsubscribes
 let updateLiveSpacesIntervalTimer, updateCommunitySpacesIntervalTimer
@@ -224,7 +226,7 @@ const updatePosition = (event) => {
 .footer-wrap(:style="state.position" v-if="isVisible" :class="{'fade-out': isFadingOut}" ref="footerElement")
   .label-badge.embed-label(v-if="embedLabelIsVisible")
     img.icon(src="@/assets/constrain-axis.svg")
-    span Scroll horizontally and vertically
+    span {{ t('canvas.scrollBothDirections') }}
   .left(v-if="leftIsVisble")
     footer
       Notifications
@@ -246,14 +248,14 @@ const updatePosition = (event) => {
     )
       button.small-button(
         :class="{'active': isPresentationMode, 'translucent-button': !shouldIncreaseUIContrast}"
-        title="Focus/Presentation Mode (P)"
+        :title="t('canvas.presentationModeShortcut')"
       )
         img.icon.presentation(src="@/assets/presentation.svg")
     //- minimap
     .button-wrap.footer-button-wrap(@click.stop="toggleMinimap")
       button.small-button.minimap-button(
         :class="{'hidden': state.isHiddenOnTouch, 'active': minimapIsVisible, 'translucent-button': !shouldIncreaseUIContrast}"
-        title="Toggle Minimap (M)"
+        :title="t('canvas.toggleMinimapShortcut')"
       )
         img.icon.minimap(src="@/assets/minimap.svg")
     Toc(:visible="state.tocIsVisible")

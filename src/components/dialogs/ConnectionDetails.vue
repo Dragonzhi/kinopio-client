@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onUnmounted, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useConnectionStore } from '@/stores/useConnectionStore'
@@ -16,6 +17,8 @@ import consts from '@/consts.js'
 
 import last from 'lodash-es/last'
 import randomColor from 'randomcolor'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const connectionStore = useConnectionStore()
@@ -200,7 +203,7 @@ dialog.connection-details.narrow(v-if="visible" :open="visible" :style="styles" 
         button.change-color(:disabled="!canEditConnection" @click.left.stop="toggleColorPicker" :class="{active: state.colorPickerIsVisible}")
           .current-color(:style="{backgroundColor: color}")
         ColorPicker(:currentColor="color" :visible="state.colorPickerIsVisible" @selectedColor="updateColor" :recentColors="recentColors")
-      input.connection-name(:disabled="!canEditConnection" placeholder="Connection Name" v-model="name" ref="nameElement" @blur="blur" :class="{'is-dark': colorisDark}" @keyup.enter.prevent="closeAllDialogs")
+      input.connection-name(:disabled="!canEditConnection" :placeholder="t('connection.namePlaceholder')" v-model="name" ref="nameElement" @blur="blur" :class="{'is-dark': colorisDark}" @keyup.enter.prevent="closeAllDialogs")
 
     .row.title-row(v-if="canEditConnection")
       div
@@ -224,7 +227,7 @@ dialog.connection-details.narrow(v-if="visible" :open="visible" :style="styles" 
     .row(v-if="!canEditConnection")
       .badge.info
         img.icon(src="@/assets/unlock.svg")
-        span Read Only
+        span {{ t('common.readOnly') }}
 
     //- debug
     ItemDetailsDebug(:item="currentConnection" :keys="['startItemId', 'endItemId', 'path']")

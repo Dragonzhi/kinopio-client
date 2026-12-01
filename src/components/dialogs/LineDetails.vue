@@ -14,6 +14,7 @@ import { useOnscreenKeyboard } from '@/composables/useOnscreenKeyboard.js'
 import utils from '@/utils.js'
 
 import { colord } from 'colord'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -21,6 +22,7 @@ const userStore = useUserStore()
 const lineStore = useLineStore()
 const spaceStore = useSpaceStore()
 const broadcastStore = useBroadcastStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 const nameElement = ref(null)
@@ -209,7 +211,7 @@ dialog.narrow.link-details(v-if="visible" :open="visible" :style="styles" @click
           :disabled="!canEditSpace"
           ref="nameElement"
           rows="1"
-          placeholder="Line Name"
+          :placeholder="t('line.name')"
           v-model="name"
           @keydown.enter.stop.prevent="closeAllDialogs"
           maxLength="600"
@@ -218,19 +220,19 @@ dialog.narrow.link-details(v-if="visible" :open="visible" :style="styles" @click
     .row
       //- remove
       .button-wrap(v-if="canEditSpace")
-        button.danger(@click.left="removeLine" title="Remove Line")
+        button.danger(@click.left="removeLine" :title="t('line.removeLine')")
           img.icon(src="@/assets/remove.svg")
       //- jump to
       .button-wrap
         .segmented-buttons
-          button(@click.left="focusLine(prevLine)" :disabled="!prevLine" title="Jump to Previous Line")
+          button(@click.left="focusLine(prevLine)" :disabled="!prevLine" :title="t('line.previousLine')")
             img.icon.down-arrow.up-arrow(src="@/assets/down-arrow.svg")
-          button(@click.left="focusLine(nextLine)" :disabled="!nextLine" title="Jump to Next Line")
+          button(@click.left="focusLine(nextLine)" :disabled="!nextLine" :title="t('line.nextLine')")
             img.icon.down-arrow(src="@/assets/down-arrow.svg")
     .row(v-if="!canEditSpace")
       span.badge.info
         img.icon(src="@/assets/unlock.svg")
-        span Read Only
+        span {{ t('common.readOnly') }}
 
     ItemDetailsDebug(:item="currentLine" :keys="['y', 'color']")
 </template>

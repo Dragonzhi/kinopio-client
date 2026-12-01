@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -17,6 +18,7 @@ const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const groupStore = useGroupStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 let unsubscribes
@@ -196,7 +198,7 @@ const filterByUser = (event, user) => {
     updateUserFilter(user)
   }
 }
-const userListPlaceholder = computed(() => 'Search Collaborators')
+const userListPlaceholder = computed(() => t('space.searchCollaborators'))
 
 </script>
 
@@ -205,42 +207,42 @@ dialog.narrow.space-filters(v-if="props.visible" :open="props.visible" @click.le
   section.section-title.title-section
     .row.title-row
       div
-        span Space Filters
+        span {{ t('space.filterSpaces') }}
         Loader(:visible="props.isLoading" :isSmall="true")
-      button.small-button(@click.left="clearAllFilters" title="Clear all space filters")
+      button.small-button(@click.left="clearAllFilters" :title="t('space.clearAllFilters')")
         img.icon.cancel(src="@/assets/add.svg")
-        span Clear
+        span {{ t('common.clear') }}
         span.badge.info.filter-is-active(v-if="totalFiltersActive")
 
   section
     //- sort by
     section.subsection
       p
-        span Sort by
+        span {{ t('space.sortBy') }}
       .segmented-buttons.segmented-buttons-row-1
-        button(:class="{active: isSortByUpdatedAt}" @click="updateSortBy('updatedAt')" title="Sort spaces by updated at")
-          span Updated
-        button(:class="{active: isSortByCreatedAt}" @click="updateSortBy('createdAt')" title="Sort spaces by created at")
-          span Created
-        button(:class="{active: isSortByAlphabetical}" @click="updateSortBy('alphabetical')" title="Sort spaces alphabetically")
-          span ABC
+        button(:class="{active: isSortByUpdatedAt}" @click="updateSortBy('updatedAt')" :title="t('space.sortByUpdatedAt')")
+          span {{ t('space.updated') }}
+        button(:class="{active: isSortByCreatedAt}" @click="updateSortBy('createdAt')" :title="t('space.sortByCreatedAt')")
+          span {{ t('space.created') }}
+        button(:class="{active: isSortByAlphabetical}" @click="updateSortBy('alphabetical')" :title="t('space.sortByAlphabetical')")
+          span {{ t('space.sortByAlphabeticalShort') }}
       .segemented-buttons.segmented-buttons-row-2
-        button(:class="{active: isSortByGroups}" @click="updateSortBy('groups')" title="Sort spaces by Group name")
-          span Groups
+        button(:class="{active: isSortByGroups}" @click="updateSortBy('groups')" :title="t('space.sortByGroupName')")
+          span {{ t('space.groups') }}
 
     //- show hidden
     .row
       .checkbox-wrap.button-wrap
-        label(:class="{active: showHiddenSpace}" title="Show hidden spaces")
+        label(:class="{active: showHiddenSpace}" :title="t('space.showHiddenSpaces')")
           input(type="checkbox" v-model="showHiddenSpace")
-          span Show Hidden
+          span {{ t('space.showHidden') }}
 
   //- other space filter types
   section.results-section.other(v-if="isTemplates")
     ul.results-list
       li(@click="toggleFilterByTemplates" :class="{active: dialogSpaceFilterByTemplates}")
         img.icon.templates(src="@/assets/templates.svg")
-        span Templates
+        span {{ t('space.templates') }}
   //- groups
   section.results-section.groups(v-if="isGroups")
     GroupList(:groups="groups" :selectedGroups="selectedGroups" @selectGroup="filterByGroup")

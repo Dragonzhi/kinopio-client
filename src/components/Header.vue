@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onUnmounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useCardStore } from '@/stores/useCardStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -46,6 +47,8 @@ import UserGroups from '@/components/dialogs/UserGroups.vue'
 import consts from '@/consts.js'
 
 import sortBy from 'lodash-es/sortBy'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
@@ -224,7 +227,7 @@ const currentSpaceName = computed(() => {
   if (name) {
     return name
   } else {
-    return `Space ${id}`
+    return t('common.spaceName', { id })
   }
 })
 const spaceGroups = computed(() => groupStore.getCurrentSpaceGroups)
@@ -455,7 +458,7 @@ const toggleOfflineIsVisible = () => {
   globalStore.closeAllDialogs()
   globalStore.offlineIsVisible = !isVisible
 }
-const searchAndFilterTitle = computed(() => `Search and Filter (${utils.metaKey()}-F)`)
+const searchAndFilterTitle = computed(() => t('common.searchAndFilterWithShortcut', { shortcut: `${utils.metaKey()}-F` }))
 const searchIsVisible = computed(() => globalStore.searchIsVisible)
 const toggleSearchIsVisible = () => {
   const isVisible = searchIsVisible.value
@@ -620,9 +623,9 @@ header(v-if="isVisible" :style="state.position" :class="{'fade-out': isFadingOut
             GroupLabel(:group="spaceGroup")
         .label-badge
           span(:class="{'invisible': state.readOnlyJiggle}")
-            span Read Only
+            span {{ t('common.readOnly') }}
           span.invisible-badge(ref="readOnlyElement" :class="{'badge-jiggle': state.readOnlyJiggle, 'invisible': !state.readOnlyJiggle}")
-            span Read Only
+            span {{ t('common.readOnly') }}
     //- .right
     //-   SpaceUsers(:userDetailsIsInline="true")
 
@@ -634,10 +637,10 @@ header(v-if="isVisible" :style="state.position" :class="{'fade-out': isFadingOut
         //- About
         .logo-about
           .button-wrap
-            .logo(alt="kinopio logo" @click.left.stop="toggleAboutIsVisible" @touchend.stop @mouseup.left.stop :class="{active: state.aboutIsVisible}" tabindex="0")
+            .logo(:alt="t('common.kinopioLogo')" @click.left.stop="toggleAboutIsVisible" @touchend.stop @mouseup.left.stop :class="{active: state.aboutIsVisible}" tabindex="0")
               .logo-image
                 .label-badge.small-badge(v-if="shouldShowChangelogIsUpdated")
-                  span NEW
+                  span {{ t('common.new') }}
 
             About(:visible="state.aboutIsVisible")
             KeyboardShortcuts(:visible="state.keyboardShortcutsIsVisible")
@@ -681,9 +684,9 @@ header(v-if="isVisible" :style="state.position" :class="{'fade-out': isFadingOut
           .segmented-buttons
             //- Share
             button(@click.left.stop="toggleShareIsVisible" :class="{active: state.shareIsVisible, 'translucent-button': !shouldIncreaseUIContrast}")
-              span Share
+              span {{ t('common.share') }}
             //- Notifications
-            button(@click.left.stop="toggleNotificationsIsVisible" :class="{active: state.notificationsIsVisible, 'translucent-button': !shouldIncreaseUIContrast}" title="Notifications")
+            button(@click.left.stop="toggleNotificationsIsVisible" :class="{active: state.notificationsIsVisible, 'translucent-button': !shouldIncreaseUIContrast}" :title="t('common.notifications')")
               span {{notificationsUnreadCount}}
               .badge.new-unread-badge.notification-button-badge(v-if="notificationsUnreadCount")
           Share(:visible="state.shareIsVisible")
@@ -698,12 +701,12 @@ header(v-if="isVisible" :style="state.position" :class="{'fade-out': isFadingOut
           //- TODO SpaceDetailsButton
           .segmented-buttons.space-details-button
             //- Back
-            .button-wrap(v-if="backButtonIsVisible" title="Go Back" @click.stop="changeToPrevSpace")
+            .button-wrap(v-if="backButtonIsVisible" :title="t('common.back')" @click.stop="changeToPrevSpace")
               button(:class="{ 'translucent-button': !shouldIncreaseUIContrast }")
                 img.icon.left-arrow(src="@/assets/down-arrow.svg")
             //- Name
             .button-wrap(:class="{ 'back-button-is-visible': backButtonIsVisible }")
-              button(@click.left.stop="toggleSpaceDetailsIsVisible" :class="{ active: state.spaceDetailsIsVisible, 'translucent-button': !shouldIncreaseUIContrast }" title="Space Details and Spaces List")
+              button(@click.left.stop="toggleSpaceDetailsIsVisible" :class="{ active: state.spaceDetailsIsVisible, 'translucent-button': !shouldIncreaseUIContrast }" :title="t('common.spaceDetailsAndSpacesList')")
                 .space-name-wrap(:class="{'space-is-hidden': currentSpaceIsHidden}")
                   img.icon.inbox-icon(v-if="currentSpaceIsInbox" src="@/assets/inbox.svg")
                   //- name
@@ -736,21 +739,21 @@ header(v-if="isVisible" :style="state.position" :class="{'fade-out': isFadingOut
                 //-   img.icon.templates(src="@/assets/templates.svg")
 
                 //- read only badge
-                .label-badge(v-if="!userCanEditSpace" title="You can only read this space")
+                .label-badge(v-if="!userCanEditSpace" :title="t('common.canOnlyReadSpace')")
                   span(:class="{'invisible': state.readOnlyJiggle}")
-                    span Read Only
+                    span {{ t('common.readOnly') }}
                   span.invisible-badge(ref="readOnlyElement" :class="{'badge-jiggle': state.readOnlyJiggle, 'invisible': !state.readOnlyJiggle}")
-                    span Read Only
+                    span {{ t('common.readOnly') }}
                 //- comment only badge
-                .label-badge.success(v-else-if="userCanOnlyComment" title="You can only comment in this space")
+                .label-badge.success(v-else-if="userCanOnlyComment" :title="t('common.canOnlyCommentInSpace')")
                   span(:class="{'invisible': state.readOnlyJiggle}")
-                    span Comment Only
+                    span {{ t('common.commentOnly') }}
                 //- in explore badge
-                .label-badge.secondary(v-if="shouldShowInExplore" title="Space is in Explore")
+                .label-badge.secondary(v-if="shouldShowInExplore" :title="t('common.spaceIsInExplore')")
                   span
                     img.icon.sunglasses.explore(src="@/assets/sunglasses.svg")
                 //- is removed badge
-                .label-badge.danger(v-if="currentSpaceIsRemoved" title="Space is removed")
+                .label-badge.danger(v-if="currentSpaceIsRemoved" :title="t('common.spaceIsRemoved')")
                   span
                     img.icon.remove(src="@/assets/remove.svg")
                 //- groups
@@ -776,23 +779,23 @@ header(v-if="isVisible" :style="state.position" :class="{'fade-out': isFadingOut
         //- Pricing
         .button-wrap.pricing-button-wrap(v-if="!isUpgraded")
           button(@click.left.stop="togglePricingIsVisible" :class="{active: pricingIsVisible, 'translucent-button': !shouldIncreaseUIContrast}")
-            span Pricing
+            span {{ t('common.pricing') }}
           Pricing(:visible="pricingIsVisible")
         //- Sign Up or In
         .button-wrap(v-if="!currentUserIsSignedIn && isOnline")
           button(@click.left.stop="toggleSignUpOrInIsVisible" :class="{active: state.signUpOrInIsVisible, 'translucent-button': !shouldIncreaseUIContrast}")
-            span Sign Up or In
+            span {{ t('common.signUpOrIn') }}
             Loader(:visible="state.loadingSignUpOrIn")
           SignUpOrIn(:visible="state.signUpOrInIsVisible" @loading="setLoadingSignUpOrIn")
         //- Upgrade
         .button-wrap(v-if="!isUpgraded && isOnline && currentUserIsSignedIn")
           button(@click.left.stop="toggleUpgradeUserIsVisible" :class="{active: state.upgradeUserIsVisible, 'translucent-button': !shouldIncreaseUIContrast}")
-            span Upgrade
+            span {{ t('common.upgrade') }}
           UpgradeUser(:visible="state.upgradeUserIsVisible" @closeDialog="closeAllDialogs")
 
         //- Sidebar
         .button-wrap
-          button(@click.left.stop="toggleSidebarIsVisible" :class="{active: state.sidebarIsVisible, 'translucent-button': !shouldIncreaseUIContrast}" title="Sidebar")
+          button(@click.left.stop="toggleSidebarIsVisible" :class="{active: state.sidebarIsVisible, 'translucent-button': !shouldIncreaseUIContrast}" :title="t('common.sidebar')")
             img.icon.sidebar(src="@/assets/sidebar.svg")
           .label-badge-row.sidebar-label-badge-row
             //- note

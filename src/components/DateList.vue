@@ -114,7 +114,7 @@ const selectFocusedItem = () => {
 const dateSearchLabel = computed(() => {
   const date = props.dateFromSearch
   if (!date) { return }
-  return dayjs(date).format('ddd MMM D, YYYY')
+  return dayjs(date).format('ll')
 })
 const dateSearchIsToday = computed(() => props.dateFromSearch.isSame(dayjs(), 'day'))
 

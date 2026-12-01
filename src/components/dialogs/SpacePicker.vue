@@ -15,6 +15,7 @@ import utils from '@/utils.js'
 import consts from '@/consts.js'
 
 import { nanoid } from 'nanoid'
+import { useI18n } from 'vue-i18n'
 import fuzzy from '@/libs/fuzzy.js'
 import dayjs from 'dayjs'
 import sortBy from 'lodash-es/sortBy'
@@ -23,6 +24,7 @@ const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 const newSpaceNameElement = ref(null)
@@ -232,9 +234,9 @@ dialog.narrow.space-picker(v-if="visible" :open="visible" @click.left.stop ref="
   template(v-if="parentIsCardDetails && !currentUserIsSignedIn")
     section
       p
-        span To link to a space,
-        span.badge.info you need to Sign Up or In
-      button(@click.left.stop="triggerSignUpOrInIsVisible") Sign Up or In
+        span {{ t('spacePicker.linkSpacePrefix') }}
+        span.badge.info {{ t('spacePicker.linkSpaceSignIn') }}
+      button(@click.left.stop="triggerSignUpOrInIsVisible") {{ t('spacePicker.signUpOrIn') }}
   //- New Space
   section.options(v-if="shouldShowNewSpace")
     .row.title-row
@@ -243,17 +245,17 @@ dialog.narrow.space-picker(v-if="visible" :open="visible" @click.left.stop ref="
     section.subsection(v-if="state.newSpaceIsVisible")
       .row
         .button-wrap
-        input(placeholder="name" ref="newSpaceNameElement" v-model="state.newSpaceName" @keyup.space.prevent @keyup.escape.stop="toggleNewSpaceIsVisible" @keyup.stop @keyup.enter.exact="createNewSpace")
+        input(:placeholder="t('common.name')" ref="newSpaceNameElement" v-model="state.newSpaceName" @keyup.space.prevent @keyup.escape.stop="toggleNewSpaceIsVisible" @keyup.stop @keyup.enter.exact="createNewSpace")
       .row
         button(@click="createNewSpace")
-          span Create New Space
+          span {{ t('space.createNewSpace') }}
           Loader(:visible="state.isLoadingNewSpace")
 
   //- Type to Search
   section.info-section(v-if="parentIsCardDetails && !props.search && currentUserIsSignedIn")
     p
       img.icon.search(src="@/assets/search.svg")
-      span Type to search spaces
+      span {{ t('space.searchSpaces') }}
   //- Space List
   section.results-section(v-if="spaceListIsVisible")
     Loader(:visible="loading")

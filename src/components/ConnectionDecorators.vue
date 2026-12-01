@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useConnectionStore } from '@/stores/useConnectionStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -7,6 +8,8 @@ import { useSpaceStore } from '@/stores/useSpaceStore'
 
 import utils from '@/utils.js'
 import consts from '@/consts.js'
+
+const { t } = useI18n()
 
 const connectionStore = useConnectionStore()
 const userStore = useUserStore()
@@ -135,10 +138,10 @@ const togglePathIsStraight = (isStraight) => {
 //- Label
 .button-wrap
   button(@click.left="showLabelsIsVisible" :class="{ active: isSomeLabelsVisible }" :disabled="!canEditAll")
-    span Label
+    span {{ t('connection.label') }}
 //- Direction
 .button-wrap
-  button(@click.left="showDirectionsIsVisible" :class="{ active: isSomeDirectionsIsVisible }" :disabled="!canEditAll" title="Direction")
+  button(@click.left="showDirectionsIsVisible" :class="{ active: isSomeDirectionsIsVisible }" :disabled="!canEditAll" :title="t('connection.direction')")
     svg.icon.arrow(width="20px" height="12px" viewBox="0 0 20 2")
       g(stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round")
         path(:d="path" stroke="#000000")
@@ -151,15 +154,15 @@ const togglePathIsStraight = (isStraight) => {
 
 //- Reverse
 .button-wrap
-  button(@click.left="reverseConnections" :disabled="!canEditAll" title="Reverse")
+  button(@click.left="reverseConnections" :disabled="!canEditAll" :title="t('connection.reverse')")
     img.icon.reverse(src="@/assets/connection-reverse.svg")
 
 //- Curved or Straight
 .button-wrap.path-curve-options
   .segmented-buttons
-    button(:class="{active: allPathsIsCurved}" @click="togglePathIsStraight(false)" title="Curve" :disabled="!canEditAll")
+    button(:class="{active: allPathsIsCurved}" @click="togglePathIsStraight(false)" :title="t('connection.curve')" :disabled="!canEditAll")
       img.icon.connection-path(src="@/assets/connection-path.svg")
-    button(:class="{active: allPathsIsStraight}" @click="togglePathIsStraight(true)" title="Straight" :disabled="!canEditAll")
+    button(:class="{active: allPathsIsStraight}" @click="togglePathIsStraight(true)" :title="t('connection.straight')" :disabled="!canEditAll")
       img.icon.connection-path(src="@/assets/connection-path-straight.svg")
 
 </template>

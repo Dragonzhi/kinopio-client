@@ -16,6 +16,7 @@ import { useOnscreenKeyboard } from '@/composables/useOnscreenKeyboard.js'
 import utils from '@/utils.js'
 
 import { colord } from 'colord'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -23,6 +24,7 @@ const userStore = useUserStore()
 const listStore = useListStore()
 const spaceStore = useSpaceStore()
 const broadcastStore = useBroadcastStore()
+const { t } = useI18n()
 
 const dialogElement = ref(null)
 const nameElement = ref(null)
@@ -272,7 +274,7 @@ dialog.narrow.link-details(v-if="visible" :open="visible" :style="styles" @click
           :disabled="!canEditSpace"
           ref="nameElement"
           rows="1"
-          placeholder="List Name"
+          :placeholder="t('list.name')"
           v-model="name"
           @keydown.enter.stop="handleEnterKey"
           maxLength="600"
@@ -293,7 +295,7 @@ dialog.narrow.link-details(v-if="visible" :open="visible" :style="styles" @click
       .row
         //- remove
         .button-wrap(v-if="canEditSpace")
-          button.danger(@click.left="removeList" title="Remove List")
+          button.danger(@click.left="removeList" :title="t('list.removeList')")
             img.icon(src="@/assets/remove.svg")
 
       ListActions(
@@ -305,7 +307,7 @@ dialog.narrow.link-details(v-if="visible" :open="visible" :style="styles" @click
     .row(v-if="!canEditSpace")
       span.badge.info
         img.icon(src="@/assets/unlock.svg")
-        span Read Only
+        span {{ t('common.readOnly') }}
 
     ItemDetailsDebug(:item="currentList" :keys="['x', 'y', 'height', 'resizeWidth']")
 </template>

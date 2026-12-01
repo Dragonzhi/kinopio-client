@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useCardStore } from '@/stores/useCardStore'
@@ -17,6 +18,8 @@ import cache from '@/cache.js'
 import uniqBy from 'lodash-es/uniqBy'
 import sortBy from 'lodash-es/sortBy'
 import dayjs from 'dayjs'
+
+const { t } = useI18n()
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -440,10 +443,10 @@ const changeSpace = (spaceId) => {
 dialog.tag-details(v-if="visible" :open="visible" :style="styles" ref="dialogElement" @click.left.stop="closeDialogs" :data-id="currentTag.id")
   section.edit-card(v-if="showEditCard")
     button(@click="showCardDetails")
-      span Edit Card
+      span {{ t('card.editCard') }}
     button.change-color.select-all(@click="selectCardsWithTag")
       .current-color(:style="{backgroundColor: color}")
-      span Select All
+      span {{ t('selection.selectAll') }}
   section(:style="{backgroundColor: color}" :class="{'is-dark': isDark}")
     .row.tag-title-row
       .row
@@ -459,10 +462,10 @@ dialog.tag-details(v-if="visible" :open="visible" :style="styles" ref="dialogEle
 
     //- no cards found
     template(v-if="!state.cards.length && !state.loading")
-      p.no-cards Tag more cards with [[{{currentTag.name}}]] to see them here
+      p.no-cards {{ t('tag.tagMoreCardsPrompt', { name: currentTag.name }) }}
       button(v-if="visibleFromTagList" @click.left.stop="removeTag")
         img.icon(src="@/assets/remove.svg")
-        span Remove Tag
+        span {{ t('tag.remove') }}
 
   //- loading without cached cards
   section(v-if="!state.cards.length && state.loading")

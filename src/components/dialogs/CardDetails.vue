@@ -37,6 +37,7 @@ import consts from '@/consts.js'
 
 import debounce from 'lodash-es/debounce'
 import { nanoid } from 'nanoid'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const cardStore = useCardStore()
@@ -48,6 +49,7 @@ const userNotificationStore = useUserNotificationStore()
 const uploadStore = useUploadStore()
 const broadcastStore = useBroadcastStore()
 const apiStore = useApiStore()
+const { t } = useI18n()
 
 let prevCardId, prevCardName
 let previousTags = []
@@ -434,10 +436,10 @@ const copyCardUrl = async (event) => {
   const url = cardUrl()
   try {
     await navigator.clipboard.writeText(url)
-    globalStore.addNotificationWithPosition({ message: 'Copied Link', position, type: 'success', layer: 'app', icon: 'checkmark' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copiedLink', position, type: 'success', layer: 'app', icon: 'checkmark' })
   } catch (error) {
     console.warn('🚑 copyText', error)
-    globalStore.addNotificationWithPosition({ message: 'Copy Error', position, type: 'danger', layer: 'app', icon: 'cancel' })
+    globalStore.addNotificationWithPosition({ message: 'notifications.copyError', position, type: 'danger', layer: 'app', icon: 'cancel' })
   }
 }
 
@@ -1606,7 +1608,7 @@ dialog.card-details(v-if="visible" :open="visible" ref="dialogElement" @click.le
         :disabled="!canEditCard"
         ref="nameElement"
         rows="1"
-        placeholder="Type here, or paste a URL"
+        :placeholder="t('card.typeOrPasteUrl')"
         v-model="name"
 
         @keydown.enter.exact="handleEnterKey"
@@ -1691,24 +1693,24 @@ dialog.card-details(v-if="visible" :open="visible" ref="dialogElement" @click.le
         template(v-if="canEditCard")
           //- Remove
           .button-wrap
-            button.danger(@click.left="removeCard" title="Remove Card")
+            button.danger(@click.left="removeCard" :title="t('card.removeCard')")
               img.icon.remove(src="@/assets/remove.svg")
               //- span Remove
           //- [·]
           ItemDetailsCheckboxButton(:cards="[card]" :isDisabled="!canEditCard")
           //- Image
           .button-wrap
-            button(@click.left.stop="toggleImagePickerIsVisible" :class="{active : state.imagePickerIsVisible}" title="Add or Upload Image")
+            button(@click.left.stop="toggleImagePickerIsVisible" :class="{active : state.imagePickerIsVisible}" :title="t('card.addOrUploadImage')")
               img.icon.flower(src="@/assets/flower.svg")
             ImagePicker(:visible="state.imagePickerIsVisible" :initialSearch="state.initialSearch" :cardUrl="url" :cardId="card.id" @selectImage="addImageOrFile")
           //- Toggle Style Actions
           .button-wrap
-            button(@click.left.stop="toggleShouldShowItemActions" :class="{active : shouldShowItemActions}" title="More Options")
+            button(@click.left.stop="toggleShouldShowItemActions" :class="{active : shouldShowItemActions}" :title="t('common.moreOptions')")
               img.icon.down-arrow.button-down-arrow(src="@/assets/down-arrow.svg")
         //- Share
         .button-wrap.share-button-wrap(v-if="name" @click.left.stop="toggleShareItemIsVisible" )
           button(:class="{active: state.shareItemIsVisible}")
-            span Share
+            span {{ t('common.share') }}
           ShareItem(:visible="state.shareItemIsVisible" :item="card" type="card" :isReadOnly="!canEditCard")
 
       CardActions(:visible="shouldShowItemActions && canEditCard" :cards="[card]" @closeDialogs="closeDialogs" :class="{ 'last-row': !rowIsBelowItemActions }" :tagsInCard="tagsInCard" :backgroundColorIsFromTheme="true")
@@ -1719,7 +1721,7 @@ dialog.card-details(v-if="visible" :open="visible" ref="dialogElement" @click.le
         .button-wrap(v-if="state.nameSplitIntoCardsCount")
           button.small-button(:disabled="!canEditCard" @click.left.stop="splitCards")
             img.icon(src="@/assets/split.svg")
-            span Split Card
+            span {{ t('card.splitCard') }}
             span.badge.secondary.badge-in-button.small-button-text.badge-split-card-count {{state.nameSplitIntoCardsCount}}
 
       .row.badges-row(v-if="badgesRowIsVisible")
@@ -1762,18 +1764,18 @@ dialog.card-details(v-if="visible" :open="visible" ref="dialogElement" @click.le
           template(v-if="spacePrivacyIsOpen")
             span.badge.info
               img.icon.open(src="@/assets/open.svg")
-              span In open spaces, you can only move and edit cards you created
+              span {{ t('card.openSpaceEditOwn') }}
           template(v-else-if="isInvitedButCannotEditSpace")
             span.badge.info
               img.icon(src="@/assets/unlock.svg")
-              span To edit spaces you've been invited to, you'll need to sign up or in
+              span {{ t('card.invitedSpaceSignIn') }}
               .row
                 .button-wrap
-                  button(@click.left.stop="triggerSignUpOrInIsVisible") Sign Up or In
+                  button(@click.left.stop="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
           template(v-else-if="spacePrivacyIsClosed")
             span.badge.info
               img.icon(src="@/assets/unlock.svg")
-              span Read Only
+              span {{ t('common.readOnly') }}
 
       //- Info
       template(v-if="showCharacterCount")
@@ -1786,24 +1788,24 @@ dialog.card-details(v-if="visible" :open="visible" ref="dialogElement" @click.le
         .row
           span.badge.danger
             img.icon.cancel(src="@/assets/add.svg")
-            span Max Length
-        p Cards can't be longer than {{maxCardCharacterLimit}} characters
+            span {{ t('card.maxLength') }}
+        p {{ t('card.characterLimit', { count: maxCardCharacterLimit }) }}
       template(v-if="state.error.signUpToUpload")
         p
-          span To upload files,
-          span.badge.info you need to Sign Up or In
-        button(@click.left="triggerSignUpOrInIsVisible") Sign Up or In
+          span {{ t('card.uploadSignInPrefix') }}
+          span.badge.info {{ t('card.uploadSignInRequired') }}
+        button(@click.left="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
       template(v-if="state.error.sizeLimit")
         p
           span.badge.danger
             img.icon.cancel(src="@/assets/add.svg")
-            span Too Big
+            span {{ t('card.tooBig') }}
         p
-          span To upload files over {{freeUploadSizeLimit}}mb,
-          span.badge.info upgrade for unlimited
+          span {{ t('card.uploadSizePrefix', { size: freeUploadSizeLimit }) }}
+          span.badge.info {{ t('card.upgradeForUnlimited') }}
         button(@click.left="triggerUpgradeUserIsVisible") Upgrade for Unlimited
       template(v-if="state.error.unknownUploadError")
-        .badge.danger (シ_ _)シ Something went wrong, Please try again or contact support
+        .badge.danger {{ t('errors.tryAgainOrSupport') }}
       ItemDetailsDebug(:item="card" :keys="['connectorPosition']")
     CardDetailsResize
 </template>

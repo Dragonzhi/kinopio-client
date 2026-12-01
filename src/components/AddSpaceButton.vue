@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useSpaceStore } from '@/stores/useSpaceStore'
 import { useAnalyticsStore } from '@/stores/useAnalyticsStore'
@@ -10,6 +11,7 @@ import cache from '@/cache.js'
 const globalStore = useGlobalStore()
 const spaceStore = useSpaceStore()
 const analyticsStore = useAnalyticsStore()
+const { t } = useI18n()
 
 const emit = defineEmits(['closeDialogs', 'addSpace'])
 
@@ -64,7 +66,7 @@ const addSpace = () => {
 <template lang="pug">
 .button-wrap
   .add-space-buttons
-    a(href="/new" @click.left.stop.prevent="addNewSpace" title="New Space (N)")
+    a(href="/new" @click.left.stop.prevent="addNewSpace" :title="t('space.newSpace') + ' (N)'")
       button.success(:class="{ 'small-button': props.isSmall }")
         img.icon.add(src="@/assets/add.svg")
 </template>

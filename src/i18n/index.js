@@ -1,6 +1,11 @@
 import { createI18n } from 'vue-i18n'
+import dayjs from 'dayjs'
+import localizedFormat from 'dayjs/plugin/localizedFormat'
+import 'dayjs/locale/zh-cn'
 import en from './en.json'
 import zhCN from './zh-CN.json'
+
+dayjs.extend(localizedFormat)
 
 export const fallbackLocale = 'en'
 export const availableLocales = ['en', 'zh-CN']
@@ -46,9 +51,13 @@ const i18n = createI18n({
 
 export const setLocale = (locale) => {
   const nextLocale = availableLocales.includes(locale) ? locale : fallbackLocale
+  dayjs.locale(nextLocale === 'zh-CN' ? 'zh-cn' : 'en')
   i18n.global.locale.value = nextLocale
   if (typeof document !== 'undefined') {
     document.documentElement.lang = nextLocale
+    if (window.location.pathname === '/add') {
+      document.title = i18n.global.t('add.pageTitle')
+    }
   }
   if (typeof window !== 'undefined') {
     try {
@@ -59,6 +68,7 @@ export const setLocale = (locale) => {
 
 if (typeof document !== 'undefined') {
   document.documentElement.lang = i18n.global.locale.value
+  dayjs.locale(i18n.global.locale.value === 'zh-CN' ? 'zh-cn' : 'en')
 }
 
 export default i18n

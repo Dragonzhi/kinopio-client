@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import dayjs from 'dayjs'
 import i18n, { normalizeLocale, setLocale } from './index.js'
 import en from './en.json'
 import zhCN from './zh-CN.json'
@@ -31,6 +32,13 @@ describe('i18n', () => {
     setLocale('zh-CN')
     expect(window.localStorage.getItem('kinopio-locale')).toBe('zh-CN')
     expect(document.documentElement.lang).toBe('zh-CN')
+  })
+
+  it('localizes dates and relative time', () => {
+    setLocale('zh-CN')
+    expect(dayjs('2026-12-01').format('ll')).toBe('2026年12月1日')
+    setLocale('en')
+    expect(dayjs('2026-12-01').format('ll')).toBe('Dec 1, 2026')
   })
 
   it('keeps locale messages structurally in sync', () => {

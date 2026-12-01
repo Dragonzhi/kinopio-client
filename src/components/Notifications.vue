@@ -18,12 +18,14 @@ import GroupLabel from '@/components/GroupLabel.vue'
 import Loader from '@/components/Loader.vue'
 
 import dayjs from 'dayjs'
+import { useI18n } from 'vue-i18n'
 
 const globalStore = useGlobalStore()
 const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const apiStore = useApiStore()
 const changelogStore = useChangelogStore()
+const { t, te } = useI18n()
 
 let unsubscribes
 
@@ -177,6 +179,7 @@ const checkIfShouldNotifySpaceOutOfSync = async () => {
 // notifications
 
 const items = computed(() => globalStore.notifications)
+const messageText = (message, params) => te(message) ? t(message, params) : message
 const notifySpaceNotFound = computed(() => globalStore.notifySpaceNotFound)
 const notifyConnectionError = computed(() => globalStore.notifyConnectionError)
 const notifyConnectionErrorName = computed(() => globalStore.notifyConnectionErrorName)
@@ -383,141 +386,141 @@ aside.notifications(@click.left="closeAllDialogs")
         img.icon(v-else-if="item.icon === 'mail'" src="@/assets/mail.svg" class="mail")
         img.icon(v-else-if="item.icon === 'group'" src="@/assets/group.svg" class="group")
         img.icon(v-else-if="item.icon === 'comment'" src="@/assets/comment.svg" class="comment")
-      span {{item.message}}
+      span {{ messageText(item.message) }}
     .row(v-if="item.isPersistentItem")
       button.small-button(@click="removeById(item)")
         img.icon.cancel(src="@/assets/add.svg")
 
   .persistent-item.info(v-if="dragToResizeIsVisible")
     img.icon.resize(src="@/assets/resize.svg")
-    span Drag to Resize
+    span {{ t('notifications.dragToResize') }}
   .persistent-item.info(v-if="currentUserIsTiltingCard")
     img.icon.resize(src="@/assets/resize.svg")
-    span Drag to Tilt
+    span {{ t('notifications.dragToTilt') }}
 
   .persistent-item.info(v-if="currentUserIsPaintSelectingLocked && isTouchDevice")
     img.icon(src="@/assets/brush.svg")
-    span Drag to Paint
+    span {{ t('notifications.dragToPaint') }}
 
   .persistent-item.info(v-if="currentUserIsPanningReady || currentUserIsPanning")
     img.icon(src="@/assets/hand.svg")
-    span Drag to Pan
+    span {{ t('notifications.dragToPan') }}
 
   .persistent-item.info(v-if="snapAlignIsVisible")
     img.icon(src="@/assets/constrain-axis.svg")
-    span Snap Align
+    span {{ t('notifications.snapAlign') }}
 
   .persistent-item.info(v-if="itemSnappingIsReady")
     img.icon(src="@/assets/merge.svg")
-    span Release to Snap
+    span {{ t('notifications.releaseToSnap') }}
 
   .persistent-item.success(v-if="notifyThanksForDonating")
-    p Thank you for being a
+    p {{ t('notifications.thanksForDonatingPrefix') }}
       span
-        .badge.info.is-donor Donor
-      span , I deeply appreciate your support
+        .badge.info.is-donor {{ t('notifications.donor') }}
+      span {{ t('notifications.thanksForSupport') }}
     .row
       button(@click="removeNotifyThanks")
         img.icon.cancel(src="@/assets/add.svg")
-        span Feels Good
+        span {{ t('notifications.feelsGood') }}
 
   .persistent-item.success(v-if="notifyThanksForUpgrading")
-    p Thank you for upgrading, I deeply appreciate your support
+    p {{ t('notifications.thanksForUpgrading') }}
     .row
       button(@click="removeNotifyThanks")
         img.icon.cancel(src="@/assets/add.svg")
-        span Feels Good
+        span {{ t('notifications.feelsGood') }}
 
   .persistent-item.success(v-if="notifyAffiliatePromo")
     p
-      span 10% off discount has been applied
+      span {{ t('notifications.discountApplied') }}
     .row
       button(@click="removeNotifyAffiliatePromo")
         img.icon.cancel(src="@/assets/add.svg")
-        span Feels Good
+        span {{ t('notifications.feelsGood') }}
 
   .item.info(v-if="notifySpaceIsHidden" @animationend="resetNotifySpaceIsHidden")
-    p Hidden spaces are revealed through
+    p {{ t('notifications.hiddenSpacesRevealed') }}
       img.icon.filter-icon(src="@/assets/filter.svg")
 
   .item.info(v-if="notifyCurrentSpaceIsNowRemoved" @animationend="resetNotifyCurrentSpaceIsNowRemoved")
-    p Space was removed
+    p {{ t('notifications.spaceRemoved') }}
     .row
       button(@click.stop="showRemoved")
         img.icon(src="@/assets/remove.svg")
         img.icon.remove-undo(src="@/assets/undo.svg")
-        span Undo
+        span {{ t('common.undo') }}
 
   .item(v-if="notifyCardsCreatedIsNearLimit" @animationend="resetNotifyCardsCreatedIsNearLimit")
-    p You can add {{cardsCreatedCountFromLimit}} more cards before you'll need to upgrade
+    p {{ t('notifications.cardsRemainingBeforeUpgrade', { count: cardsCreatedCountFromLimit }) }}
     .row
-      button(@click.left.stop="triggerUpgradeUserIsVisible") Upgrade for Unlimited
+      button(@click.left.stop="triggerUpgradeUserIsVisible") {{ t('notifications.upgradeForUnlimited') }}
 
   .persistent-item.danger(v-if="notifyCardsCreatedIsOverLimit" ref="upgradeElement" :class="{'notification-jiggle': state.upgradeJiggle}" @animationend="removeUpgradeJiggle")
-    p To add more cards, you'll need to upgrade
+    p {{ t('notifications.upgradeToAddCards') }}
     .row
-      button(@click.left.stop="triggerUpgradeUserIsVisible") Upgrade for Unlimited
+      button(@click.left.stop="triggerUpgradeUserIsVisible") {{ t('notifications.upgradeForUnlimited') }}
 
   .persistent-item.success(v-if="notifySignUpToEditSpace" ref="readOnlyElement" :class="{'notification-jiggle': state.readOnlyJiggle}")
     p
       PrivacyIcon(:privacy="privacyState.name")
-      button(@click.left.stop="triggerSignUpOrInIsVisible") Sign Up or In to Edit
+      button(@click.left.stop="triggerSignUpOrInIsVisible") {{ t('notifications.signInToEdit') }}
 
   .persistent-item.danger(v-if="notifySpaceNotFound")
-    p The space you tried to visit could not be found, or is private
+    p {{ t('notifications.spaceNotFound') }}
     .row
-      button(@click.left.stop="triggerSpaceDetailsVisible") Spaces
-      button(v-if="!currentUserIsSignedIn" @click.left.stop="triggerSignUpOrInIsVisible") Sign Up or In
+      button(@click.left.stop="triggerSpaceDetailsVisible") {{ t('notifications.spaces') }}
+      button(v-if="!currentUserIsSignedIn" @click.left.stop="triggerSignUpOrInIsVisible") {{ t('auth.signUpOrIn') }}
       button(@click.left="removeNotifySpaceNotFound")
         img.icon.cancel(src="@/assets/add.svg")
 
   .persistent-item(v-if="notifySpaceIsRemoved")
-    p This space is removed
+    p {{ t('notifications.spaceIsRemoved') }}
     .row(v-if="currentUserIsSpaceCreator")
       button(@click.left="restoreSpace")
         img.icon(src="@/assets/undo.svg")
-        span Restore
+        span {{ t('notifications.restore') }}
       button.danger(@click.left="deleteSpace")
         img.icon(src="@/assets/remove.svg")
-        span Permanently Delete
+        span {{ t('notifications.permanentlyDelete') }}
 
   .persistent-item.danger(v-if="notifyConnectionError")
     .row
-      p A server connection error has occured, please refresh
+      p {{ t('notifications.connectionError') }}
     .row
-      p 🚒 Code: {{notifyConnectionErrorName}}
+      p 🚒 {{ t('notifications.errorCode', { code: notifyConnectionErrorName }) }}
     .row
       .button-wrap
         a(href="mailto:support@kinopio.club?subject=Connection Error")
           button
-            span Email Support
+            span {{ t('notifications.emailSupport') }}
       .button-wrap
         button(@click.left="refreshBrowser")
           img.refresh.icon(src="@/assets/refresh.svg")
-          span Refresh
+          span {{ t('notifications.refresh') }}
       .button-wrap
         button(@click="removeNotifyConnectionError")
           img.icon.cancel(src="@/assets/add.svg")
 
   .persistent-item(v-if="changelogIsUpdated")
     p
-      span.label-badge NEW
-      span Kinopio updates are available
+      span.label-badge {{ t('notifications.new') }}
+      span {{ t('notifications.updatesAvailable') }}
     .row
       span.badge.secondary {{latestChangelogPost.title}}
     .row
       .button-wrap
         button(@click.left="updateChangelogAndRefreshBrowser")
           img.refresh.icon(src="@/assets/refresh.svg")
-          span Update
+          span {{ t('notifications.update') }}
 
   .persistent-item.danger(v-if="state.notifyCouldNotSave")
-    p Error saving changes locally
+    p {{ t('notifications.localSaveError') }}
     .row
       .button-wrap
         button(@click.left="refreshBrowser")
           img.refresh.icon(src="@/assets/refresh.svg")
-          span Refresh
+          span {{ t('notifications.refresh') }}
       .button-wrap
         button(@click="hideNotifyServerCouldNotSave")
           img.icon.cancel(src="@/assets/add.svg")
@@ -525,12 +528,12 @@ aside.notifications(@click.left="closeAllDialogs")
   .persistent-item.danger(v-if="notifyServerCouldNotSave")
     p
       img.icon.offline(src="@/assets/offline.svg")
-      span Error saving changes to server
+      span {{ t('notifications.serverSaveError') }}
     .row
       .button-wrap
         button(@click.left="refreshBrowser")
           img.refresh.icon(src="@/assets/refresh.svg")
-          span Refresh
+          span {{ t('notifications.refresh') }}
       .button-wrap
         button(@click="hideNotifyServerCouldNotSave")
           img.icon.cancel(src="@/assets/add.svg")
@@ -539,25 +542,25 @@ aside.notifications(@click.left="closeAllDialogs")
     .row
       p
         img.icon.offline(src="@/assets/offline.svg")
-        span The server is unresponsive, but you can use Kinopio offline until it's back up.
+        span {{ t('notifications.serverUnresponsive') }}
     .row
       .button-wrap
         a(href="mailto:support@kinopio.club?subject=Server Unresponsive")
           button
-            span Email Support
+            span {{ t('notifications.emailSupport') }}
 
   .persistent-item.info(v-if="globalStore.notifySpaceOutOfSync")
     p
       Loader(:visible="true" :isSmall="true")
-      span Refreshing data…
+      span {{ t('notifications.refreshingData') }}
 
   .persistent-item.info(v-if="currentSpaceIsTemplate" ref="templateElement" :class="{'notification-jiggle': state.readOnlyJiggle}")
     button.button-only.small-button(@click.left="duplicateSpace")
       img.icon.duplicate(src="@/assets/duplicate.svg")
-      span Duplicate Space
+      span {{ t('space.duplicateSpace') }}
 
   .item.success(v-if="notifyMoveOrCopyToSpace" @animationend="resetNotifyMoveOrCopyToSpace")
-    p {{notifyMoveOrCopyToSpaceDetails.message}}
+    p {{ messageText(notifyMoveOrCopyToSpaceDetails.message, notifyMoveOrCopyToSpaceDetails.params) }}
     .row
       a(:href="notifyMoveOrCopyToSpaceDetails.id")
         button(@click.left.prevent.stop="changeSpaceAndFocusItems(notifyMoveOrCopyToSpaceDetails.id, notifyMoveOrCopyToSpaceDetails.items)") {{notifyMoveOrCopyToSpaceDetails.name}} →
@@ -566,21 +569,21 @@ aside.notifications(@click.left="closeAllDialogs")
     OfflineBadge
     .row
       p
-        span Space is unavailable offline.
+        span {{ t('notifications.spaceUnavailableOffline') }}
     .row
-      p Only spaces that you're a member of, and have visited recently, are available offline
+      p {{ t('notifications.offlineSpacesExplanation') }}
 
   .persistent-item.info(v-if="notifyIsDuplicatingSpace")
     p
       Loader(:visible="true" :isSmall="true")
-      span Duplicating Space…
+      span {{ t('notifications.duplicatingSpace') }}
 
   //- group
 
   .persistent-item(v-if="notifyIsJoiningGroup")
     p
       Loader(:visible="true" :isSmall="true")
-      span Joining Group…
+      span {{ t('notifications.joiningGroup') }}
 
   .persistent-item(v-if="notifySignUpToJoinGroup" ref="readOnlyElement" :class="{'notification-jiggle': state.readOnlyJiggle}")
     .row
@@ -589,10 +592,10 @@ aside.notifications(@click.left="closeAllDialogs")
           GroupLabel(:group="groupToJoin" :showName="true")
         template(v-else)
           img.icon.group(src="@/assets/group.svg")
-        span You've been invited to a group
+        span {{ t('notifications.invitedToGroup') }}
     .row
       p
-        button(@click.left.stop="triggerSignUpOrInIsVisible") Sign Up or In to Join Group
+        button(@click.left.stop="triggerSignUpOrInIsVisible") {{ t('notifications.signInToJoinGroup') }}
 
 </template>
 

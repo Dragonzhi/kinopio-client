@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, computed, onMounted, onBeforeUnmount, watch, ref, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useGlobalStore } from '@/stores/useGlobalStore'
 import { useUserStore } from '@/stores/useUserStore'
@@ -25,6 +26,7 @@ const userStore = useUserStore()
 const spaceStore = useSpaceStore()
 const groupStore = useGroupStore()
 const uploadStore = useUploadStore()
+const { t } = useI18n()
 
 const nameElement = ref(null)
 let unsubscribes
@@ -224,7 +226,7 @@ const addSpaceToGroup = async (group) => {
     await groupStore.addSpaceToGroup(group)
   } else {
     globalStore.addNotification({
-      message: 'Only space creator can assign to group',
+      message: t('space.onlyCreatorCanAssignToGroup'),
       type: 'danger'
     })
   }
@@ -236,7 +238,7 @@ const removeSpaceGroup = async (group) => {
     await groupStore.removeSpaceFromGroup(group)
   } else {
     globalStore.addNotification({
-      message: 'Only space creator, or group admin, can remove from group',
+      message: t('space.onlyCreatorOrAdminCanRemoveFromGroup'),
       type: 'danger'
     })
   }
@@ -266,7 +268,7 @@ const removeSpaceGroup = async (group) => {
         :readonly="!isSpaceMember"
         ref="nameElement"
         rows="1"
-        placeholder="name"
+        :placeholder="t('common.name')"
         v-model="spaceName"
         @keydown.enter.stop="handleEnterKey"
         @click.stop="closeDialogsAndEmit"
@@ -276,7 +278,7 @@ const removeSpaceGroup = async (group) => {
 
   //- Pin Dialog
   .title-row(v-if="!props.shouldHidePin")
-    .button-wrap.title-row-small-button-wrap(@click.left="toggleDialogIsPinned" title="Pin dialog")
+    .button-wrap.title-row-small-button-wrap(@click.left="toggleDialogIsPinned" :title="t('settings.pinDialog')")
       button.small-button(:class="{active: dialogIsPinned}")
         img.icon.pin(src="@/assets/pin.svg")
 //- members
@@ -290,10 +292,10 @@ template(v-if="isSpaceMember")
         .button-wrap
           .segmented-buttons
             //- Group
-            button.group-button(title="Add to Group" :class="{active: state.addToGroupIsVisible || spaceGroups.length}" @click.left.prevent.stop="toggleAddToGroupIsVisible" @keydown.stop.enter="toggleAddToGroupIsVisible")
+            button.group-button(:title="t('space.addToGroup')" :class="{active: state.addToGroupIsVisible || spaceGroups.length}" @click.left.prevent.stop="toggleAddToGroupIsVisible" @keydown.stop.enter="toggleAddToGroupIsVisible")
               img.icon.group(src="@/assets/group.svg")
             //- Template
-            button(:class="{ active: currentSpaceIsUserTemplate }" @click.left.prevent="toggleCurrentSpaceIsUserTemplate" @keydown.stop.enter="toggleCurrentSpaceIsUserTemplate" title="Mark as Template")
+            button(:class="{ active: currentSpaceIsUserTemplate }" @click.left.prevent="toggleCurrentSpaceIsUserTemplate" @keydown.stop.enter="toggleCurrentSpaceIsUserTemplate" :title="t('space.markAsTemplate')")
               img.icon.templates(src="@/assets/templates.svg")
             //- Favorite
             FavoriteSpaceButton(:parentIsDialog="true" @updateLocalSpaces="updateLocalSpaces")
@@ -303,14 +305,14 @@ template(v-if="isSpaceMember")
         FavoriteSpaceButton(:parentIsDialog="true" @updateLocalSpaces="updateLocalSpaces")
     //- Options
     .button-wrap
-      button(@click="toggleOptionsIsVisible" :class="{active: state.optionsIsVisible}" title="Space Options")
+      button(@click="toggleOptionsIsVisible" :class="{active: state.optionsIsVisible}" :title="t('space.options')")
         span ⋯
 //- read only users
 .row(v-if="!isSpaceMember")
   FavoriteSpaceButton(:parentIsDialog="true" @updateLocalSpaces="updateLocalSpaces")
   .button-wrap
     button(@click="toggleOptionsIsVisible" :class="{active: state.optionsIsVisible}")
-      span Options
+      span {{ t('common.options') }}
 
 SpaceOptions(
   :visible="state.optionsIsVisible"
